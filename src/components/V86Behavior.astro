@@ -10,18 +10,42 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
   initHeroSandFlow();
   const t=getPlayerCopy(document.documentElement.lang);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  // Every device starts with the complete web-optimized copy. Browser-reported
-  // connection speed does not measure the route to our video storage.
-  const videoSource=(video:HTMLVideoElement)=>video.dataset.mobileSrc||video.dataset.src||video.getAttribute('src')!;
+  type VideoCandidate={url:string;isFallback:boolean};
+  const buildVideoQueue=(video:HTMLVideoElement):VideoCandidate[]=>{
+    const isLocal=/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+    const conn=(navigator as Navigator&{connection?:{saveData?:boolean;effectiveType?:string}}).connection;
+    const preferLight=window.innerWidth<=900||!!conn?.saveData||/^(slow-2g|2g|3g)$/.test(conn?.effectiveType||'');
+    const hdPrimary=video.dataset.src||video.getAttribute('src')||'';
+    const mobPrimary=video.dataset.mobileSrc||'';
+    const hdBackup=video.dataset.fallbackSrc||'';
+    const mobBackup=video.dataset.fallbackMobileSrc||'';
+    const raw:VideoCandidate[]=isLocal
+      ?(preferLight
+          ?[{url:mobBackup,isFallback:true},{url:hdBackup,isFallback:true}]
+          :[{url:hdBackup,isFallback:true},{url:mobBackup,isFallback:true}])
+      :(preferLight
+          ?[{url:mobPrimary,isFallback:false},{url:mobBackup,isFallback:true},{url:hdPrimary,isFallback:false},{url:hdBackup,isFallback:true}]
+          :[{url:hdPrimary,isFallback:false},{url:mobPrimary,isFallback:false},{url:mobBackup,isFallback:true},{url:hdBackup,isFallback:true}]);
+    const seen=new Set<string>();
+    return raw.filter(item=>{
+      if(!item.url||seen.has(item.url))return false;
+      seen.add(item.url);
+      return true;
+    });
+  };
   type PlaybackState='idle'|'loading'|'playing'|'paused'|'ended'|'retry';
   const bindPlayback=(video:HTMLVideoElement,frame:HTMLElement,poster:HTMLImageElement,render:(state:PlaybackState)=>void)=>{
+    video.setAttribute('playsinline','');
+    video.setAttribute('webkit-playsinline','');
     const note=frame.querySelector<HTMLElement>('[data-video-status]');
+    const queue=buildVideoQueue(video);
+    let candidateIndex=0;
     let state:PlaybackState='idle';
     let attempt=0;
     let pending=false;
     let timer:ReturnType<typeof setTimeout>|undefined;
     let resumeAt=0;
-    let usingFallback=false;
+    let lastProgressAt=0;
     let recover=()=>false;
     const captionTrack=video.querySelector('track');
     const primaryCaptions=captionTrack?.getAttribute('src');
@@ -32,20 +56,28 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
       if(note){note.textContent=message;note.hidden=!message;}
       render(next);
     };
+    const markPlaying=()=>{
+      pending=false;clearTimer();poster.hidden=true;
+      if(state!=='playing')update('playing');
+    };
     const loading=()=>{
       pending=true;clearTimer();
       update('loading',t.loadingVideo);
       timer=setTimeout(()=>{
         if(pending&&!recover())update('retry',t.slow);
-      },8000);
+      },5500);
     };
     const failed=(message:string)=>{
       attempt++;pending=false;clearTimer();
       update('retry',message);video.pause();poster.hidden=false;
     };
-    const start=(withSound:boolean,backup=false)=>{
+    const start=(withSound:boolean,nextIndex?:number)=>{
       const retry=state==='retry'||!!video.error;
-      usingFallback=backup;
+      if(typeof nextIndex==='number')candidateIndex=nextIndex;
+      else if(retry&&candidateIndex>=queue.length-1)candidateIndex=0;
+      const target=queue[Math.min(candidateIndex,queue.length-1)];
+      if(!target)return;
+      const forceReload=typeof nextIndex==='number'||retry;
       video.dataset.requested='true';
       // Safari must see the video at play() time. The separate image keeps
       // the picture visible until a decoded frame is ready.
@@ -53,14 +85,13 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
       video.poster=poster.currentSrc||poster.src;
       if(withSound){video.muted=false;video.volume=1;video.loop=false;}
       video.preload='auto';
-      const chosen=backup?(video.dataset.fallbackMobileSrc||video.dataset.fallbackSrc||videoSource(video)):videoSource(video);
       if(captionTrack){
-        const captions=backup?captionTrack.dataset.fallbackSrc:primaryCaptions;
+        const captions=target.isFallback?captionTrack.dataset.fallbackSrc:primaryCaptions;
         if(captions&&captionTrack.getAttribute('src')!==captions)captionTrack.src=captions;
       }
-      if(video.getAttribute('src')!==chosen||retry){
+      if(video.getAttribute('src')!==target.url||forceReload){
         resumeAt=video.ended?0:(resumeAt||video.currentTime);
-        video.src=chosen;video.load();
+        video.src=target.url;video.load();
       }
       const currentAttempt=++attempt;
       document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();});
@@ -70,7 +101,7 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
       video.play().then(()=>{
         if(currentAttempt!==attempt||video.paused||video.readyState<2)return;
         // Calling play() on an already-playing preview need not emit playing.
-        pending=false;clearTimer();poster.hidden=true;update('playing');
+        markPlaying();
       }).catch((error:DOMException)=>{
         if(currentAttempt!==attempt||!pending||error.name==='AbortError')return;
         if(error.name!=='NotAllowedError'&&recover())return;
@@ -79,13 +110,13 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
       });
     };
     recover=()=>{
-      if(usingFallback||!navigator.onLine||!(video.dataset.fallbackMobileSrc||video.dataset.fallbackSrc))return false;
-      start(!video.muted,true);
+      if(!navigator.onLine||candidateIndex+1>=queue.length)return false;
+      start(!video.muted,candidateIndex+1);
       return true;
     };
     video.addEventListener('play',()=>{
       video.dataset.requested='true';video.hidden=false;
-      if(!pending)loading();
+      if(!pending&&video.readyState<3)loading();
       document.querySelectorAll('video').forEach(other=>{if(other!==video)other.pause();});
     });
     video.addEventListener('loadedmetadata',()=>{
@@ -95,8 +126,15 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
     video.addEventListener('loadeddata',()=>{
       if(video.dataset.requested&&video.readyState>=2&&state!=='retry')poster.hidden=true;
     });
-    video.addEventListener('playing',()=>{
-      pending=false;clearTimer();poster.hidden=true;update('playing');
+    video.addEventListener('canplay',()=>{
+      if(video.dataset.requested&&!video.paused&&state!=='retry')markPlaying();
+    });
+    video.addEventListener('playing',markPlaying);
+    video.addEventListener('timeupdate',()=>{
+      if(!video.paused&&video.currentTime>0){
+        lastProgressAt=Date.now();
+        if(pending||state==='loading')markPlaying();
+      }
     });
     video.addEventListener('pause',()=>{
       attempt++;pending=false;clearTimer();
@@ -104,7 +142,9 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
     });
     video.addEventListener('ended',()=>{poster.hidden=false;update('ended');});
     ['waiting','stalled'].forEach(event=>video.addEventListener(event,()=>{
-      if(video.dataset.requested&&!video.paused&&video.readyState<3&&state!=='retry')loading();
+      if(!video.dataset.requested||video.paused||video.readyState>=3||state==='retry')return;
+      if(event==='stalled'&&Date.now()-lastProgressAt<1200)return;
+      loading();
     }));
     video.addEventListener('error',()=>{
       if(!video.error)return;

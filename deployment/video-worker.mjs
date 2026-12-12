@@ -80,6 +80,9 @@ export default {
     const length = range.end - range.start + 1;
     headers.set('Content-Range', `bytes ${range.start}-${range.end}/${size}`);
     headers.set('Content-Length', String(length));
+    if (range.start === 0 && range.end === size - 1) {
+      return new Response(response.body, {status: 206, headers});
+    }
     // Cloudflare derives Content-Length from this stream, not a manual header.
     const {readable, writable} = new FixedLengthStream(length);
     ctx.waitUntil(sliceStream(response.body, range.start, range.end).pipeTo(writable).catch(() => {}));
