@@ -1,122 +1,122 @@
 {
   "dtf-ai-flow": {
-    "title": "From AI prep to layout and Auto-RIP",
-    "summary": "Finish artwork in the AI Workbench, build a DTF sheet, generate W1 white ink and continue automatically into MainTop.",
+    "title": "AI refinement straight into DTF nesting & Auto-RIP",
+    "summary": "Lock artwork in AI Workbench, jump straight into DTF nesting with zero app switching, generate W1 white ink and dispatch automatically into MainTop.",
     "steps": [
-      "Approve the artwork in AI Workbench and jump straight to DTF layout.",
-      "Pick proportional or independent sizing, then set layout width and arrangement.",
-      "Generate the sheet and check quantity, spacing and edges in Photoshop.",
-      "Export CMYK + W1 TIFF and continue automatically into MainTop."
+      "Lock refined artwork in AI Workbench and jump directly to DTF layout.",
+      "Set proportional or custom dimensions and pick your optimal sheet strategy.",
+      "Generate the full sheet instantly and verify counts and margins in Photoshop.",
+      "Export production CMYK + W1 TIFF and dispatch straight into MainTop."
     ]
   },
   "dtf-single": {
-    "title": "Single artwork, straight into MainTop",
-    "summary": "Set finished width, white choke and margins for a single print, then hand off automatically to MainTop.",
+    "title": "Single rush order, straight into MainTop",
+    "summary": "Lock finished size, pixel-accurate white choke and margins in seconds—dispatching single prints straight into MainTop with zero delay.",
     "steps": [
-      "Open the artwork in Photoshop and select DTF Single Artwork.",
-      "Confirm size, 300 PPI, W1 choke and edge margins.",
-      "Enable automatic MainTop handoff and run preparation.",
-      "Inspect the exported TIFF, W1 channel and MainTop job."
+      "Load artwork in Photoshop and launch DTF Single Artwork.",
+      "Lock print width, 300 PPI, W1 pixel choke and outer margins.",
+      "Enable Auto-RIP for MainTop and generate your plate in one click.",
+      "Confirm exported TIFF, W1 spot channel and active MainTop queue."
     ]
   },
   "dtf-count": {
-    "title": "Repeat by exact order quantity",
-    "summary": "Tile one design to match your piece count, create the W1 channel and hand off to MainTop for multi-piece runs.",
+    "title": "Exact-quantity sheets in one second",
+    "summary": "Tile one design to match exact order counts, build W1 separation and dispatch directly to MainTop—engineered for high-speed repeat runs.",
     "steps": [
-      "Open Repeated Layout and select quantity mode.",
-      "Enter piece count, artwork size, max sheet width and spacing.",
-      "Generate the sheet and verify count and margins in Photoshop.",
-      "Generate W1, export TIFF and continue into MainTop."
+      "Open Repeated Layout and switch to exact-quantity mode.",
+      "Enter order count, print size, max roll width and clear spacing.",
+      "Generate the full sheet and verify counts and margins in Photoshop.",
+      "Export CMYK + W1 TIFF and dispatch automatically into MainTop."
     ]
   },
   "dtf-stretch": {
-    "title": "Lock width and height independently",
-    "summary": "Turn off proportional scaling when an order requires exact width and height, then verify proportions before RIP.",
+    "title": "Independent width & height precision",
+    "summary": "Unlock proportional scaling for custom dimensional briefs, hit exact physical specs and push straight into white-ink separation and RIP.",
     "steps": [
-      "Disable proportional sizing in Single Artwork and enter target width and height.",
-      "Check proportions, then set resolution, choke and margins.",
-      "Generate the artwork and verify both graphic and canvas sizes.",
-      "Export white ink and TIFF, continuing automatically into MainTop."
+      "Disable proportional lock and dial in exact physical width and height.",
+      "Verify proportions, then lock 300 PPI, W1 choke and edge margins.",
+      "Generate the plate and confirm net artwork vs full canvas dimensions.",
+      "Export W1 TIFF and dispatch automatically into MainTop."
     ]
   },
   "dtf-nesting": {
-    "title": "Nest irregular shapes tightly",
-    "summary": "Combine multiple outlines on one sheet using rotation and close nesting to cut film waste.",
+    "title": "Interlocking multi-shape nesting for maximum film yield",
+    "summary": "Rotate and interlock irregular graphics automatically to crush dead space—turning wasted film directly into margin on every roll.",
     "steps": [
-      "Place source files in a folder and choose Multiple-image Layout.",
-      "Set sheet width, clear spacing and allowed rotation.",
-      "Generate the sheet and check how shapes interlock.",
-      "Verify edges and overall bounds, generate W1 and continue into MainTop."
+      "Batch-load your mixed order folder and launch multi-image nesting.",
+      "Configure roll width, clear spacing and 180° interlocking rotation.",
+      "Preview tight geometric nesting across irregular print contours.",
+      "Verify sheet precision, build W1 separation and dispatch to MainTop."
     ]
   },
   "dtf-canvas": {
-    "title": "Custom canvas to layout and MainTop",
-    "summary": "Standardize multiple artworks to a custom canvas, nest them cleanly and hand off exported TIFFs to MainTop.",
+    "title": "Standardized custom canvases straight into MainTop",
+    "summary": "Normalize mixed artworks to uniform canvas specs in batch, nest tightly, build W1 channels and dispatch straight into MainTop.",
     "steps": [
-      "Choose the input folder and configure custom-canvas cropping.",
-      "Check dimensions and prep settings before standardizing files.",
-      "Generate the nested sheet and inspect count and rotation in Photoshop.",
-      "Create W1 channels, export TIFF and continue automatically into MainTop."
+      "Load your input directory and set standardized custom-canvas rules.",
+      "Confirm batch dimensions and prepress parameters across every file.",
+      "Generate the tightly nested roll and verify counts in Photoshop.",
+      "Export CMYK + W1 TIFF and dispatch automatically into MainTop."
     ]
   },
   "dtf-ai-layout": {
-    "title": "Turn AI artwork into a DTF sheet",
-    "summary": "Move straight from AI extraction or cutout into DTF layout, white ink and MainTop without hunting for menus.",
+    "title": "From AI refinement straight to full DTF sheet",
+    "summary": "Move seamlessly from AI extraction or cutout into DTF nesting and MainTop—zero app switching, double the delivery tempo.",
     "steps": [
-      "Review and save the finished graphic in AI Workbench.",
-      "Send straight to DTF layout and choose the sheet mode for the order.",
-      "Check the layout, then generate W1 white ink and production TIFF.",
-      "Hand off automatically into MainTop before printing."
+      "Verify razor-clean edges on the split slider in AI Workbench.",
+      "Route straight into DTF layout and select your sheet mode.",
+      "Inspect the finished sheet, then build W1 channels and TIFF output.",
+      "Dispatch automatically into MainTop via Auto-RIP and print."
     ]
   },
   "dtg-ai-new": {
-    "title": "AI artwork to DTG and MainTop",
-    "summary": "Continue from AI Workbench to DTG, configure fabric white-ink settings and pass exported files straight to MainTop.",
+    "title": "AI refinement to DTG and MainTop in one stride",
+    "summary": "Jump directly from AI prep to zoned dark/light fabric white-ink control and dispatch straight into MainTop.",
     "steps": [
-      "Finish artwork in AI Workbench and continue into DTG.",
-      "Select the fabric mode and verify size and white-ink densities.",
-      "Enable automatic MainTop handoff and run processing.",
-      "Check MainTop progress, exported files and the print job."
+      "Finish artwork in AI Workbench and route straight into DTG.",
+      "Choose fabric mode and tune regular vs K-black underbase density.",
+      "Enable Auto-RIP handoff to MainTop and generate your plate.",
+      "Confirm the active MainTop job and launch full-speed printing."
     ]
   },
   "dtg-ai": {
-    "title": "A continuous DTG workflow",
-    "summary": "Keep image prep, fabric selection, W1 channel export and MainTop handoff in one sequence.",
+    "title": "End-to-end continuous DTG production",
+    "summary": "Unify refined artwork, fabric-specific underbase strategy, W1 channel generation and MainTop dispatch in one streamlined sequence.",
     "steps": [
-      "After preparing artwork, open the DTG module.",
-      "Verify fabric type, print width, white-ink settings and margins.",
-      "Run processing to generate the production file.",
-      "Continue into MainTop and verify the queued job."
+      "Route finished artwork directly into the DTG production workspace.",
+      "Lock fabric type, print width, zoned white ink and edge margins.",
+      "Generate production output with precision W1 spot separation.",
+      "Dispatch straight to MainTop and confirm the queued job."
     ]
   },
   "sublimation-pdf": {
-    "title": "PDF nesting from roll width to cut lines",
-    "summary": "Set your roll width, nest pattern pieces automatically, add selectable-color cutting lines and compare three plans.",
+    "title": "Full-roll PDF nesting with high-contrast cut lines",
+    "summary": "Match any roll width, benchmark three nesting engines live and generate selectable high-contrast cut lines for nonstop batch output.",
     "steps": [
-      "Import the PDF and verify pages and pattern pieces.",
-      "Enter roll width (e.g. 1820 mm), piece spacing and roll split limits.",
-      "Enable cutting lines and choose a clear contrasting color.",
-      "Compare three plans and inspect pieces, cut lines and output."
+      "Batch-load PDF sheets and verify page and panel counts.",
+      "Set actual roll width (e.g. 1820 mm), spacing and split limits.",
+      "Enable perimeter cut lines and pick a high-contrast line color.",
+      "Compare three nesting yields live and export production-ready rolls."
     ]
   },
   "halftone": {
-    "title": "Automated halftone processing",
-    "summary": "Load artwork, tune dot density and tone, compare before and after, then route directly into production.",
+    "title": "Live halftone screening for breathable garment feel",
+    "summary": "Sculpt dot density and tonal transitions in real time with split-view preview, then dispatch straight into white-ink production.",
     "steps": [
-      "Import artwork or pull the active Photoshop image.",
-      "Pick a mode and adjust physical width, LPI and brightness.",
-      "Compare dot detail and tonal edges.",
-      "Save or continue directly into DTF or DTG."
+      "Import artwork or pull the active Photoshop canvas instantly.",
+      "Select tone-preserving or full-image mode and dial in width and LPI.",
+      "Compare dot structure and breathable tonal edges live.",
+      "Save or route directly into DTF or DTG production."
     ]
   },
   "maintop-setup": {
-    "title": "Configure Auto-RIP handoff once",
-    "summary": "Open settings beside Auto-RIP to verify the detected MainTop path, output folder and ICC profile for seamless runs.",
+    "title": "Configure Auto-RIP once, run nonstop forever",
+    "summary": "Lock in your MainTop path, output folder and ICC profile once inside Auto-RIP settings—so every future plate queues automatically.",
     "steps": [
-      "Open settings beside the automatic MainTop toggle in DTF or DTG.",
-      "Verify the detected MainTop executable and working paths.",
-      "Confirm output directory and ICC profile configuration.",
-      "Return to DTF or DTG, enable handoff and test a complete job."
+      "Open the settings panel beside Auto-RIP inside DTF or DTG.",
+      "Verify the detected MainTop executable path and live status.",
+      "Lock your unified output directory and production ICC profile.",
+      "Enable Auto-RIP in DTF or DTG and run one live end-to-end test."
     ]
   }
 }

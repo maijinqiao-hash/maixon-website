@@ -6,6 +6,8 @@ const isChinese=!Astro.url.pathname.startsWith('/en/');
 <dialog class="v86-lightbox" data-v86-lightbox aria-label={isChinese?'MAIXON TOOL V9.2.2 功能界面':'MAIXON TOOL V9.2.2 interface'}><button class="v86-lightbox__close" type="button" data-v86-close aria-label={isChinese?'关闭':'Close'}>✕</button><img width="2592" height="1618" alt=""/><p></p></dialog>
 <script>
   import {getPlayerCopy} from '@/data/i18n/player';
+  import {initHeroSandFlow} from '@/scripts/hero-sand-flow';
+  initHeroSandFlow();
   const t=getPlayerCopy(document.documentElement.lang);
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   // Every device starts with the complete web-optimized copy. Browser-reported

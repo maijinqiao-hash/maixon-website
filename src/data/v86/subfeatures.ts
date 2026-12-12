@@ -123,7 +123,7 @@ export function subfeatureCopy(item:Subfeature,locale:V86Locale):DetailCopy {
 }
 export type DetailLink={title:string;summary:string;href:string;image:string};
 export function detailLinks(feature:string,locale:V86Locale):DetailLink[]{
- const own=subfeatures.filter(s=>s.feature===feature).map(s=>{const t=subfeatureCopy(s,locale);return {title:t.title,summary:t.summary,href:`/${locale}/features/${feature}/${s.id}/`,image:`/v922/screenshots/light/${s.poster}.webp`};});
+ const own=subfeatures.filter(s=>s.feature===feature).map(s=>{const t=subfeatureCopy(s,locale);return {title:t.title,summary:t.summary,href:`/${locale}/features/${feature}/${s.id}/`,image:`/v922/screenshots/dark/${s.poster}.webp`};});
  const workflows=demos.filter(d=>d.feature===feature).map(d=>{const t=demoText(d,locale);return {title:t.title,summary:t.summary,href:`/${locale}/workflows/${d.id}/`,image:`/media/v86/owner/${d.id}.webp`};});
  const result=feature==='dtf'?[...workflows,...own]:[...own,...workflows];
  if(['dtf','dtg'].includes(feature))result.push({title:locale==='zh-CN'?'自动接入蒙泰与 RIP':'Automatic MainTop & RIP handoff',summary:locale==='zh-CN'?'图稿、白墨与排版准备就绪后，经统一 Auto-RIP 栏自动接续 MainTop 或 FlexiPrint。':'Continue from artwork, white ink and layouts into MainTop or FlexiPrint via the unified Auto-RIP bar.',href:`/${locale}/features/${feature}/maintop/`,image:`/media/v86/owner/${feature==='dtf'?'dtf-ai-flow':'dtg-ai-new'}.webp`});

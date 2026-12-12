@@ -126,8 +126,8 @@ export type SiteCopy = {
 export const copy: Record<Locale, SiteCopy> = {
   "zh-CN": {
     meta: {
-      title: "MAIXON TOOL V9.2｜印花生产套件",
-      description: "MAIXON TOOL V9.2：把本机找图、AI 图像修整、半色调网点、白墨制图与省料排版收进同一工作台，直连 RIP 输出。"
+      title: "MAIXON TOOL V9.2｜旗舰工业印花生产套件",
+      description: "MAIXON TOOL V9.2：以图瞬搜、AI 精修、专色白墨、180° 省料排布与统一 Auto-RIP，重塑工业印花印前速度。"
     },
     header: {
       download: "下载 V9.2",
@@ -338,31 +338,31 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     hardware: {
       label: "硬件",
-      title: "围绕产线节奏配置的打印与烘干设备。",
-      titleSegments: ["围绕产线节奏", "配置的打印与", "烘干设备。"],
-      body: "覆盖标准四头、胶水烫金、八头高速打印与随用随剪烘干系统，对应不同订单规模与工艺要求。",
+      title: "三大工业打印与固化矩阵，匹配全天候量产。",
+      titleSegments: ["三大工业打印", "与固化矩阵，", "匹配全天候量产。"],
+      body: "涵盖标准四头、胶水烫金、八头 18 m²/h 高速平台与随用随剪烘干系统，软硬一体全面提速。",
       products: [
-        { name: "DTF604", type: "四头 DTF 打印系统", description: "面向稳定日常生产的四头配置。", mediaId: "hardware-dtf604", href: "/zh-CN/hardware/dtf604/" },
-        { name: "DFG604", type: "白墨烫画 · 一体化烫金", description: "彩色与胶水同步打印，一台设备完成白墨烫画与烫金。", mediaId: "hardware-dtg604", href: "/zh-CN/hardware/dfg604/" },
-        { name: "DTF608", type: "八头高速 DTF", description: "为更高吞吐量与连续生产扩展。", mediaId: "hardware-dtf608", href: "/zh-CN/hardware/dtf608/" },
-        { name: "OVEN604", type: "撒粉与烘干系统", description: "连接撒粉、加热、冷却与收卷。", mediaId: "hardware-oven604", href: "/zh-CN/hardware/oven604/" }
+        { name: "DTF604", type: "四头稳产主力平台", description: "8 m²/h 稳定输出，扛起日常核心订单。", mediaId: "hardware-dtf604", href: "/zh-CN/hardware/dtf604/" },
+        { name: "DFG604", type: "白墨烫画 · 胶水烫金一体", description: "彩色与胶水同步直喷，一机拿下高溢价烫金工艺。", mediaId: "hardware-dtg604", href: "/zh-CN/hardware/dfg604/" },
+        { name: "DTF608", type: "八头 18 m²/h 高速旗舰", description: "双组八头并发，专为大批量高吞吐工厂打造。", mediaId: "hardware-dtf608", href: "/zh-CN/hardware/dtf608/" },
+        { name: "OVEN604", type: "随用随剪撒粉烘干系统", description: "自动补粉、三段烘烤、内置冷却，印完即剪即用。", mediaId: "hardware-oven604", href: "/zh-CN/hardware/oven604/" }
       ]
     },
     download: {
       label: "下载",
       title: "MAIXON TOOL V9.2",
-      body: "提供 Windows 7 / 10 / 11 官方安装包（V9.2 与 V9.2.1 教学版），请选择匹配系统的版本。",
-      button: "下载软件",
+      body: "提供 Windows 7 / 10 / 11 官方认证安装包（含 V9.2 与 V9.2.1 教学版），几分钟即可部署上线。",
+      button: "获取官方安装包",
       integrity: "查看文件校验"
     },
     support: {
       label: "支持",
-      title: "从安装配置到稳定生产。",
-      titleSegments: ["从安装配置到", "稳定生产。"],
-      body: "获取软件操作指南、设备说明、授权方案与技术支持。",
+      title: "从首台装机到全速量产。",
+      titleSegments: ["从首台装机到", "全速量产。"],
+      body: "交互式软件指南、设备规格文档、灵活授权方案与原厂工程师直连支持。",
       guide: "使用说明",
-      contact: "联系支持",
-      authorization: "获取授权"
+      contact: "联系技术支持",
+      authorization: "获取正式授权"
     },
     footer: {
       statement: "MAIXON · PRINT PRODUCTION SUITE · V9.2",
@@ -371,8 +371,8 @@ export const copy: Record<Locale, SiteCopy> = {
   },
   en: {
     meta: {
-      title: "MAIXON TOOL V9.2 | Print Production Suite",
-      description: "MAIXON TOOL V9.2 unifies image finding, AI preparation, halftone dots, white-ink DTF/DTG, sublimation nesting and Auto-RIP handoff in one prepress suite."
+      title: "MAIXON TOOL V9.2 | Flagship Print Production Suite",
+      description: "MAIXON TOOL V9.2 accelerates industrial prepress with instant visual archive search, 7 AI engines, precision white ink, 180° nesting and Auto-RIP handoff."
     },
     header: {
       download: "Download V9.2",
@@ -530,29 +530,29 @@ export const copy: Record<Locale, SiteCopy> = {
     ],
     hardware: {
       label: "Hardware",
-      title: "Print and curing equipment built for steady output.",
-      body: "Four-head standard DTF, specialty adhesive foil printing, eight-head high-speed output and cut-and-use powder curing matched to your shop capacity.",
+      title: "Industrial print & curing systems built for nonstop output.",
+      body: "Standard 60 cm four-head DTF, integrated adhesive foil printing, 18 m²/h eight-head speed and cut-and-use powder curing—engineered to match your factory scale.",
       products: [
-        { name: "DTF604", type: "Four-head DTF system", description: "A production platform for dependable daily output.", mediaId: "hardware-dtf604", href: "/en/hardware/dtf604/" },
-        { name: "DFG604", type: "DTF transfer · Integrated foil finishing", description: "Print color and adhesive together, then complete DTF transfer and foil finishing in one system.", mediaId: "hardware-dtg604", href: "/en/hardware/dfg604/" },
-        { name: "DTF608", type: "Eight-head high-speed DTF", description: "Expanded throughput for continuous production.", mediaId: "hardware-dtf608", href: "/en/hardware/dtf608/" },
-        { name: "OVEN604", type: "Powder and curing system", description: "Powdering, heating, cooling and take-up in one line.", mediaId: "hardware-oven604", href: "/en/hardware/oven604/" }
+        { name: "DTF604", type: "Four-head DTF workhorse", description: "8 m²/h dependable speed for everyday volume.", mediaId: "hardware-dtf604", href: "/en/hardware/dtf604/" },
+        { name: "DFG604", type: "DTF · Integrated adhesive foil", description: "Print color and adhesive simultaneously for high-margin metallic foil transfers.", mediaId: "hardware-dtg604", href: "/en/hardware/dfg604/" },
+        { name: "DTF608", type: "Eight-head 18 m²/h flagship", description: "Dual four-head throughput built for high-volume factories.", mediaId: "hardware-dtf608", href: "/en/hardware/dtf608/" },
+        { name: "OVEN604", type: "Cut-and-use powder curing", description: "Auto-powdering, 3-zone curing, cooling and cut-on-the-fly take-up.", mediaId: "hardware-oven604", href: "/en/hardware/oven604/" }
       ]
     },
     download: {
       label: "Download",
       title: "MAIXON TOOL V9.2",
-      body: "Official Windows 7 / 10 / 11 installers available in V9.2 and V9.2.1 guided editions.",
-      button: "Download software",
+      body: "Official Windows 7 / 10 / 11 installers in V9.2 and V9.2.1 guided editions—deploy to your floor in minutes.",
+      button: "Get official installer",
       integrity: "View file integrity"
     },
     support: {
       label: "Support",
-      title: "Support from setup to production.",
-      body: "Access software walkthroughs, hardware documentation, licensing plans and direct technical support.",
+      title: "From day one to full-scale output.",
+      body: "Interactive walkthroughs, hardware specs, flexible licensing and direct factory-engineer support.",
       guide: "Usage guides",
       contact: "Contact support",
-      authorization: "Get a license"
+      authorization: "Get licensed"
     },
     footer: {
       statement: "MAIXON · PRINT PRODUCTION SUITE · V9.2",

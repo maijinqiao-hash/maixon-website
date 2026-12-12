@@ -30,50 +30,50 @@ export const aiSamplesCopy: Record<V86Locale, AiSamplesCopy> = {
         key: 'extract',
         poster: 'ai-sample-extract',
         label: '提取印花',
-        title: '把目标图案，从参考画面里完整拆出来。',
-        description: '从成衣实拍或实物参考图中提取印花并自选清晰度，需要透明背景时可同步开启自动抠图，确认后直接送入生产。'
+        title: '从成衣实拍中，还原无畸变高清印花。',
+        description: '隔空剥离面料褶皱与环境干扰，自选输出精度并一键同步去底，样衣照瞬间变身可印原稿。'
       },
       {
         key: 'cutout',
         poster: 'ai-sample-cutout',
         label: '印花抠图',
-        title: '留下印花主体，把背景清理干净。',
-        description: '对照原图放大核对轮廓、文字内孔与细线边缘，保存透明 PNG 后直接衔接 DTF、DTG 或半色调。'
+        title: '发丝级精准去底，透明边缘利落如刀。',
+        description: '高倍分屏检视字母镂空与纤细轮廓，输出纯净透明 PNG，直接投入 DTF、DTG 或网点产线。'
       },
       {
         key: 'upscale',
         poster: 'ai-sample-upscale',
         label: 'AI 变清晰',
-        title: '放大图稿尺寸，同时守住边缘细节。',
-        description: '支持 2×、4×、6× 放大并在对比视图核对线条与文字，保存后即可按成品尺寸继续排版。'
+        title: '最高 6× 超清重构，细节锋利如初。',
+        description: '突破低清来图瓶颈，智能重塑笔画锐度与肌理层次，放大至成品物理尺寸依然经得起细看。'
       },
       {
         key: 'edit',
         poster: 'ai-sample-edit',
         label: '用指令改图',
-        title: '哪里要改、哪里保留，一句写清。',
-        description: '用文字写明局部颜色或元素修改与保留区域，处理后通过前后对比逐项确认无误再送产。'
+        title: '一句精准指令，局部换色改款即刻成型。',
+        description: '指定改动目标与锁定保留区域，省去繁琐手动重绘，同屏校验无误后秒速切入生产。'
       },
       {
         key: 'expand',
         poster: 'ai-sample-expand',
         label: 'AI 扩图',
-        title: '画面不够宽时，四边自然延展留白。',
-        description: '分别设定上、下、左、右扩展像素以适配目标画布比例，并直接核对新旧接缝衔接效果。'
+        title: '四边智能延展，无缝适配任意画布比例。',
+        description: '独立设定四向像素延展，自然补全背景肌理与构图留白，彻底告别强行拉伸变形。'
       },
       {
         key: 'crop',
         poster: 'ai-sample-crop',
         label: '印花裁切',
-        title: '收整四周留白，只保留目标印花范围。',
-        description: '快速裁出完整印花主体并保持边缘清晰，裁切与抠图分工明确，按实际工序依次衔接。'
+        title: '一键收紧留白，精准锁定印花黄金构图。',
+        description: '自动裁去多余白边并完整护住文字与边饰，输出干净紧凑的主体画幅，加速后续批量排版。'
       },
       {
         key: 'vector',
         poster: 'ai-sample-vector',
         label: '转矢量',
-        title: '从位图，转为可继续编辑的 SVG 路径。',
-        description: '生成矢量路径并放大检查轮廓与色块细节，保存 SVG 后可直接用于后续精修与排产。'
+        title: '位图秒转可编辑 SVG，无限放大不失真。',
+        description: '精准重建闭合轮廓与纯净色块路径，输出标准矢量文件，满足品牌精修与高精度特种印制。'
       }
     ]
   },
@@ -84,50 +84,50 @@ export const aiSamplesCopy: Record<V86Locale, AiSamplesCopy> = {
         key: 'extract',
         poster: 'ai-sample-extract',
         label: 'Extract Print',
-        title: 'Pull the clean graphic out of a reference photo.',
-        description: 'Extract artwork from garment photos or physical references with selectable quality and optional background removal, then send straight to print.'
+        title: 'Recover flat, print-ready artwork from garment photos.',
+        description: 'Strip away fabric folds and lighting distortion with selectable clarity and one-click transparency—turning sample photos into production masters.'
       },
       {
         key: 'cutout',
         poster: 'ai-sample-cutout',
         label: 'Remove Background',
-        title: 'Keep the print. Clear the background cleanly.',
-        description: 'Inspect outlines, letter openings and fine edges against the original, save a transparent PNG and continue into DTF, DTG or Halftone.'
+        title: 'Razor-clean transparency down to the finest stroke.',
+        description: 'Inspect letter counters and delicate outlines at high magnification, save a spotless transparent PNG and route straight into DTF, DTG or Halftone.'
       },
       {
         key: 'upscale',
         poster: 'ai-sample-upscale',
         label: 'Enhance',
-        title: 'Scale up artwork while holding crisp edges.',
-        description: 'Select 2×, 4× or 6× enlargement, inspect lines and text in split view, and save ready for physical print sizing.'
+        title: 'Up to 6× high-definition reconstruction with crisp edges.',
+        description: 'Overcome low-res client files by rebuilding sharp typography and texture—holding razor detail all the way to full physical print scale.'
       },
       {
         key: 'edit',
         poster: 'ai-sample-edit',
         label: 'Edit with Instructions',
-        title: 'State what changes and what stays intact.',
-        description: 'Describe color or element changes alongside areas to preserve, then verify side by side before moving into production.'
+        title: 'One sharp prompt to recolor or restyle—without redrawing.',
+        description: 'Target specific colors or motifs while locking untouched areas, verify side by side and launch straight into print.'
       },
       {
         key: 'expand',
         poster: 'ai-sample-expand',
         label: 'Expand',
-        title: 'Extend canvas edges naturally.',
-        description: 'Set top, bottom, left and right pixel expansion to match a target canvas shape and inspect every seam before saving.'
+        title: 'Seamless four-way canvas extension for any print ratio.',
+        description: 'Extend top, bottom, left and right pixels independently with natural texture continuity—no awkward stretching required.'
       },
       {
         key: 'crop',
         poster: 'ai-sample-crop',
         label: 'Crop Print',
-        title: 'Tighten canvas bounds around the target print.',
-        description: 'Trim excess margins while keeping lettering and borders intact, separate from background removal so steps stay clean.'
+        title: 'Snap bounds tightly around the hero graphic in one click.',
+        description: 'Trim wasted margins automatically while protecting typography and borders, accelerating every downstream batch layout.'
       },
       {
         key: 'vector',
         poster: 'ai-sample-vector',
         label: 'Vectorize',
-        title: 'Turn raster artwork into editable SVG paths.',
-        description: 'Generate an SVG vector file, zoom in to inspect contours and paths, and save ready for editing or prepress.'
+        title: 'Convert raster artwork into infinitely scalable SVG paths.',
+        description: 'Rebuild crisp closed contours and clean color fills into editable vectors ready for brand refinement and specialty printing.'
       }
     ]
   }

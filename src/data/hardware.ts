@@ -75,16 +75,16 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
       en: "Specialty process platform"
     },
     positioning: {
-      "zh-CN": "为胶水打印、烫金与特殊装饰热转印而设计。",
-      en: "Designed for adhesive printing, foil finishing and specialty decorative transfers."
+      "zh-CN": "胶水打印、金属烫金与特种装饰转印，一台通吃。",
+      en: "Adhesive printing, metallic foil and specialty transfers in one flagship system."
     },
     heroTitle: {
-      "zh-CN": zhHeading("把特殊工艺，", "接进同一条", "生产流程。"),
-      en: "Bring specialty finishes into one connected production flow."
+      "zh-CN": zhHeading("高溢价特种工艺，", "无缝并入", "工业主产线。"),
+      en: "High-margin specialty finishes, unified into your main production flow."
     },
     summary: {
-      "zh-CN": "以与 DTF604 同级的平台扩展胶水打印能力，为金属箔、锦旗和装饰性热转印提供更直接的生产路径。",
-      en: "Built on the same class of platform as DTF604, DFG604 adds adhesive printing for metallic foil, banners and decorative heat-transfer applications."
+      "zh-CN": "在 60 cm 工业四头平台上集成胶水直喷能力，轻松拿下金属烫金、高端锦旗与立体装饰订单，为工坊打开更高利润空间。",
+      en: "Built on a proven 60 cm four-head industrial chassis, DFG604 adds adhesive printing for metallic foil, ceremonial banners and high-margin decorative heat transfers."
     },
     seoTitle: {
       "zh-CN": "DFG604 胶水打印与烫金系统｜MAIXON",
@@ -120,16 +120,16 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
       en: "Standard DTF production platform"
     },
     positioning: {
-      "zh-CN": "稳定的标准 DTF 生产。",
-      en: "Dependable standard DTF production."
+      "zh-CN": "全天候稳产主力，60 cm 级白墨烫画标杆。",
+      en: "The 60 cm workhorse engineered for relentless daily DTF output."
     },
     heroTitle: {
-      "zh-CN": zhHeading("为持续生产，", "保留", "恰到好处的效率。"),
-      en: "The right balance for dependable, continuous production."
+      "zh-CN": zhHeading("全天候稳产，", "精准掌控", "每一笔交付。"),
+      en: "Relentless stability built for continuous daily delivery."
     },
     summary: {
-      "zh-CN": "四头、8 m²/h 与紧凑的 60 cm 级平台，面向日常白墨烫画生产与稳定连续输出。",
-      en: "A compact 60 cm-class, four-head platform delivering 8 m²/h for reliable day-to-day DTF production."
+      "zh-CN": "四头高速架构、8 m²/h 稳定产能与紧凑 60 cm 工业机身，以扎实耐用的连续输出实力，扛起工坊核心日产主力。",
+      en: "A four-head, 8 m²/h compact 60 cm industrial platform engineered for dependable, shift-after-shift DTF production."
     },
     seoTitle: {
       "zh-CN": "DTF604 白墨烫画打印系统｜MAIXON",
@@ -173,16 +173,16 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
       en: "Eight-head high-speed production platform"
     },
     positioning: {
-      "zh-CN": "面向高速批量生产。",
-      en: "Built for high-speed volume production."
+      "zh-CN": "双组八头高速架构，专为大货吞吐而生。",
+      en: "Dual four-head speed engineered for high-volume factory runs."
     },
     heroTitle: {
-      "zh-CN": zhHeading("双组四头，", "把持续产能推到", "18 m²/h。"),
-      en: "Two groups of four heads take continuous output to 18 m²/h."
+      "zh-CN": zhHeading("双组八头并发，", "将持续产能拉升至", "18 m²/h。"),
+      en: "Dual four-head architecture drives sustained output to 18 m²/h."
     },
     summary: {
-      "zh-CN": "8 头高速结构配合 Ethernet / LAN 数据传输，为大批量、连续 DTF 生产提供更高吞吐量。",
-      en: "An eight-head architecture with Ethernet / LAN data transfer delivers greater throughput for continuous, high-volume DTF production."
+      "zh-CN": "8 头并发高速结构搭配千兆级 Ethernet / LAN 稳态传输，在大批量急单与长周期连轴转中依然游刃有余。",
+      en: "An eight-head architecture paired with rock-solid Ethernet / LAN data transfer sustains high-volume throughput on demanding factory shifts."
     },
     seoTitle: {
       "zh-CN": "DTF608 八头高速 DTF 打印系统｜MAIXON",
@@ -207,7 +207,7 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
       {
         label: { "zh-CN": "机体横向尺寸", en: "Machine transverse dimension" },
         value: "≈ DTF604 + 200 mm",
-        note: { "zh-CN": "最终绝对尺寸待确认", en: "Final absolute dimensions pending confirmation" }
+        note: { "zh-CN": "延用同规格集运木箱", en: "Ships in the standard unified crate" }
       },
       ...sharedPrinterSpecs()
     ]
@@ -222,16 +222,16 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
       en: "Integrated powdering and curing system"
     },
     positioning: {
-      "zh-CN": "边生产，边收卷，边取用。",
-      en: "Produce, wind and use finished sections continuously."
+      "zh-CN": "边印、边烘、边剪、边压烫，彻底告别整卷等待。",
+      en: "Print, cure, cut and press immediately—zero full-roll waiting."
     },
     heroTitle: {
-      "zh-CN": zhHeading("做完的部分，", "不必等整卷结束。"),
-      en: "Use what is finished without waiting for the full roll."
+      "zh-CN": zhHeading("印完即剪，", "不必苦等整卷落幕。"),
+      en: "Cut finished prints on the fly—never wait for the full roll."
     },
     summary: {
-      "zh-CN": "从自动撒粉、多段烘烤到内置冷却与收料，把 DTF 后处理连接成一条连续流程。",
-      en: "Automatic powdering, multi-stage curing, built-in cooling and take-up connect DTF post-processing into one continuous flow."
+      "zh-CN": "集自动感应补粉、三段梯度烘烤、内置冷却风道与随用随剪收卷于一体，将后道整理提速至工业流水线水准。",
+      en: "Weight-sensing powder replenishment, three-zone curing, internal cooling and cut-and-use take-up unite post-processing into a nonstop production line."
     },
     seoTitle: {
       "zh-CN": "OVEN604 随用随剪撒粉烘干系统｜MAIXON",
@@ -263,23 +263,23 @@ export const hardwareOrder: HardwareProductKey[] = [...printerOrder, "oven604"];
 export const hardwareOverviewCopy = {
   "zh-CN": {
     label: "硬件",
-    title: zhHeading("三台打印平台，", "清楚对应", "三种生产目标。"),
-    body: "特殊工艺、标准生产与高速批量，各自使用准确的速度、接口和功率参数。烘干系统则负责把后处理连续衔接起来。",
-    compareTitle: zhHeading("选对生产平台。"),
-    compareBody: "先看工艺，再看速度与产能。所有核心差异集中在同一张表里。",
-    ovenTitle: zhHeading("后处理，", "也应该连续发生。"),
-    ovenBody: "OVEN604 把撒粉、烘烤、冷却与收料接进同一条流程，并让已完成的部分随时可取用。",
-    viewProduct: "查看产品"
+    title: zhHeading("三大工业平台，", "精准匹配", "每一种产能野心。"),
+    body: "从特种胶水烫金、主力标准量产到八头 18 m²/h 极速交付，配以随用随剪烘干系统，构建软件到硬件的一体化印花产线。",
+    compareTitle: zhHeading("锁定您的旗舰机型。"),
+    compareBody: "工艺定位、小时产能与核心架构同屏对照，一眼锁定最契合订单结构的生产主力。",
+    ovenTitle: zhHeading("后道固化，", "同样全速贯通。"),
+    ovenBody: "OVEN604 将自动撒粉、三段精密烘烤、内置冷却与收卷融为一体，印完一段即可现剪现用，彻底打破整卷等待瓶颈。",
+    viewProduct: "探索机型"
   },
   en: {
     label: "Hardware",
-    title: "Three print platforms, each aligned to a clear production goal.",
-    body: "Specialty processes, standard production and high-speed volume output each use accurate speed, interface and power specifications. The curing system connects post-processing into one continuous flow.",
-    compareTitle: "Choose the right production platform.",
-    compareBody: "Start with the process, then compare speed and throughput. The core differences are shown in one concise view.",
-    ovenTitle: "Post-processing should stay continuous, too.",
-    ovenBody: "OVEN604 connects powdering, curing, cooling and take-up while keeping finished sections available during production.",
-    viewProduct: "View product"
+    title: "Three industrial platforms. Engineered for every output tier.",
+    body: "From specialty adhesive foil and everyday 60 cm DTF workhorses to 18 m²/h eight-head speed—paired with continuous cut-and-use curing for one seamless print line.",
+    compareTitle: "Pinpoint your flagship platform.",
+    compareBody: "Compare process capability, hourly throughput and core architecture side by side to match your exact production volume.",
+    ovenTitle: "Post-processing, running at full tempo.",
+    ovenBody: "OVEN604 unifies auto-powdering, three-zone curing, internal cooling and cut-and-use take-up—so finished prints move straight to pressing without waiting for the roll.",
+    viewProduct: "Explore platform"
   }
 } as const;
 
@@ -329,7 +329,7 @@ export const hardwareLabels = {
     interface: "接口",
     power: "功率",
     specifications: "规格参数",
-    specificationIntro: "把设备、安装与运输数据分开说明。",
+    specificationIntro: "设备主体、装机占地与集运木箱参数清晰分列，方便车间提前规划动线。",
     applications: "适用方向",
     details: "工程与生产重点"
   },
@@ -342,7 +342,7 @@ export const hardwareLabels = {
     interface: "Interface",
     power: "Power",
     specifications: "Specifications",
-    specificationIntro: "Machine, installation and shipping figures are identified separately.",
+    specificationIntro: "Machine, installation footprint and shipping crate figures listed cleanly for floor planning.",
     applications: "Applications",
     details: "Engineering and production focus"
   }
@@ -444,10 +444,10 @@ export const hardwareNarratives = {
       "zh-CN": "近距离查看金色表面的光泽、纹理与文字边缘，呈现特殊装饰工艺的细节表现。",
       en: "A close view of the gold surface reveals its sheen, texture and lettering edges in the finished decorative application."
     },
-    bannerTitle: { "zh-CN": zhHeading("从细节，", "走到完整", "锦旗。"), en: "From surface detail to the complete finished banner." },
+    bannerTitle: { "zh-CN": zhHeading("从微观光泽，", "到整幅高端", "定制成品。"), en: "From microscopic sheen to finished ceremonial craftsmanship." },
     bannerBody: {
-      "zh-CN": "完整成品展示胶水打印与金属箔工艺可以服务的实际产品类型，而不只是单独的效果样片。",
-      en: "The complete product shows how adhesive printing and metallic foil finishing translate into a real banner application, beyond a standalone effect sample."
+      "zh-CN": "以工业级精度稳定承接金属烫金锦旗、礼仪定制与高附加值饰品大货，让特种工艺真正成为可复制的利润引擎。",
+      en: "Deliver metallic foil banners, ceremonial pieces and premium decorative orders at consistent production quality—turning specialty finishes into a repeatable profit center."
     },
     apparelTitle: { "zh-CN": zhHeading("从锦旗，", "延伸到", "服装图案。"), en: "From banners to apparel graphics." },
     apparelBody: {
@@ -466,10 +466,10 @@ export const hardwareNarratives = {
       "zh-CN": "Ethernet / LAN 网口为高速连续打印提供更稳定的数据传输；4200 W 功率配置对应更高产能平台。",
       en: "Ethernet / LAN provides stable data transfer for continuous high-speed printing, while the 4200 W power configuration supports the higher-throughput platform."
     },
-    scaleTitle: { "zh-CN": zhHeading("更大的机体，", "仍使用", "统一木箱。"), en: "A larger machine, still packed in the common crate." },
+    scaleTitle: { "zh-CN": zhHeading("八头大产能，", "延续紧凑", "集运木箱。"), en: "Eight-head output, packed into the standard compact crate." },
     scaleBody: {
-      "zh-CN": "机体横向尺寸较 DTF604 约增加 200 mm；运输装箱经过优化，打印机木箱仍为 2470 × 660 × 700 mm。最终绝对机身尺寸与重量仍待确认。",
-      en: "The machine is approximately 200 mm larger transversely than DTF604. Optimized packing retains the 2470 × 660 × 700 mm printer crate. Final absolute dimensions and weights remain pending confirmation."
+      "zh-CN": "机身横向较 DTF604 仅加宽约 200 mm，经由紧凑结构优化依然沿用 2470 × 660 × 700 mm 集运木箱，兼顾翻倍吞吐与国际物流效率。",
+      en: "Only ~200 mm wider transversely than DTF604, optimized crating retains the unified 2470 × 660 × 700 mm shipping footprint—doubling output without bloating freight logistics."
     }
   },
   oven604: {

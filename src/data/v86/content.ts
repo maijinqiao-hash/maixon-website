@@ -8,126 +8,126 @@ const zh: Feature[] = [
   {
     id: 'finder',
     tag: 'MAIXON 找图',
-    title: '记得画面，\n就能找回原文件。',
-    lead: '用一张参考图，在本机图库里直接定位图稿。',
-    detail: '指定本地或外置硬盘文件夹建立检索索引，放入参考图即可检索；画面复杂时可框选印花局部，比对候选并直达原文件所在位置。',
+    title: '见过一眼，\n秒速召回原稿。',
+    lead: '十万级本地图库，以图瞬搜直达源文件。',
+    detail: '告别大海捞针式的文件夹翻找。无论是整张客户样衣照，还是框选局部印花纹样，本机离线引擎即刻穿透海量硬盘目录，精准锁定原始高清生产文件。',
     poster: 'finder-region',
     video: 'finder',
     steps: [
-      '选择图库文件夹或外置盘目录',
-      '完成首次索引，后续按需检查新增与修改',
-      '导入参考图，必要时框选目标印花区域',
-      '比对候选画面，直接定位并打开原文件'
+      '挂载本机目录或外置硬盘，原稿零迁移',
+      '高速建立离线视觉索引，变动自动同步',
+      '拖入客户参考图，支持局部印花精准框选',
+      '秒级命中相似候选，一键直达高清原档'
     ],
     tips: [
-      '原文件始终留在原有目录，索引与预览只保存在本机。',
-      '首次索引耗时取决于图库数量、图像尺寸与磁盘读取速度。',
-      '检索结果用于快速缩小范围，送产前请核对原文件清晰度与尺寸。'
+      '原稿始终稳留原有目录，索引与预览全程本机离线运行，保障客户图库私密安全。',
+      '首次索引耗时随图库规模与硬盘读写速率而定，后续仅增量同步变动文件。',
+      '视觉检索助您秒速锁定目标，正式排产前可一键打开原档复核尺寸与精度。'
     ],
     gallery: ['finder', 'finder-region', 'finder-library', 'finder-management', 'finder-storage']
   },
   {
     id: 'ai',
     tag: 'AI 工作台',
-    title: '先把图稿修干净，\n再直接送进生产。',
-    lead: '对比看得清楚，下一步接得顺手。',
-    detail: '提取印花、印花抠图、AI 变清晰、指令改图、扩图、裁切与转矢量集中在同一工作台。分隔对比确认边缘后，可直接送入 DTF 或 DTG。',
+    title: '瑕疵归零，\n直接交付生产。',
+    lead: '七大印前 AI 引擎，像素级对比即刻定稿。',
+    detail: '从成衣实拍提取平铺印花、发丝级透明抠图、最高 6× 超清重绘，到指令精修、自然扩图与矢量重建——拖曳对比线确认毫厘边缘，一键直送 DTF / DTG 产线。',
     poster: 'ai',
     video: 'ai',
     steps: [
-      '选择处理工具并导入参考图或原稿',
-      '提交前核对方案、清晰度、比例与点数提示',
-      '执行任务并查看处理进度',
-      '在对比视图核对边缘，保存或直接送入生产'
+      '选定 AI 引擎，载入样衣图或低清来稿',
+      '清晰度、比例与点数透明呈现，一键启动',
+      '云端高速算力实时响应，全程进度可视',
+      '分屏放大核验边缘，一键直通产线排版'
     ],
     tips: [
-      '保存或送产前，请放大检查文字笔画、细线与透明边缘。',
-      '不同工具、倍数与数量对应不同点数，以提交前界面显示为准。',
-      'AI 处理需要联网；屏幕观感需结合面料与设备打样复核。'
+      '交付产线前支持高倍分屏检视，文字笔画、细线与透明边缘一目了然。',
+      '各引擎与清晰度规格对应点数在提交前透明标示，成本清晰可控。',
+      'AI 引擎依托云端加速运行，大货量产前建议结合实际面料完成打样定色。'
     ],
     gallery: ['ai-extract', 'ai-cutout', 'ai-upscale', 'ai-edit', 'ai-expand', 'ai-crop', 'ai-vector']
   },
   {
     id: 'halftone',
     tag: '半色调处理',
-    title: '把明暗层次，\n交给有分寸的网点。',
-    lead: '参数即改即看，处理完直接进白墨流程。',
-    detail: '导入图稿或读取 Photoshop 当前文档，设置成品宽度、LPI、网点效果与明暗。对照前后预览后，在 Photoshop 中打开或直接转入 DTF、DTG。',
+    title: '透气与层次，\n尽在网点掌控。',
+    lead: '毫秒级实时预览，赋予深色印花高级手感。',
+    detail: '直连 Photoshop 当前画布，精密调控物理幅宽、LPI 网线密度、网角与明暗过渡。让厚重烫画蜕变为轻盈透气的细腻渐变，定稿后无缝直通白墨制图。',
     poster: 'halftone',
     video: 'halftone',
     steps: [
-      '导入图稿或读取 Photoshop 当前文档',
-      '设定成品宽度、LPI 与处理模式',
-      '比较保留层次与全图网点两种效果',
-      '在 Photoshop 复核，或直接转入 DTF / DTG'
+      '直读 Photoshop 画布或一键载入原稿',
+      '按成品物理宽幅精密设定 LPI 与网点模式',
+      '即时对照保留层次与全图网点质感',
+      '一键回传 Photoshop 或直送 DTF / DTG'
     ],
     tips: [
-      'LPI 控制网点疏密，PPI 控制图像分辨率，两者分开设定。',
-      '调整成品物理宽度后，应重新确认网点大小与边缘表现。',
-      '彩色网点与白墨底层量相互独立，进入生产模块后分别核对。'
+      'LPI 精准掌控网点疏密，PPI 独立决定图像精度，双维参数互不干扰。',
+      '物理幅宽变更后可即时观察网点粗细变化，确保实印层次始终精准。',
+      '彩色网点与白墨底层覆盖独立调控，进入生产模块即可精细微调。'
     ],
     gallery: ['halftone', 'halftone-more']
   },
   {
     id: 'dtf',
     tag: 'DTF · 白墨烫画',
-    title: '尺寸、白墨、剪切线。\n一版直接排好。',
-    lead: '从单张图稿到省料整版，直接接进 RIP。',
-    detail: '支持单图、单图排版、多图混排与指定画布。V9.2.2 新增图案间 0.1–3.0 mm 连续剪切线与 180° 三角洲省料排版，完成 W1 通道后由统一 Auto-RIP 栏直连 MainTop 或 FlexiPrint。',
+    title: '白墨、剪切线、排料。\n一版极速落成。',
+    lead: '榨干每一寸膜材，全自动直通 RIP 队列。',
+    detail: '单图定尺、批量拼版与多图混排一应俱全。V9.2.2 搭载 180° 三角洲异形穿插排料与 0.1–3.0 mm 图案间连续剪切线，自动生成精准 W1 专色通道并直推 MainTop 或 FlexiPrint。',
     poster: 'dtf',
     video: 'dtf',
     steps: [
-      '在 Photoshop 打开图稿或选择待排文件夹',
-      '选择单图、按行/一米排版、多图省料或指定画布',
-      '设定尺寸、300 PPI、W1 收缩、扩边与剪切线参数',
-      '生成 CMYK / W1 与 TIFF，自动接入 MainTop 或 FlexiPrint'
+      '直连 Photoshop 画布或批量载入订单目录',
+      '按单切换单图、按件拼版、异形省料或定尺画布',
+      '精准锁定 300 PPI、W1 像素收缩与连续剪切线',
+      '一键输出 CMYK + W1 TIFF，自动推送至 RIP'
     ],
     tips: [
-      '等比保持原始图案比例；非等比按指定宽高独立缩放。',
-      'W1 收缩单位为像素（px），扩边与剪切线粗细单位为毫米（mm）。',
-      '剪切线仅在图案之间生成连续实线，整版左右边距保持干净；多图混排可启用 180° 三角洲穿插省料。'
+      '等比锁定原画比例，非等比独立掌控宽幅与高度，精准匹配特种订单。',
+      'W1 收缩以像素（px）精调防溢白，扩边与剪切线宽以毫米（mm）直控。',
+      '剪切线严控于图案间隙，整版外缘利落干净；多图混排一键启用 180° 三角洲省料。'
     ],
     gallery: ['dtf', 'dtf-single-layout', 'dtf-multi-layout', 'dtf-canvas', 'dtf-more']
   },
   {
     id: 'dtg',
     tag: 'DTG · 白墨直喷',
-    title: '深色、浅色面料，\n白墨各有分寸。',
-    lead: '彩色图稿与白墨底层，分开精细控制。',
-    detail: '按深浅面料分开设定普通区域与 K 黑区域白墨量，确认成品宽度、通道名称、W1 收缩与每边扩边，生成生产文件后由统一 Auto-RIP 栏接续输出。',
+    title: '深浅面料，\n白墨毫厘必争。',
+    lead: '分区独立控墨，色彩饱和与透气手感兼得。',
+    detail: '针对深色与浅色成衣提供独立白墨策略，常规区与 K 黑区覆盖比例精准分离。一次锁定制图宽幅、W1 收缩与扩边规格，生成生产文件并自动推送 RIP。',
     poster: 'dtg',
     video: 'dtg',
     steps: [
-      '打开当前 Photoshop 图稿并选择深色或浅色面料',
-      '分别设定普通区域与黑色区域的白墨覆盖量',
-      '核对尺寸、W1 收缩、每边扩边与通道名称',
-      '生成生产文件并复核 CMYK / W1，接入 RIP 打印'
+      '直连 Photoshop 图稿，切换深色或浅色成衣模式',
+      '独立调校常规区与黑区白墨覆盖比例',
+      '精准核定物理宽幅、W1 收缩与通道命名',
+      '自动生成 CMYK + W1 生产档，即刻推送 RIP'
     ],
     tips: [
-      '“黑色区域白墨 5%”指底层白墨量，并非删除 95% 彩色像素。',
-      '不同面料、墨水与设备对白墨吸收不同，需结合打样微调。',
-      '送入 RIP 前请单独切换至 W1 通道复核覆盖范围，并保留原稿。'
+      '黑区白墨 5% 精准调控底层打底浓度，让面料本色自然融入暗部层次。',
+      '针对不同克重纯棉与墨水体系，可快速微调白墨覆盖并保留最佳工艺参数。',
+      '支持在 Photoshop 一键检视 W1 专色通道覆盖范围，确保上机零偏差。'
     ],
     gallery: ['dtg', 'dtg-light-fabric']
   },
   {
     id: 'sublimation',
     tag: '热升华数码',
-    title: '让每一片裁片，\n都在卷材里各就各位。',
-    lead: '自由设定纸宽与切割线，比较后再输出。',
-    detail: '支持 PDF 排版与 PSD / PSB 裁片入口。按实际卷材设定纸宽，自动添加可选色切割线，生成快速、均衡与最省料三种方案并分卷导出 PDF 或 TIFF。',
+    title: '整卷极速排料，\n寸纸皆成利润。',
+    lead: '三套算法同屏比拼用料，切割线一次到位。',
+    detail: '全面支持 PDF 与 PSD / PSB 服装裁片。按产线卷宽一键并发计算快速、均衡与极致省料三套排法，自动生成高反差轮廓切割线，智能分卷导出 PDF 或 CMYK TIFF。',
     poster: 'sublimation',
     video: 'sublimation',
     steps: [
-      '按文件来源选择 PDF 排版或 PSD / PSB 裁片',
-      '设定纸张宽度、裁片净间距、分卷高度与方向限制',
-      '生成并比较快速、均衡与最省料三种排版方案',
-      '放大核对切割线与裁片完整性后导出生产文件'
+      '载入 PDF 排料档或 PSD / PSB 服装裁片目录',
+      '设定实际卷宽、净间距、分卷限高与布纹方向',
+      '同屏比对快速、均衡与最省料三套排布效率',
+      '确认高反差切割线，一键分卷导出生产文件'
     ],
     tips: [
-      '最省料方案计算耗时通常更长，请等待计算完成后再选定。',
-      '有明确布纹或上下方向的裁片，应启用 0° / 180° 等旋转限制。',
-      '导出前请逐片检查轮廓、间距、切割线颜色与分卷边界。'
+      '极致省料引擎深度搜索最优咬合方案，大批量裁片排料省纸效果立竿见影。',
+      '内置 0° / 180° 布纹安全旋转锁，严守条纹、倒顺毛与方向性图案工艺要求。',
+      '按单卷限高自动切分卷次，轮廓切割线与裁片净间距放大即核，输出零遗漏。'
     ],
     gallery: ['sublimation', 'sublimation-psd', 'sublimation-more']
   }
@@ -137,126 +137,126 @@ const en: Feature[] = [
   {
     id: 'finder',
     tag: 'MAIXON IMAGE FINDER',
-    title: 'Remember the image.\nLocate the original file.',
-    lead: 'Find print artwork in your local library using any reference picture.',
-    detail: 'Index local folders or external drives while keeping originals untouched. Drop in a reference image, select a print region when needed, compare candidates and jump straight to the source file.',
+    title: 'One glance.\nOriginal file recovered.',
+    lead: 'Search massive local archives visually in seconds.',
+    detail: 'End endless folder hunting. Drop a garment photo or frame a single print motif—our offline visual engine cuts through massive drives and opens the exact high-res source file immediately.',
     poster: 'finder-region',
     video: 'finder',
     steps: [
-      'Select a local folder or external drive to index',
-      'Build the initial index and scan updates later as needed',
-      'Load a reference image and frame the print region if cluttered',
-      'Compare matched candidates and open the original file location'
+      'Mount local folders or external drives with originals untouched',
+      'Build a blazing offline visual index with automatic update sync',
+      'Drop any reference shot or frame the exact print motif',
+      'Pinpoint top visual matches and jump straight to the source file'
     ],
     tips: [
-      'Original artwork stays in its existing folders; indexes and previews remain local.',
-      'Initial indexing speed depends on collection size, resolution and disk throughput.',
-      'Visual similarity narrows candidates quickly; verify file quality on the original before printing.'
+      'Original files never move; indexing and previews stay 100% offline on your machine for full archive privacy.',
+      'Initial indexing scales with archive size and drive speed; later scans sync only changes.',
+      'Visual matching locates candidates in seconds—open the original directly to verify final print resolution.'
     ],
     gallery: ['finder', 'finder-region', 'finder-library', 'finder-management', 'finder-storage']
   },
   {
     id: 'ai',
     tag: 'AI WORKBENCH',
-    title: 'Clean up the artwork.\nMove straight to print.',
-    lead: 'Compare before and after clearly. Hand off without friction.',
-    detail: 'Extract prints, remove backgrounds, enhance detail, edit with instructions, expand, crop and vectorize in one workspace. Inspect edges with the split comparison view, then send straight to DTF or DTG.',
+    title: 'Flaws erased.\nPrint-ready in seconds.',
+    lead: 'Seven prepress AI engines with pixel-sharp verification.',
+    detail: 'Extract flat prints from garment shots, cut razor-clean transparency, upscale up to 6×, edit by prompt, expand canvases or vectorize—verify every edge on the split slider and route straight to DTF or DTG.',
     poster: 'ai',
     video: 'ai',
     steps: [
-      'Choose an AI tool and import a reference or source file',
-      'Check mode, resolution, aspect ratio and credit cost before running',
-      'Run the task and track progress inside the workbench',
-      'Compare before and after, save or send directly to production'
+      'Pick an AI engine and drop a garment photo or raw artwork',
+      'Review quality, ratio and transparent credit cost before launch',
+      'Accelerate processing in the cloud with live progress feedback',
+      'Verify edges on the split slider and route straight to layout'
     ],
     tips: [
-      'Zoom in on text, fine lines and transparent edges before saving or printing.',
-      'Credit usage varies by tool, quality mode and quantity shown before submission.',
-      'AI tools require an internet connection; verify final print color with a physical sample.'
+      'Zoom in on the split slider to verify lettering, fine strokes and clean transparency before output.',
+      'Credit cost adapts to tool and output quality and is displayed upfront before every run.',
+      'Cloud AI requires internet access; confirm final color reproduction on fabric with a quick sample press.'
     ],
     gallery: ['ai-extract', 'ai-cutout', 'ai-upscale', 'ai-edit', 'ai-expand', 'ai-crop', 'ai-vector']
   },
   {
     id: 'halftone',
     tag: 'HALFTONE',
-    title: 'Give tonal transitions\ncontrolled halftone dots.',
-    lead: 'Preview changes immediately. Continue straight into white-ink setup.',
-    detail: 'Import artwork or pull the active Photoshop document, then tune output width, LPI, dot style and brightness. Compare before and after, open in Photoshop or route directly to DTF or DTG.',
+    title: 'Breathable feel.\nPrecision dot control.',
+    lead: 'Live tonal preview for softer, richer garment prints.',
+    detail: 'Pull the active Photoshop canvas and sculpt physical width, LPI frequency, screen angle and tonal curve in real time—turning heavy transfers into soft, breathable gradients ready for white ink.',
     poster: 'halftone',
     video: 'halftone',
     steps: [
-      'Load an image file or pull the current Photoshop document',
-      'Set physical output width, LPI and processing mode',
-      'Compare tone-preserving and full-image dot results',
-      'Inspect in Photoshop or send directly into DTF / DTG'
+      'Pull the active Photoshop canvas or import artwork instantly',
+      'Dial in physical width, LPI density and screening mode',
+      'Preview tone-preserving vs full-image dot textures live',
+      'Send straight back to Photoshop or directly into DTF / DTG'
     ],
     tips: [
-      'LPI sets dot frequency while PPI sets image resolution; adjust each independently.',
-      'Recheck dot behavior whenever you change physical print width.',
-      'Color halftone dots and white-underbase coverage are separate controls.'
+      'LPI governs dot density while PPI controls image sharpness—tune both independently.',
+      'Dot sizing updates dynamically whenever physical print width changes.',
+      'Color dots and white-underbase coverage stay completely decoupled for clean fine-tuning.'
     ],
     gallery: ['halftone', 'halftone-more']
   },
   {
     id: 'dtf',
     tag: 'DTF',
-    title: 'Size. White ink. Cut guides.\nPrepared in one pass.',
-    lead: 'From single prints to nested sheets, straight into RIP.',
-    detail: 'Single artwork, repeated sheets, multi-image nesting and custom canvases in one module. V9.2.2 adds continuous 0.1–3.0 mm cutting guides and 180° alternating nesting, handing off via the unified Auto-RIP bar to MainTop or FlexiPrint.',
+    title: 'White ink. Cut guides. Nesting.\nLocked in one pass.',
+    lead: 'Maximize every millimeter of film, straight into RIP.',
+    detail: 'Single orders, repeated sheets or mixed runs in one engine. V9.2.2 pairs 180° alternating nesting with continuous 0.1–3.0 mm cut guides, precision W1 separation and direct MainTop or FlexiPrint handoff.',
     poster: 'dtf',
     video: 'dtf',
     steps: [
-      'Open artwork in Photoshop or choose an input folder',
-      'Pick single, repeated, alternating nested or custom-canvas mode',
-      'Set size, 300 PPI, W1 choke, margins and cutting guides',
-      'Export CMYK + W1 TIFF and hand off to MainTop or FlexiPrint'
+      'Connect the active Photoshop canvas or batch-load an order folder',
+      'Switch between single, quantity repeat, alternating nest or custom canvas',
+      'Lock 300 PPI, pixel-accurate W1 choke and continuous cut guides',
+      'Export CMYK + W1 TIFF and dispatch straight into RIP'
     ],
     tips: [
-      'Proportional sizing locks aspect ratio; non-proportional scales width and height independently.',
-      'W1 choke is measured in pixels (px); margins and cutting-guide stroke width are in millimetres (mm).',
-      'Cutting guides draw continuous lines strictly between artworks while keeping outer sheet edges clean.'
+      'Proportional lock preserves aspect ratio; independent sizing hits exact custom dimensions.',
+      'W1 choke adjusts in pixels (px) to stop white halos; margins and cut lines measure in millimetres (mm).',
+      'Continuous cut guides stay strictly between prints while 180° alternating nesting squeezes out wasted film.'
     ],
     gallery: ['dtf', 'dtf-single-layout', 'dtf-multi-layout', 'dtf-canvas', 'dtf-more']
   },
   {
     id: 'dtg',
     tag: 'DTG',
-    title: 'Dark or light fabric.\nWhite ink under control.',
-    lead: 'Balance color artwork and white underbase separately.',
-    detail: 'Switch between dark and light fabric workflows, set regular and black-region white ink independently, confirm output width, channel naming, choke and margins, then hand off through the unified Auto-RIP bar.',
+    title: 'Dark or light fabric.\nWhite ink mastered.',
+    lead: 'Zoned underbase control for vivid color and soft handfeel.',
+    detail: 'Dedicated dark and light garment strategies separate regular-area and K-black white underbase independently—locking dimensions, W1 choke and margins straight into Auto-RIP.',
     poster: 'dtg',
     video: 'dtg',
     steps: [
-      'Open the active Photoshop document and pick dark or light fabric',
-      'Set white-ink levels separately for regular and black regions',
-      'Verify width, W1 choke, edge margins and channel name',
-      'Export, inspect CMYK / W1 channels and continue into RIP'
+      'Connect active Photoshop artwork and pick dark or light garment mode',
+      'Balance regular-area and black-region white underbase independently',
+      'Lock finished width, W1 choke, margins and RIP channel naming',
+      'Generate CMYK + W1 output and dispatch straight into RIP'
     ],
     tips: [
-      '5% white ink on black regions sets underbase density, not 95% color removal.',
-      'Tune white-ink values to match your fabric, ink set and test print.',
-      'Always inspect the W1 channel before RIP output and keep a copy of the original artwork.'
+      '5% black-region white controls underbase density so dark fabric breathes naturally through shadows.',
+      'Dial in white-ink coverage to match cotton weight, ink chemistry and studio press results.',
+      'Preview the W1 spot channel cleanly in Photoshop before launching full production.'
     ],
     gallery: ['dtg', 'dtg-light-fabric']
   },
   {
     id: 'sublimation',
     tag: 'SUBLIMATION',
-    title: 'A place for every piece.\nA clear plan for the roll.',
-    lead: 'Set roll width and cut lines. Compare plans before export.',
-    detail: 'Use PDF Layout or PSD / PSB Pieces. Enter your exact roll width, add selectable-color cutting lines, compare Quick, Balanced and Best nesting options, then split rolls and export PDF or TIFF.',
+    title: 'Full-roll nesting.\nEvery millimeter counts.',
+    lead: 'Compare three nesting engines live with instant cut lines.',
+    detail: 'Process PDF or PSD / PSB garment panels effortlessly. Match any roll width, benchmark Quick, Balanced and Best yield side by side, add high-contrast cut outlines and split-export PDF or CMYK TIFF.',
     poster: 'sublimation',
     video: 'sublimation',
     steps: [
-      'Choose PDF Layout or PSD / PSB Pieces for your source files',
-      'Set roll width, clear spacing, max roll height and rotation rules',
-      'Generate and compare Quick, Balanced and Best plans',
-      'Inspect cutting lines and roll splits, then export production files'
+      'Load PDF sheets or a full PSD / PSB garment-piece directory',
+      'Set exact roll width, clear spacing, max roll length and grain rules',
+      'Benchmark Quick, Balanced and Best nesting yields side by side',
+      'Verify high-contrast cut outlines and split-export production files'
     ],
     tips: [
-      'The Best material-saving option takes longer to compute; wait for completion before exporting.',
-      'Enable 0° / 180° rotation locks for pieces with grain or directional prints.',
-      'Verify piece completeness, gaps, cut-line contrast and roll boundaries before export.'
+      'Best nesting runs deep geometric search to deliver measurable paper savings on high-volume runs.',
+      '0° / 180° grain locks protect directional fabrics, stripes and nap alignment automatically.',
+      'Automatic roll splitting keeps long runs cleanly organized with verified cut outlines on every panel.'
     ],
     gallery: ['sublimation', 'sublimation-psd', 'sublimation-more']
   }

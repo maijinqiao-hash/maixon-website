@@ -5,20 +5,20 @@ const {id,locale}=Astro.props;const zh=locale==='zh-CN';
 const scene=scenes.find(item=>item.id===id);
 const content={
  'print-team':{
-  title:zh?'从图稿处理，直接进入 RIP。':'From artwork prep straight into RIP.',
-  description:zh?'9.2 统一 Auto-RIP 栏把修图、白墨与排版自动接续至 MainTop 或 FlexiPrint，打印前不再反复导出导入。':'The unified V9.2 Auto-RIP bar hands off prepared artwork, white ink and layouts directly to MainTop or FlexiPrint.',
+  title:zh?'修完即印，无缝接轨 RIP。':'Prepped to print—straight into RIP.',
+  description:zh?'统一 Auto-RIP 通道将精修图稿、专色白墨与整版排料自动推入 MainTop 或 FlexiPrint，让车间产线零等待连续运转。':'The unified V9.2 Auto-RIP bar dispatches refined artwork, spot white ink and nested sheets straight into MainTop or FlexiPrint—keeping presses running nonstop.',
   alt:zh?'印花生产工位实景桌面，显示器显示 MAIXON TOOL V9.2.2 深色 DTF 工作台界面':'Print production desk showing the dark MAIXON TOOL V9.2.2 DTF workspace.',
   route:'maintop/'
  },
  'layout-daylight':{
-  title:zh?'剪切线与省料排版，一次排好。':'Cutting guides and tighter nesting, in one pass.',
-  description:zh?'支持图案间 0.1–3.0 mm 连续剪切线与 180° 三角洲错位省料排版，一版排清尺寸、白墨与留边。':'Continuous 0.1–3.0 mm cutting guides and 180° alternating nesting keep dimensions, white ink and film usage under control.',
+  title:zh?'异形咬合排料，省膜更省工。':'Interlocking nesting. Every millimeter saved.',
+  description:zh?'180° 三角洲穿插排版搭配 0.1–3.0 mm 连续剪切线，在输出前锁死每一毫米的精度与耗材成本。':'180° alternating nesting and continuous 0.1–3.0 mm cut guides lock in dimensional precision and slash film waste before output.',
   alt:zh?'自然光印花工作台桌面实景，显示器显示 MAIXON TOOL V9.2.2 深色多图排版界面':'Daylight design desk showing the dark MAIXON TOOL V9.2.2 multi-image layout interface.',
   route:'features/dtf/'
  },
  'ai-evening':{
-  title:zh?'先对照前后细节，再送进生产。':'Compare the detail. Then send to print.',
-  description:zh?'在深色 AI 工作台对比提取、抠图与放大效果，确认边缘后直接转入 DTF 或 DTG 流程。':'Inspect extraction, cutout and upscale results side by side in the dark AI Workbench, then route straight to DTF or DTG.',
+  title:zh?'暗夜精修，毫厘细节尽收眼底。':'Dark-room precision, edge to edge.',
+  description:zh?'深色工作台专注呈现透明边缘与高倍放大细节，分屏验稿通过后即刻流转至 DTF 或 DTG。':'Inspect razor-clean transparency and up to 6× upscaled detail in the dark AI Workbench, then dispatch straight to DTF or DTG.',
   alt:zh?'傍晚暗调修图工作台实景，显示器显示 MAIXON TOOL V9.2.2 深色 AI 抠图对比界面':'Evening dark-studio desk showing the dark MAIXON TOOL V9.2.2 AI cutout comparison interface.',
   route:'features/ai/'
  }

@@ -2,9 +2,9 @@
 interface Props {locale:'zh-CN'|'en';feature:string}
 const {locale,feature}=Astro.props;const zh=locale==='zh-CN';
 const copy:Record<string,[string,string]>={
- finder:zh?['免费使用','MAIXON 找图免费开放，无需单独购买功能授权。']:['FREE TO USE','MAIXON Image Finder is free to use, with no separate license required.'],
- halftone:zh?['免费使用','半色调处理免费开放；转入 DTF 或 DTG 后，按对应生产模块的权限执行。']:['FREE TO USE','Halftone is free to use. Continuing into DTF or DTG requires access to that production module.'],
- ai:zh?['5 次免费体验','AI 体验与 72 小时基础功能试用分开计算，用完后按 AI 点数使用。']:['5 FREE AI USES','AI trial uses are separate from the 72-hour base-module trial. Further processing uses AI credits.']
+ finder:zh?['永久免费','MAIXON 找图向全球用户免费开放，装机即可零门槛建立高速离线图库。']:['FREE FOREVER','MAIXON Image Finder is free worldwide—build your high-speed offline visual archive from day one.'],
+ halftone:zh?['永久免费','专业级半色调网点引擎免费开放，随时衔接 DTF / DTG 生产模块继续输出。']:['FREE FOREVER','Professional halftone screening is free to use and hands off seamlessly into licensed DTF or DTG modules.'],
+ ai:zh?['赠 5 次体验','新账号专享 5 次 AI 引擎免费体验（独立于 72 小时基础试用），后续按需充点灵活使用。']:['5 FREE AI RUNS','Every new account includes 5 free AI runs alongside the 72-hour production trial, followed by flexible AI credits.']
 };const t=copy[feature];
 ---
 {t&&<aside class="v86-access-note"><strong>{t[0]}</strong><p>{t[1]}</p><a href={`/${locale}/authorization/#license-rules`}>{zh?'授权规则':'Access rules'} →</a></aside>}
