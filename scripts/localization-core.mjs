@@ -12,7 +12,7 @@ const metaNames = new Set(['description','og:title','og:description','twitter:ti
 export const attrs = node => Object.fromEntries((node.attrs || []).map(a=>[a.name,a.value]));
 export function invariant(value) {
   return !/[A-Za-z]/.test(value) || /^(?:©|https?:|mailto:)/.test(value) ||
-    /^(?:MAIXON(?: TOOL)?(?: V[\d.]+)?|MAIXON × MainTop|MainTop|Photoshop|Windows|Windows 10 \/ 11|Windows 7(?: SP1 x64)?|macOS|AI|DTF|DTG|PDF|PSD|PSB|TIFF|PNG|JPG|EPS|RGB|CMYK|DPI|LPI|W1|W2|W3|W5|ICC|English|EN|[\d.,]+\s*(?:mm|cm|m|dpi|DPI|LPI|GB|MB|%|px)|[\d.,]+\s*×\s*[\d.,]+|[\d.,]+\s*(?:mm|cm|m)\s*×\s*[\d.,]+\s*(?:mm|cm|m))$/i.test(value) ||
+    /^(?:MAIXON(?: TOOL)?(?: V[\d.]+)?|MAIXON × MainTop|MainTop|FlexiPrint|RIP|V\d+\.\d+\.\d+|Photoshop|Windows|Windows 10 \/ 11|Windows 7(?: SP1 x64)?|macOS|AI|DTF|DTG|PDF|PSD|PSB|TIFF|PNG|JPG|EPS|RGB|CMYK|DPI|LPI|PPI|W1|W2|W3|W5|ICC|English|EN|[\d.,]+\s*(?:mm|cm|m|dpi|DPI|LPI|GB|MB|%|px)|[\d.,]+\s*×\s*[\d.,]+|[\d.,]+\s*(?:mm|cm|m)\s*×\s*[\d.,]+\s*(?:mm|cm|m))$/i.test(value) ||
     /^[\w.+-]+@[\w.-]+\.[A-Za-z]{2,}$/.test(value);
 }
 export function walkContent(document, fn) {
@@ -41,7 +41,9 @@ export async function htmlFiles(directory) {
 export async function inventory(distRoot, captionRoot) {
   const occurrences=new Map();
   for(const file of await htmlFiles(path.join(distRoot,'en'))) {
-    walkContent(parse(await fs.readFile(file,'utf8')),(_node,_kind,value)=>{
+    const html=await fs.readFile(file,'utf8');
+    if(html.includes('data-manual-v92')) continue;
+    walkContent(parse(html),(_node,_kind,value)=>{
       const key=normalized(value); if(!key || invariant(key)) return;
       occurrences.set(key,(occurrences.get(key)||0)+1);
     });

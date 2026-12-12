@@ -21,18 +21,29 @@ const { locale, productKey } = Astro.props;
 const product = hardwareProducts[productKey];
 const labels = hardwareLabels[locale];
 const photoSizes = "(max-width: 720px) 100vw, (max-width: 1180px) 50vw, 48vw";
+const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
 ---
 
 <article class:list={["hw-product-page", `hw-product-page--${productKey}`]}>
-  <section class="hw-product-hero">
-    <div class="hw-product-hero__copy">
-      <p class="hw-kicker">{product.type[locale]}</p>
-      <h1>{product.name}</h1>
-      <h2>{product.heroTitle[locale]}</h2>
-      <p>{product.summary[locale]}</p>
+  <section class="mx-subpage-hero mx-subpage-hero--wide hw-product-hero">
+    <div class="mx-subpage-hero__bg" data-cinema-parallax aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="/editorial/maintop-hall.webp" />
+        <img src="/editorial/maintop-hall.jpg" width="1344" height="756" alt="" loading="eager" decoding="async" />
+      </picture>
+      <div class="mx-subpage-hero__veil"></div>
     </div>
-    <div class="hw-product-hero__media">
-      <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+    <div class="mx-subpage-hero__inner hw-product-hero__grid">
+      <div class="hw-product-hero__copy">
+        <nav class="mx-subpage-hero__breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><a href={`/${locale}/hardware/`}>{hardwareNavLabel}</a><span>/</span><span>{product.name}</span></nav>
+        <p class="hw-kicker">{product.type[locale]}</p>
+        <h1>{product.name}</h1>
+        <h2>{product.heroTitle[locale]}</h2>
+        <p>{product.summary[locale]}</p>
+      </div>
+      <div class="hw-product-hero__media">
+        <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+      </div>
     </div>
   </section>
 

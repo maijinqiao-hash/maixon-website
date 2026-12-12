@@ -23,18 +23,30 @@ const siteCopy = copy[locale];
   description={description}
   downloadLabel={siteCopy.header.download}
   menuLabel={siteCopy.header.menu}
+  immersiveHeader={true}
 >
   <div class="support-page">
-    <header class="support-page__hero">
-      {backHref && backLabel ? (
-        <a class="support-page__back" href={backHref} aria-label={backLabel}>
-          <span aria-hidden="true">←</span>
-          {backLabel}
-        </a>
-      ) : null}
-      <p class="support-page__label">{label}</p>
-      <h1>{title}</h1>
-      <p class="support-page__lede">{description}</p>
+    <header class="mx-subpage-hero mx-subpage-hero--support support-page__hero">
+      <div class="mx-subpage-hero__bg" data-cinema-parallax aria-hidden="true">
+        <picture>
+          <source type="image/webp" srcset="/editorial/hero-atelier.webp" />
+          <img src="/editorial/hero-atelier.jpg" width="1344" height="756" alt="" loading="eager" decoding="async" />
+        </picture>
+        <div class="mx-subpage-hero__veil"></div>
+      </div>
+      <div class="mx-subpage-hero__inner">
+        {backHref && backLabel ? (
+          <a class="support-page__back" href={backHref} aria-label={backLabel}>
+            <span aria-hidden="true">←</span>
+            {backLabel}
+          </a>
+        ) : (
+          <nav class="mx-subpage-hero__breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><a href={`/${locale}/support/`}>{siteCopy.support.label}</a><span>/</span><span>{label}</span></nav>
+        )}
+        <p class="support-page__label">{label}</p>
+        <h1>{title}</h1>
+        <p class="support-page__lede">{description}</p>
+      </div>
     </header>
     <slot />
   </div>

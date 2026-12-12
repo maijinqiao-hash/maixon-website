@@ -142,17 +142,17 @@
         },
         {
           "src": "/media-responsive/hardware/dtf604-full.webp",
-          "width": 1279
+          "width": 1488
         }
       ],
       "srcset_avif": [],
       "kind": "image",
       "locale": "shared",
       "product_area": "hardware",
-      "width": 1279,
-      "height": 1800,
-      "bytes": 85224,
-      "sha256": "4d854045d27e9451a68020111dfbf412a10a090533327e22b3916ee8ae98a2db",
+      "width": 1488,
+      "height": 1584,
+      "bytes": 89996,
+      "sha256": "0522982dd9634f5b15aa6177de51f032d4081b4e598ea03b1a7379f23a62bb55",
       "source_type": "generated",
       "status": "provisional",
       "source_package": "legacy-maixon-v59-production-reference",

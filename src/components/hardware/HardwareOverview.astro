@@ -19,15 +19,34 @@ const { locale, surface = "index" } = Astro.props;
 const content = hardwareOverviewCopy[locale];
 const labels = hardwareLabels[locale];
 const oven = hardwareProducts.oven604;
-const Heading = surface === "home" ? "h2" : "h1";
 ---
 
-<section id={surface === "home" ? "hardware" : undefined} class:list={["hw-overview", `hw-overview--${surface}`]}>
-  <header class="hw-section-head hw-overview__head">
-    <p class="hw-kicker">{content.label}</p>
-    <Heading class:list={[surface === "home" && "hw-heading--home"]}>{content.title}</Heading>
-    <p class="hw-lead">{content.body}</p>
+{surface === "index" && (
+  <header class="mx-subpage-hero mx-subpage-hero--wide hw-subpage-hero">
+    <div class="mx-subpage-hero__bg" data-cinema-parallax aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="/editorial/maintop-hall.webp" />
+        <img src="/editorial/maintop-hall.jpg" width="1344" height="756" alt="" loading="eager" decoding="async" />
+      </picture>
+      <div class="mx-subpage-hero__veil"></div>
+    </div>
+    <div class="mx-subpage-hero__inner">
+      <nav class="mx-subpage-hero__breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><span>{content.label}</span></nav>
+      <p class="mx-subpage-hero__eyebrow">{content.label}</p>
+      <h1>{content.title}</h1>
+      <p class="mx-subpage-hero__lead">{content.body}</p>
+    </div>
   </header>
+)}
+
+<section id={surface === "home" ? "hardware" : undefined} class:list={["hw-overview", `hw-overview--${surface}`]}>
+  {surface === "home" && (
+    <header class="hw-section-head hw-overview__head" data-mx-reveal>
+      <p class="hw-kicker">{content.label}</p>
+      <h2 class="hw-heading--home">{content.title}</h2>
+      <p class="hw-lead">{content.body}</p>
+    </header>
+  )}
 
   <div class="hw-product-grid">
     {printerOrder.map((key, index) => {

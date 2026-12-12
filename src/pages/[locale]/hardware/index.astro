@@ -29,7 +29,7 @@ const structuredData = JSON.stringify({
 });
 ---
 
-<SiteLayout locale={locale} title={title} description={description} downloadLabel={siteCopy.header.download} menuLabel={siteCopy.header.menu}>
+<SiteLayout locale={locale} title={title} description={description} downloadLabel={siteCopy.header.download} menuLabel={siteCopy.header.menu} immersiveHeader={true}>
   <script is:inline type="application/ld+json" set:html={structuredData}></script>
   <HardwareOverview locale={locale} surface="index" />
 </SiteLayout>

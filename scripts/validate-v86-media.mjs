@@ -4,7 +4,7 @@ import crypto from 'node:crypto';
 const manifest=JSON.parse(await fs.readFile('src/data/v86/media-manifest.json','utf8'));
 const files=new Set();
 for(const asset of manifest.assets){
-  const p=path.join('public/media/v86',asset.path);
+  const p=asset.path.startsWith('screenshots/')?path.join('public/v922',asset.path):path.join('public/media/v86',asset.path);
   const data=await fs.readFile(p);
   if(data.length!==asset.bytes||crypto.createHash('sha256').update(data).digest('hex')!==asset.sha256)throw new Error(`V9.1 media changed without review: ${p}`);
   files.add(asset.path);

@@ -137,7 +137,7 @@ const hardwareRealMedia = {
 };
 
 const sourceHashes = {
-  "hardware/dtf604.webp": "4d854045d27e9451a68020111dfbf412a10a090533327e22b3916ee8ae98a2db",
+  "hardware/dtf604.webp": "0522982dd9634f5b15aa6177de51f032d4081b4e598ea03b1a7379f23a62bb55",
   "hardware/dtg604.webp": "599c673fc0e7d0f5dc7711feb9f30a45e79d5eb7e7f58635e20fbba467119db8",
   "hardware/dtf608.webp": "70e10955f7ebc37cb375524a012ee9f309fe1bba9506d95c4a763988da1a9a27",
   "hardware/oven604.webp": "40a231fccc9f402abc90bd99205cbeb3a8f0b09b9c0a230c1102c6ad357da6f7"

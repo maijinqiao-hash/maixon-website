@@ -2,15 +2,12 @@
   --support-content: 92rem;
   width: 100%;
   overflow: clip;
-  background: var(--paper);
+  background: var(--mx-stone-paper, #faf8f3);
+  color: var(--mx-ink-dark, #181715);
 }
 
 .support-page__hero {
-  display: grid;
-  width: min(100%, var(--support-content));
-  margin: 0 auto;
-  padding: clamp(5.5rem, 9vw, 9rem) var(--page-gutter) clamp(4.25rem, 7vw, 7rem);
-  border-bottom: 1px solid var(--line);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 .support-page__back {
@@ -18,11 +15,11 @@
   width: fit-content;
   align-items: center;
   gap: 0.55rem;
-  margin-bottom: clamp(3rem, 6vw, 5.5rem);
-  color: var(--muted);
-  font-size: 0.76rem;
-  font-weight: 680;
-  letter-spacing: 0.02em;
+  margin-bottom: clamp(1.75rem, 3.5vw, 2.75rem);
+  color: var(--mx-gold-bright, #e5c37a);
+  font-size: 0.78rem;
+  font-weight: 660;
+  letter-spacing: 0.04em;
   transition: color 160ms var(--ease-out), transform 160ms var(--ease-out);
 }
 
@@ -34,28 +31,45 @@
 .support-page__label,
 .support-section__label {
   margin: 0;
-  color: var(--gold);
+  color: var(--mx-gold-deep, #96702d);
   font-size: 0.72rem;
   font-weight: 760;
   letter-spacing: 0.15em;
   text-transform: uppercase;
 }
 
+.support-page__hero .support-page__label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  color: var(--mx-gold-bright, #e5c37a);
+}
+
+.support-page__hero .support-page__label::before {
+  content: "";
+  width: 1.5rem;
+  height: 1.5px;
+  border-radius: 999px;
+  background: var(--mx-gold, #c9a155);
+  flex-shrink: 0;
+}
+
 .support-page__hero h1 {
   max-width: 68rem;
-  margin: 1.6rem 0 0;
-  font-size: clamp(3.2rem, 7vw, 7rem);
-  font-weight: 630;
-  letter-spacing: -0.065em;
-  line-height: 0.94;
+  margin: 1.35rem 0 0;
+  color: #ffffff;
+  font-size: clamp(2.5rem, 5.8vw, 5rem);
+  font-weight: 640;
+  letter-spacing: -0.045em;
+  line-height: 1.06;
   text-wrap: balance;
 }
 
 .support-page__lede {
   max-width: 48rem;
-  margin: 2rem 0 0;
-  color: var(--muted);
-  font-size: clamp(1rem, 1.5vw, 1.28rem);
+  margin: 1.4rem 0 0;
+  color: rgba(244, 241, 234, 0.82);
+  font-size: clamp(1rem, 1.45vw, 1.24rem);
   line-height: 1.75;
 }
 
@@ -246,7 +260,7 @@ html:lang(zh-CN) .authorization-section h2 {
 .authorization-body {
   width: min(100%, var(--support-content));
   margin: 0 auto;
-  padding: 0 var(--page-gutter) clamp(6rem, 10vw, 10rem);
+  padding: clamp(3.5rem, 6vw, 5.5rem) var(--page-gutter) clamp(5.5rem, 9vw, 8.5rem);
 }
 
 .contact-direct {
@@ -423,8 +437,9 @@ html:lang(zh-CN) .authorization-section h2 {
 .registered-email-note {
   margin: 2rem 0 0;
   padding: 1.25rem 1.5rem;
-  border-left: 2px solid var(--gold);
-  background: var(--canvas);
+  border-left: 3px solid var(--mx-gold, #c9a155);
+  border-radius: 0 12px 12px 0;
+  background: var(--mx-stone-soft, #f2eee6);
   font-size: 0.92rem;
   font-weight: 620;
 }
@@ -435,12 +450,13 @@ html:lang(zh-CN) .authorization-section h2 {
   gap: 0.6rem;
   width: fit-content;
   margin-top: 2rem;
-  padding: 0.85rem 1.15rem;
-  border: 1px solid var(--line-strong);
+  padding: 0.88rem 1.4rem;
+  border: 1px solid rgba(29, 25, 19, 0.2);
   border-radius: 999px;
-  font-size: 0.78rem;
-  font-weight: 700;
-  transition: border-color 160ms var(--ease-out), transform 150ms var(--ease-out);
+  background: #ffffff;
+  font-size: 0.82rem;
+  font-weight: 680;
+  transition: border-color 160ms var(--ease-out), transform 150ms var(--ease-out), background-color 160ms var(--ease-out);
 }
 
 .guide-grid__item:active,
@@ -455,13 +471,13 @@ html:lang(zh-CN) .authorization-section h2 {
     background: var(--canvas);
   }
 
-  .support-page__back:hover,
-  .contact-phone__number:hover {
-    color: var(--ink);
+  .support-page__back:hover {
+    color: #ffffff;
+    transform: translateX(-0.2rem);
   }
 
-  .support-page__back:hover {
-    transform: translateX(-0.2rem);
+  .contact-phone__number:hover {
+    color: var(--ink);
   }
 
   .support-cta:hover {
@@ -496,16 +512,16 @@ html:lang(zh-CN) .authorization-section h2 {
 
 @media (max-width: 42rem) {
   .support-page__hero {
-    padding-top: 4.5rem;
-    padding-bottom: 3.75rem;
+    padding-top: calc(var(--mx-header-height, 4.5rem) + 2.4rem);
+    padding-bottom: 2.75rem;
   }
 
   .support-page__hero h1 {
-    font-size: clamp(2.75rem, 13vw, 4.5rem);
+    font-size: clamp(2.15rem, 10vw, 3.25rem);
   }
 
   html:lang(zh-CN) .support-page__hero h1 {
-    font-size: clamp(2.55rem, 11.5vw, 4rem);
+    font-size: clamp(2.1rem, 9.2vw, 3.1rem);
     letter-spacing: 0.025em;
   }
 

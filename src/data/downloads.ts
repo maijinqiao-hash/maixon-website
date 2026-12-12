@@ -136,21 +136,19 @@ export const downloadSelectorCopy: Record<Locale, {
   chooseVersion: string;
   versionDescription: string;
   beginnerTutorial: string;
-  voiceNote: string;
   back: string;
   closeVersion: string;
   platforms: PlatformCopy;
 }> = {
   "zh-CN": {
     title: "选择操作系统",
-    description: "选择与你的电脑对应的版本。",
+    description: "选择与当前电脑对应的系统版本。",
     close: "关闭操作系统选择器",
     download: "下载",
     assistance: "下载辅助软件",
     chooseVersion: "选择版本",
-    versionDescription: "请选择适合您的版本。",
-    beginnerTutorial: "新手专用 · 搜索教学视频、动画与说明",
-    voiceNote: "此版本暂不包含语音作图。",
+    versionDescription: "请选择当前需要的安装包版本。",
+    beginnerTutorial: "新手教学版 · 内置可检索教学视频、动画与操作说明",
     back: "返回系统选择",
     closeVersion: "关闭版本选择器",
     platforms: {
@@ -162,14 +160,13 @@ export const downloadSelectorCopy: Record<Locale, {
   },
   en: {
     title: "Choose your operating system",
-    description: "Select the version that matches your computer.",
+    description: "Select the installer built for your system.",
     close: "Close operating system selector",
     download: "Download",
     assistance: "Download auxiliary software",
     chooseVersion: "Choose a version",
-    versionDescription: "Choose the version that suits you.",
-    beginnerTutorial: "For beginners · searchable video tutorials, animations and guides",
-    voiceNote: "Voice drawing is unavailable in this version.",
+    versionDescription: "Select the installer release you need.",
+    beginnerTutorial: "Guided edition · searchable video tutorials, animations and guides",
     back: "Back to operating systems",
     closeVersion: "Close version selector",
     platforms: {

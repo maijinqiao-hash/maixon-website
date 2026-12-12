@@ -1,6 +1,7 @@
 ---
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { copy, installer, softwareStructuredData } from "@/data/site";
+import { downloadPageCopy } from "@/data/v86/home-copy";
 import type { Locale } from "@/data/media";
 
 export function getStaticPaths() {
@@ -9,25 +10,44 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const content = copy[locale];
+const pageCopy = downloadPageCopy[locale];
 ---
 
 <SiteLayout
   locale={locale}
-  title={`${content.download.title} | MAIXON`}
+  title={pageCopy.metaTitle}
   description={content.download.body}
   downloadLabel={content.header.download}
   menuLabel={content.header.menu}
+  immersiveHeader={true}
 >
   <script is:inline type="application/ld+json" set:html={JSON.stringify(softwareStructuredData)} />
-  <section class="page-hero download-page">
-    <p class="section-label">{content.download.label}</p>
-    <h1>{content.download.title}</h1>
-    <p>{content.download.body}</p>
-    <a class="button button--dark" href="#download-selector" data-download-selector-open aria-haspopup="dialog" aria-controls="download-selector">{content.download.button}</a>
-    <dl>
-      <div><dt>{locale === "zh-CN" ? "版本" : "Version"}</dt><dd>{installer.displayVersion}</dd></div>
-      <div><dt>{locale === "zh-CN" ? "系统" : "System"}</dt><dd>{installer.os}</dd></div>
-      <div><dt>SHA256</dt><dd><code>{installer.sha256}</code></dd></div>
-    </dl>
+  <section class="mx-subpage-hero">
+    <div class="mx-subpage-hero__bg" data-cinema-parallax aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="/editorial/download-studio.webp" />
+        <img src="/editorial/download-studio.jpg" width="1344" height="756" alt="" loading="eager" decoding="async" />
+      </picture>
+      <div class="mx-subpage-hero__veil"></div>
+    </div>
+    <div class="mx-subpage-hero__inner">
+      <nav class="mx-subpage-hero__breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><span>{content.download.label}</span></nav>
+      <p class="mx-subpage-hero__eyebrow">{content.download.label}</p>
+      <h1>{content.download.title}</h1>
+      <p class="mx-subpage-hero__lead">{content.download.body}</p>
+      <div class="mx-subpage-hero__actions">
+        <a class="mx-button-gold" href="#download-selector" data-download-selector-open aria-haspopup="dialog" aria-controls="download-selector">{content.download.button} ↗</a>
+      </div>
+    </div>
+  </section>
+  <section class="mx-download-page-body">
+    <div class="mx-download-page-card" data-mx-reveal>
+      <dl>
+        <div><dt>{pageCopy.versionLabel}</dt><dd>{installer.displayVersion} ({installer.version})</dd></div>
+        <div><dt>{pageCopy.systemLabel}</dt><dd>{installer.os}</dd></div>
+        <div><dt>{pageCopy.shaLabel}</dt><dd><code>{installer.sha256}</code></dd></div>
+      </dl>
+      <p class="mx-download-page-note">{pageCopy.note}</p>
+    </div>
   </section>
 </SiteLayout>

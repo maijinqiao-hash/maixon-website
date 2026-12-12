@@ -2,6 +2,7 @@
 import BalancedTitle from "@/components/BalancedTitle.astro";
 import SiteLayout from "@/layouts/SiteLayout.astro";
 import { copy } from "@/data/site";
+import { supportPageCopy } from "@/data/v86/home-copy";
 import type { Locale } from "@/data/media";
 
 export function getStaticPaths() {
@@ -10,17 +11,7 @@ export function getStaticPaths() {
 
 const locale = Astro.params.locale as Locale;
 const content = copy[locale];
-const items = locale === "zh-CN"
-  ? [
-      { title: content.support.guide, body: "查看安装、账号、DTF、DTG、热升华与 MAIXON AI 的操作方法。", href: `/${locale}/guide/` },
-      { title: content.support.contact, body: "通过电话、微信或 WhatsApp 联系 MAIXON。", href: `/${locale}/contact/` },
-      { title: content.support.authorization, body: "查看软件授权、MAIXON AI 点数方案与开通流程。", href: `/${locale}/authorization/` }
-    ]
-  : [
-      { title: content.support.guide, body: "Guidance for setup, accounts, DTF, DTG, Sublimation and MAIXON AI.", href: `/${locale}/guide/` },
-      { title: content.support.contact, body: "Contact MAIXON by phone, WeChat or WhatsApp.", href: `/${locale}/contact/` },
-      { title: content.support.authorization, body: "Review software licenses, MAIXON AI credit packages and activation steps.", href: `/${locale}/authorization/` }
-    ];
+const items = supportPageCopy[locale].items;
 ---
 
 <SiteLayout
@@ -29,15 +20,26 @@ const items = locale === "zh-CN"
   description={content.support.body}
   downloadLabel={content.header.download}
   menuLabel={content.header.menu}
+  immersiveHeader={true}
 >
-  <section class="page-hero page-hero--compact" id="license">
-    <p class="section-label">{content.support.label}</p>
-    <BalancedTitle as="h1" text={content.support.title} segments={content.support.titleSegments} />
-    <p>{content.support.body}</p>
+  <section class="mx-subpage-hero" id="license">
+    <div class="mx-subpage-hero__bg" data-cinema-parallax aria-hidden="true">
+      <picture>
+        <source type="image/webp" srcset="/editorial/hero-atelier.webp" />
+        <img src="/editorial/hero-atelier.jpg" width="1344" height="756" alt="" loading="eager" decoding="async" />
+      </picture>
+      <div class="mx-subpage-hero__veil"></div>
+    </div>
+    <div class="mx-subpage-hero__inner">
+      <nav class="mx-subpage-hero__breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><span>{content.support.label}</span></nav>
+      <p class="mx-subpage-hero__eyebrow">{content.support.label}</p>
+      <BalancedTitle as="h1" text={content.support.title} segments={content.support.titleSegments} />
+      <p class="mx-subpage-hero__lead">{content.support.body}</p>
+    </div>
   </section>
-  <section class="support-index">
+  <section class="support-index support-index--editorial">
     {items.map((item, index) => (
-      <a href={item.href}>
+      <a href={`/${locale}${item.hrefSuffix}`} data-mx-reveal>
         <span>{String(index + 1).padStart(2, "0")}</span>
         <h2>{item.title}</h2>
         <p>{item.body}</p>

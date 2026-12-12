@@ -1,0 +1,1197 @@
+/* ==========================================================================
+   MAIXON Editorial Cinema — V86 Home & Feature Layout Upgrade
+   Loaded strictly AFTER v86.css so every rhythm, dark backdrop, and spacing
+   refinement takes clean precedence without touching any original copy.
+   ========================================================================== */
+
+.v86-root {
+  --v86-ink: #181715;
+  --v86-muted: #5d5a54;
+  --v86-gold: #9a742e;
+  --v86-soft: #f2eee6;
+  background: #faf8f3;
+  color: var(--v86-ink);
+}
+
+/* --------------------------------------------------------------------------
+   Shared Full-Bleed Dark Photography Backdrop Layer
+   -------------------------------------------------------------------------- */
+.mx-cinema-bg {
+  position: absolute;
+  inset: -4% 0;
+  z-index: 0;
+  overflow: hidden;
+  pointer-events: none;
+  background: #09090c;
+}
+
+/* Anchor Hero photography to cover the entire hero height cleanly on all viewports */
+.v86-hero .mx-cinema-bg {
+  inset: 0;
+  height: auto;
+}
+
+.mx-cinema-layer {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+}
+
+.mx-cinema-layer picture,
+.mx-cinema-layer img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 48%;
+}
+
+.mx-cinema-layer--primary img {
+  opacity: 0.88;
+  filter: brightness(1.14) contrast(1.04) saturate(1.06);
+  animation: mxKenBurnsPrimary 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+.mx-cinema-layer--secondary {
+  opacity: 0;
+  animation: mxCrossfadeDrift 28s ease-in-out infinite;
+  will-change: opacity;
+}
+
+.mx-cinema-layer--secondary img {
+  opacity: 0.86;
+  filter: brightness(1.16) contrast(1.05);
+  animation: mxKenBurnsSecondary 28s ease-in-out infinite;
+  will-change: transform;
+}
+
+/* Balanced architectural vignette: keeps photography rich & legible while
+   giving centered hero typography clean, luxurious contrast */
+.mx-cinema-veil {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 9, 12, 0.52) 0%,
+      rgba(9, 9, 12, 0.24) 30%,
+      rgba(9, 9, 12, 0.34) 64%,
+      rgba(9, 9, 12, 0.92) 90%,
+      #09090c 100%
+    ),
+    radial-gradient(
+      ellipse 56% 42% at 50% 34%,
+      rgba(9, 9, 12, 0.36) 0%,
+      rgba(9, 9, 12, 0.08) 65%,
+      rgba(9, 9, 12, 0.34) 100%
+    );
+}
+
+.mx-cinema-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: radial-gradient(
+    ellipse 64% 38% at 50% 20%,
+    rgba(229, 195, 122, 0.14) 0%,
+    rgba(201, 161, 85, 0.05) 44%,
+    transparent 74%
+  );
+  animation: mxAmbientPulse 14s ease-in-out infinite;
+}
+
+/* --------------------------------------------------------------------------
+   1. Flagship Hero — Dark Studio Photography + Continuous Motion + Floating App
+   -------------------------------------------------------------------------- */
+.v86-hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  padding: calc(var(--mx-header-height, 4.5rem) + 4.4rem) 0 5.5rem;
+  background: #09090c;
+  color: #f7f5f0;
+  text-align: center;
+}
+
+.mx-hero-inner {
+  position: relative;
+  z-index: 2;
+  width: calc(100% - 48px);
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+/* Floating Dark Glass Eyebrow Pill with Warm Gold Accent Dot */
+.v86-hero .v86-eyebrow {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.55rem;
+  margin: 0 auto;
+  padding: 0.48rem 1.05rem;
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.06);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: rgba(247, 245, 240, 0.92);
+  font-size: 0.82rem;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+  line-height: 1.2;
+  animation: mxHeroRise 0.65s var(--mx-ease-cinema) both;
+}
+
+.v86-hero .v86-eyebrow::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 999px;
+  background: #e5c37a;
+  box-shadow: 0 0 12px rgba(229, 195, 122, 0.85);
+  flex-shrink: 0;
+}
+
+.v86-hero .v86-eyebrow span {
+  display: inline-flex;
+  align-items: center;
+  margin-left: 2px;
+  padding: 2px 8px;
+  border: 1px solid rgba(229, 195, 122, 0.42);
+  border-radius: 999px;
+  background: rgba(229, 195, 122, 0.14);
+  color: #f0d596;
+  font-size: 0.72rem;
+  font-weight: 650;
+  letter-spacing: 0.06em;
+}
+
+/* Flagship Display Headline Mapped Crisp Over Dark Photography */
+.v86-hero h1 {
+  max-width: 960px;
+  margin: 1.75rem auto 1.45rem;
+  color: #ffffff;
+  font-size: clamp(2.65rem, 6.2vw, 5.2rem);
+  font-weight: 650;
+  line-height: 1.12;
+  letter-spacing: -0.045em;
+  text-shadow: 0 10px 36px rgba(0, 0, 0, 0.5);
+  animation: mxHeroRise 0.72s var(--mx-ease-cinema) 0.08s both;
+}
+
+.v86-hero h1 span {
+  background: linear-gradient(120deg, #f7e4b6 0%, #dfb86a 52%, #c79a47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+  text-shadow: none;
+}
+
+.v86-hero .v86-hero__lead {
+  max-width: 680px;
+  margin: 0 auto !important;
+  text-align: center !important;
+  color: rgba(244, 241, 234, 0.9);
+  font-size: clamp(1.05rem, 1.75vw, 1.38rem);
+  font-weight: 420;
+  line-height: 1.72;
+  letter-spacing: -0.01em;
+  text-shadow: 0 2px 18px rgba(0, 0, 0, 0.62);
+  animation: mxHeroRise 0.76s var(--mx-ease-cinema) 0.16s both;
+}
+
+/* Balanced Editorial Dual CTA Pair */
+.v86-hero .v86-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0.95rem 1.15rem;
+  margin: 2.3rem auto 3.8rem;
+  animation: mxHeroRise 0.8s var(--mx-ease-cinema) 0.24s both;
+}
+
+.v86-hero .v86-cta {
+  gap: 0.75rem;
+  padding: 0.95rem 1.85rem;
+  border: 1px solid rgba(242, 214, 152, 0.55);
+  border-radius: 999px;
+  background: linear-gradient(135deg, #ebd08f 0%, #c89b49 100%);
+  color: #13110d !important;
+  font-size: 0.92rem;
+  font-weight: 650;
+  letter-spacing: 0.01em;
+  box-shadow:
+    0 12px 32px rgba(201, 161, 85, 0.3),
+    inset 0 1px 0 rgba(255, 250, 236, 0.55);
+  transition:
+    transform 240ms var(--mx-ease-cinema),
+    box-shadow 240ms var(--mx-ease-cinema),
+    filter 240ms var(--mx-ease-cinema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v86-hero .v86-cta:hover {
+    transform: translateY(-2px);
+    background: linear-gradient(135deg, #f3da9d 0%, #d4a855 100%);
+    box-shadow:
+      0 18px 40px rgba(201, 161, 85, 0.42),
+      inset 0 1px 0 rgba(255, 250, 236, 0.7);
+  }
+}
+
+.v86-hero .v86-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.93rem 1.65rem;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  color: #f6f4ef !important;
+  font-size: 0.92rem;
+  font-weight: 540;
+  line-height: 1.4;
+  text-decoration: none !important;
+  transition:
+    transform 240ms var(--mx-ease-cinema),
+    border-color 240ms var(--mx-ease-cinema),
+    background-color 240ms var(--mx-ease-cinema);
+}
+
+.v86-hero .v86-text-link span {
+  color: #e5c37a;
+  transition: transform 220ms var(--mx-ease-cinema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v86-hero .v86-text-link:hover {
+    transform: translateY(-2px);
+    border-color: rgba(229, 195, 122, 0.65);
+    background: rgba(255, 255, 255, 0.13);
+    text-decoration: none !important;
+  }
+  .v86-hero .v86-text-link:hover span {
+    transform: translateX(3px);
+  }
+}
+
+/* Floating Studio Showcase Stage for Software UI Preview */
+.v86-hero__screen {
+  width: 100%;
+  max-width: 1180px;
+  margin: 0 auto;
+  padding: 12px 12px 16px;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 24px;
+  background: linear-gradient(
+    180deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(16, 16, 20, 0.62) 100%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow:
+    0 40px 100px rgba(0, 0, 0, 0.62),
+    0 0 0 1px rgba(229, 195, 122, 0.09) inset;
+  scroll-margin-top: calc(var(--mx-header-height, 4.5rem) + 1.5rem);
+  animation: mxHeroRise 0.88s var(--mx-ease-cinema) 0.32s both;
+}
+
+.v86-hero__screen .v86-media__viewport {
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 14px;
+  box-shadow: 0 20px 54px rgba(0, 0, 0, 0.45);
+}
+
+.v86-hero__screen .v86-media figcaption {
+  margin-top: 14px;
+  padding: 0 6px;
+  color: rgba(235, 232, 224, 0.78);
+}
+
+.v86-hero__screen .v86-dot {
+  background: #e5c37a;
+}
+
+.v86-hero__screen .v86-play {
+  color: rgba(246, 244, 239, 0.9);
+  border-color: rgba(255, 255, 255, 0.16);
+  background: rgba(255, 255, 255, 0.06);
+  border-radius: 999px;
+  padding-inline: 12px;
+}
+
+.v86-hero__screen .v86-play:hover {
+  border-color: rgba(229, 195, 122, 0.55);
+  color: #f4dca0;
+}
+
+.v86-hero__screen .v86-theme {
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 999px;
+}
+
+.v86-hero__screen .v86-theme button {
+  color: rgba(246, 244, 239, 0.74);
+  border-radius: 999px;
+}
+
+.v86-hero__screen .v86-theme button[aria-pressed="true"] {
+  background: #e5c37a;
+  color: #13110d;
+  font-weight: 600;
+}
+
+.v86-hero__screen .v86-media__subtitles {
+  background: rgba(12, 12, 16, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: #f3f0e8;
+}
+
+.v86-hero .v86-micro {
+  margin-top: 22px !important;
+  color: rgba(226, 222, 212, 0.64);
+  font-size: 0.82rem;
+  letter-spacing: 0.04em;
+}
+
+/* --------------------------------------------------------------------------
+   2. Editorial Light Section Rhythm — Warm Stone Paper & Refined Spacing
+   -------------------------------------------------------------------------- */
+.v86-section {
+  width: calc(100% - 72px);
+  max-width: 1220px;
+  padding: 96px 0;
+}
+
+.v86-root .v86-eyebrow:not(.v86-hero .v86-eyebrow) {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 650;
+  letter-spacing: 0.16em;
+  color: var(--mx-gold-deep);
+}
+
+.v86-root .v86-eyebrow:not(.v86-hero .v86-eyebrow)::before {
+  content: "";
+  width: 22px;
+  height: 1.5px;
+  border-radius: 999px;
+  background: #c9a155;
+  flex-shrink: 0;
+}
+
+.v86-root h2 {
+  font-size: clamp(2.05rem, 4vw, 3.65rem);
+  line-height: 1.16;
+  letter-spacing: -0.04em;
+  font-weight: 640;
+  color: #181715;
+}
+
+.v86-root h2 span:not(:first-child),
+.v86-title-secondary {
+  color: #7c7569;
+}
+
+.v86-feature__intro h2 > span:first-child {
+  color: #181715;
+}
+
+.v86-lead {
+  font-size: clamp(1rem, 1.35vw, 1.18rem);
+  line-height: 1.85;
+  color: #5b574f;
+  max-width: 740px;
+}
+
+.v86-intro {
+  max-width: 1220px;
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+/* 6-Step Prepress Workflow — Elevated Tactile Editorial Cards */
+.v86-flow {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 14px;
+  margin-top: 48px;
+}
+
+.v86-flow li {
+  position: relative;
+  border: 1px solid rgba(29, 25, 19, 0.08);
+  border-radius: 18px;
+  padding: 0;
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(24, 20, 14, 0.04);
+  overflow: hidden;
+  transition:
+    transform 280ms var(--mx-ease-cinema),
+    border-color 240ms var(--mx-ease-cinema),
+    box-shadow 280ms var(--mx-ease-cinema);
+}
+
+.v86-flow li::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 2.5px;
+  border-radius: 0;
+  background: linear-gradient(90deg, transparent, #d5af63, transparent);
+  opacity: 0;
+  transition: opacity 260ms var(--mx-ease-cinema);
+}
+
+.v86-flow li a {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  min-height: 126px;
+  padding: 20px 18px 18px;
+  text-decoration: none;
+  color: inherit;
+}
+
+.v86-flow li span {
+  font-size: 0.75rem;
+  font-weight: 680;
+  letter-spacing: 0.1em;
+  color: #a47e36;
+  margin-bottom: 18px;
+}
+
+.v86-flow li strong {
+  font-size: 0.98rem;
+  font-weight: 610;
+  line-height: 1.4;
+  color: #181715;
+}
+
+.v86-flow li b {
+  position: absolute;
+  right: 16px;
+  top: 18px;
+  color: #b49253;
+  font-size: 0.9rem;
+  font-weight: 500;
+  opacity: 0.65;
+  transition:
+    transform 240ms var(--mx-ease-cinema),
+    opacity 240ms var(--mx-ease-cinema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v86-flow li:hover {
+    transform: translateY(-4px);
+    border-color: rgba(201, 161, 85, 0.55);
+    box-shadow: 0 18px 38px rgba(24, 20, 14, 0.085);
+  }
+  .v86-flow li:hover::before {
+    opacity: 1;
+  }
+  .v86-flow li:hover b {
+    opacity: 1;
+    transform: translate(2px, -2px);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. MAIXON × MainTop — Architectural Print Studio Dark Cinema Backdrop
+   -------------------------------------------------------------------------- */
+.v86-maintop {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #0b0b0e;
+  color: #f6f4ef;
+}
+
+.v86-maintop .mx-cinema-bg {
+  inset: 0;
+  height: auto;
+}
+
+.v86-maintop .mx-cinema-layer--primary img {
+  opacity: 0.72;
+  filter: brightness(1.12) contrast(1.05);
+  animation: mxKenBurnsPrimary 34s ease-in-out infinite;
+}
+
+.v86-maintop .mx-cinema-veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 9, 12, 0.7) 0%,
+      rgba(9, 9, 12, 0.34) 36%,
+      rgba(9, 9, 12, 0.52) 68%,
+      rgba(11, 11, 14, 0.96) 92%,
+      #0b0b0e 100%
+    ),
+    radial-gradient(
+      ellipse 70% 44% at 50% 24%,
+      rgba(229, 195, 122, 0.11) 0%,
+      transparent 72%
+    );
+}
+
+.v86-maintop__content {
+  position: relative;
+  z-index: 2;
+  padding-top: 108px;
+  padding-bottom: 92px;
+}
+
+.v86-maintop .v86-eyebrow {
+  color: #e5c37a !important;
+}
+
+.v86-maintop .v86-eyebrow::before {
+  background: #e5c37a;
+}
+
+.v86-maintop h2 {
+  color: #ffffff;
+  font-size: clamp(2.35rem, 5.1vw, 4.4rem);
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.48);
+}
+
+.v86-maintop h2 span {
+  background: linear-gradient(120deg, #f6e1ae 0%, #d8ae5d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.v86-maintop__copy {
+  gap: 20px 64px;
+  margin: 44px 0 48px;
+  padding: 28px 32px;
+  border: 1px solid rgba(255, 255, 255, 0.11);
+  border-radius: 22px;
+  background: rgba(15, 15, 20, 0.56);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+}
+
+.v86-maintop__copy h3 {
+  color: #f8f6f0;
+  font-size: 1.32rem;
+}
+
+.v86-maintop__copy p {
+  color: rgba(226, 223, 215, 0.8);
+  font-size: 1rem;
+  line-height: 1.88;
+}
+
+.v86-maintop__copy a {
+  color: #ebd08f !important;
+  font-weight: 560;
+}
+
+.v86-maintop .v86-studio-scene__picture {
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 32px 80px rgba(0, 0, 0, 0.55);
+}
+
+.mx-features-band {
+  position: relative;
+}
+
+/* --------------------------------------------------------------------------
+   4. Sticky Feature Navigator & Balanced Feature Sections
+   -------------------------------------------------------------------------- */
+.v86-feature-nav {
+  position: sticky;
+  top: var(--mx-header-height, 4.5rem);
+  z-index: 40;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(29, 25, 19, 0.08);
+  background: rgba(250, 248, 243, 0.88);
+  backdrop-filter: blur(20px) saturate(140%);
+  -webkit-backdrop-filter: blur(20px) saturate(140%);
+}
+
+.v86-feature-nav a {
+  padding: 7px 14px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  color: #5b574f;
+  font-size: 0.78rem;
+  font-weight: 560;
+  transition:
+    background-color 200ms var(--mx-ease-cinema),
+    border-color 200ms var(--mx-ease-cinema),
+    color 200ms var(--mx-ease-cinema);
+}
+
+.v86-feature-nav a:hover {
+  color: #181715;
+  background: rgba(24, 23, 21, 0.05);
+}
+
+.v86-feature-nav a[aria-current="true"] {
+  border-color: rgba(201, 161, 85, 0.5);
+  background: rgba(201, 161, 85, 0.13);
+  color: #7c5b1f;
+  font-weight: 640;
+}
+
+.v86-feature {
+  scroll-margin-top: calc(var(--mx-header-height, 4.5rem) + 4.5rem);
+  background: #faf8f3;
+}
+
+.v86-feature--tinted {
+  background: #f1ede4;
+  border-top: 1px solid rgba(29, 25, 19, 0.06);
+  border-bottom: 1px solid rgba(29, 25, 19, 0.06);
+}
+
+.v86-feature__intro {
+  gap: 48px;
+  margin-bottom: 42px;
+}
+
+.v86-feature__intro h2 {
+  font-size: clamp(1.95rem, 3.6vw, 3.25rem);
+  margin-top: 16px;
+}
+
+.v86-feature__summary h3 {
+  color: #181715;
+  font-size: 1.2rem;
+  line-height: 1.6;
+}
+
+.v86-feature__summary p {
+  color: #5b574f;
+  font-size: 0.98rem;
+  line-height: 1.85;
+}
+
+.v86-media__viewport {
+  border: 1px solid rgba(29, 25, 19, 0.11);
+  border-radius: 20px;
+  box-shadow: 0 24px 64px -26px rgba(24, 20, 14, 0.18);
+}
+
+/* 4-Step Feature Cards */
+.v86-step-row {
+  gap: 18px;
+  margin-top: 40px;
+}
+
+.v86-step-row li {
+  border: 1px solid rgba(29, 25, 19, 0.08);
+  border-radius: 16px;
+  background: #ffffff;
+  padding: 20px 20px 22px;
+  box-shadow: 0 6px 20px rgba(24, 20, 14, 0.035);
+  transition:
+    transform 260ms var(--mx-ease-cinema),
+    border-color 240ms var(--mx-ease-cinema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v86-step-row li:hover {
+    transform: translateY(-3px);
+    border-color: rgba(201, 161, 85, 0.45);
+  }
+}
+
+.v86-step-row span {
+  font-weight: 680;
+  color: #a47e36;
+  margin-bottom: 10px;
+}
+
+.v86-step-row p {
+  color: #4f4c45;
+  font-size: 0.92rem;
+  line-height: 1.75;
+}
+
+/* MainTop Shortcut Banner Inside DTF/DTG — Refined Obsidian & Gold Card */
+.v86-maintop-link {
+  border-radius: 18px !important;
+  border: 1px solid rgba(229, 195, 122, 0.28) !important;
+  background: linear-gradient(135deg, #131318 0%, #1c1a17 100%) !important;
+  color: #f6f4ef !important;
+  box-shadow: 0 18px 40px rgba(15, 14, 12, 0.16);
+  transition:
+    transform 260ms var(--mx-ease-cinema),
+    border-color 240ms var(--mx-ease-cinema),
+    box-shadow 260ms var(--mx-ease-cinema);
+}
+
+.v86-maintop-link small {
+  color: #e5c37a !important;
+  letter-spacing: 0.14em;
+}
+
+.v86-maintop-link strong {
+  color: #ffffff !important;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v86-maintop-link:hover {
+    transform: translateY(-3px);
+    border-color: rgba(229, 195, 122, 0.65) !important;
+    box-shadow: 0 24px 52px rgba(15, 14, 12, 0.24);
+  }
+}
+
+.v86-benefit-grid section {
+  border-radius: 18px;
+  border: 1px solid rgba(29, 25, 19, 0.08);
+  background: #ffffff;
+  padding: 28px;
+  box-shadow: 0 8px 24px rgba(24, 20, 14, 0.04);
+}
+
+.v86-benefit-grid--compact {
+  margin-top: 24px;
+  gap: 20px;
+}
+
+.v86-benefit-grid--compact section {
+  padding: 22px 24px;
+}
+
+.v86-benefit-grid--compact h3 {
+  margin-top: 10px;
+  font-size: 1.08rem;
+}
+
+.v86-benefit-grid--compact p:not(.v86-eyebrow) {
+  margin-top: 8px;
+  font-size: 0.92rem;
+}
+
+/* --------------------------------------------------------------------------
+   4b. Unified Subpage Content Surface (Features, Tour, MainTop, Workflows)
+   -------------------------------------------------------------------------- */
+.v86-root .mx-subpage-hero h1 {
+  color: #ffffff;
+}
+
+.v86-root .mx-subpage-hero h1 span {
+  background: linear-gradient(120deg, #f7e4b6 0%, #dfb86a 52%, #c79a47 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.v86-root .v86-guide-main {
+  padding-top: clamp(3.5rem, 6vw, 5.25rem);
+  padding-bottom: clamp(4.5rem, 8vw, 6.5rem);
+}
+
+.v86-root .v86-tour-list {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px;
+  background: transparent;
+  border: 0;
+  border-radius: 0;
+  overflow: visible;
+  margin-top: 48px;
+}
+
+.v86-root .v86-tour-card {
+  border: 1px solid rgba(29, 25, 19, 0.09);
+  border-radius: 20px;
+  background: #ffffff;
+  padding: 34px 32px;
+  box-shadow: 0 10px 28px rgba(24, 20, 14, 0.04);
+  transition:
+    transform 280ms var(--mx-ease-cinema),
+    border-color 240ms var(--mx-ease-cinema),
+    box-shadow 280ms var(--mx-ease-cinema);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v86-root .v86-tour-card:hover {
+    transform: translateY(-4px);
+    background: #ffffff;
+    border-color: rgba(201, 161, 85, 0.55);
+    box-shadow: 0 22px 48px rgba(24, 20, 14, 0.08);
+  }
+}
+
+.v86-root .v86-tour-card small {
+  color: var(--mx-gold-deep, #96702d);
+  font-weight: 660;
+  letter-spacing: 0.08em;
+}
+
+.v86-root .v86-tour-card h2 {
+  font-size: clamp(1.45rem, 2.2vw, 1.85rem);
+  margin: 12px 0;
+  color: #181715;
+}
+
+.v86-root .v86-tour-card p {
+  color: #5b574f;
+}
+
+.v86-root .v86-tour-card span {
+  color: var(--mx-gold-deep, #96702d);
+  font-weight: 600;
+}
+
+.v86-root .v86-detail-card,
+.v86-root .v86-demo-card {
+  border-radius: 18px;
+  border: 1px solid rgba(29, 25, 19, 0.09);
+  background: #ffffff;
+  box-shadow: 0 8px 24px rgba(24, 20, 14, 0.04);
+  transition:
+    transform 260ms var(--mx-ease-cinema),
+    border-color 240ms var(--mx-ease-cinema),
+    box-shadow 260ms var(--mx-ease-cinema);
+}
+
+.v86-root .v86-detail-grid--compact .v86-detail-card {
+  border: 0;
+  border-bottom: 1px solid rgba(29, 25, 19, 0.11);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+
+.v86-root .v86-detail-checks {
+  border: 1px solid rgba(29, 25, 19, 0.08);
+  border-radius: 20px;
+  background: #f1ede4;
+}
+
+.v86-root .v86-guide-copy .v86-note {
+  border-radius: 0 14px 14px 0;
+  background: #f1ede4;
+  border-left: 3px solid #c9a155;
+  color: #4f483d;
+}
+
+.v86-root .v86-guide-links {
+  border-top-color: rgba(29, 25, 19, 0.12);
+}
+
+@media (max-width: 700px) {
+  .v86-root .v86-tour-list {
+    grid-template-columns: 1fr;
+    gap: 14px;
+    margin-top: 32px;
+  }
+
+  .v86-root .v86-tour-card {
+    padding: 26px 22px;
+  }
+}
+
+.v86-comfort {
+  padding-top: 96px;
+  padding-bottom: 96px;
+}
+
+.v86-preserved-hardware {
+  background: #f1ede4;
+  border-top: 1px solid rgba(29, 25, 19, 0.07);
+  border-bottom: 1px solid rgba(29, 25, 19, 0.07);
+}
+
+/* --------------------------------------------------------------------------
+   5. Closing Full-Bleed Dark Photography Band — Download CTA & V9.2 Plaque
+   -------------------------------------------------------------------------- */
+.mx-download-band {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  background: #09090c;
+  color: #f7f5f0;
+}
+
+.mx-download-band .mx-cinema-layer--primary img {
+  opacity: 0.76;
+  filter: brightness(1.15) contrast(1.06);
+  animation: mxKenBurnsSecondary 32s ease-in-out infinite;
+}
+
+.mx-download-band .mx-cinema-veil {
+  background:
+    linear-gradient(
+      180deg,
+      rgba(9, 9, 12, 0.66) 0%,
+      rgba(9, 9, 12, 0.36) 46%,
+      rgba(12, 12, 16, 0.88) 100%
+    ),
+    radial-gradient(
+      ellipse 60% 48% at 74% 50%,
+      rgba(229, 195, 122, 0.15) 0%,
+      transparent 72%
+    );
+}
+
+.mx-download-band .v86-download {
+  position: relative;
+  z-index: 2;
+  padding-top: 108px;
+  padding-bottom: 108px;
+  gap: 72px;
+}
+
+.mx-download-band .v86-eyebrow {
+  color: #e5c37a !important;
+}
+
+.mx-download-band .v86-eyebrow::before {
+  background: #e5c37a;
+}
+
+.mx-download-band h2 {
+  color: #ffffff;
+  text-shadow: 0 8px 30px rgba(0, 0, 0, 0.45);
+}
+
+.mx-download-band h2 span {
+  background: linear-gradient(120deg, #f6e1ae 0%, #d8ae5d 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.mx-download-band p:not(.v86-eyebrow) {
+  color: rgba(232, 229, 221, 0.8);
+  font-size: 1rem;
+  line-height: 1.88;
+}
+
+.mx-download-band .v86-cta {
+  padding: 0.95rem 1.9rem;
+  border: 1px solid rgba(242, 214, 152, 0.55);
+  background: linear-gradient(135deg, #ebd08f 0%, #c89b49 100%);
+  color: #13110d !important;
+  font-weight: 650;
+  box-shadow: 0 12px 34px rgba(201, 161, 85, 0.3);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .mx-download-band .v86-cta:hover {
+    background: linear-gradient(135deg, #f3da9d 0%, #d4a855 100%);
+    box-shadow: 0 18px 42px rgba(201, 161, 85, 0.42);
+  }
+}
+
+.mx-download-band .v86-download__stamp {
+  border: 1px solid rgba(229, 195, 122, 0.28);
+  border-radius: 32px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 255, 255, 0.08) 0%,
+    rgba(16, 16, 21, 0.72) 100%
+  );
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 245, 220, 0.18),
+    0 32px 72px rgba(0, 0, 0, 0.55);
+}
+
+.mx-download-band .v86-download__stamp strong {
+  background: linear-gradient(135deg, #ffffff 0%, #ebd08f 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  -webkit-text-fill-color: transparent;
+}
+
+.mx-download-band .v86-download__stamp span {
+  color: #e5c37a;
+}
+
+.mx-download-band .v86-download__stamp small {
+  color: rgba(232, 229, 221, 0.68);
+}
+
+/* --------------------------------------------------------------------------
+   6. Dark Obsidian Support Section Flowing Directly Into Dark Footer
+   -------------------------------------------------------------------------- */
+.v86-root .support-section {
+  max-width: none;
+  margin: 0;
+  padding: 84px var(--page-gutter);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: linear-gradient(180deg, #101015 0%, #0c0c10 100%);
+  color: #f6f4ef;
+}
+
+.v86-root .support-section .section-label {
+  color: #e5c37a;
+  letter-spacing: 0.16em;
+}
+
+.v86-root .support-section h2 {
+  color: #ffffff;
+}
+
+.v86-root .support-section > div > p:last-child {
+  color: rgba(226, 223, 215, 0.72);
+}
+
+.v86-root .support-links {
+  border-top-color: rgba(255, 255, 255, 0.14);
+}
+
+.v86-root .support-links a {
+  min-height: 5.5rem;
+  border-bottom-color: rgba(255, 255, 255, 0.1);
+  color: #f6f4ef;
+}
+
+.v86-root .support-links a:hover {
+  padding-left: 1rem;
+  background: rgba(229, 195, 122, 0.08);
+}
+
+.v86-root .support-links span {
+  color: #e5c37a;
+}
+
+.v86-root .support-links strong {
+  color: #ffffff;
+}
+
+/* --------------------------------------------------------------------------
+   7. Smooth Scroll Reveal Enhancement
+   -------------------------------------------------------------------------- */
+.v86-reveal-ready [data-v86-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 26px, 0);
+  transition:
+    opacity 0.72s var(--mx-ease-cinema),
+    transform 0.72s var(--mx-ease-cinema);
+}
+
+.v86-reveal-ready [data-v86-reveal].is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+/* Keep all 6 workflow cards crisp and fully visible (override legacy staggered opacity) */
+.v86-reveal-ready .v86-flow li,
+.v86-reveal-ready .is-visible .v86-flow li {
+  opacity: 1 !important;
+  transform: none;
+  transition-delay: 0ms !important;
+}
+
+/* --------------------------------------------------------------------------
+   8. Responsive Breakpoints (Tablet & Mobile Precision)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1120px) {
+  .v86-flow {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+  }
+  .v86-maintop__copy {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+  .v86-maintop__copy a {
+    grid-column: 1;
+  }
+}
+
+@media (max-width: 900px) {
+  .v86-section {
+    width: calc(100% - 40px);
+    padding: 72px 0;
+  }
+  .v86-step-row {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .mx-download-band .v86-download {
+    grid-template-columns: 1fr;
+    gap: 44px;
+    padding-top: 76px;
+    padding-bottom: 76px;
+  }
+  .mx-download-band .v86-download__stamp {
+    max-width: 280px;
+    width: 100%;
+    margin: 0 auto;
+  }
+}
+
+@media (max-width: 700px) {
+  .v86-hero {
+    padding: calc(var(--mx-header-height, 4.5rem) + 2.8rem) 0 3.6rem;
+  }
+  .mx-hero-inner {
+    width: calc(100% - 28px);
+  }
+  .v86-hero h1 {
+    font-size: clamp(2.1rem, 9.2vw, 2.9rem);
+    margin: 1.35rem auto 1rem;
+  }
+  .v86-hero .v86-actions {
+    margin: 1.75rem auto 2.5rem;
+    gap: 0.75rem;
+  }
+  .v86-hero .v86-cta,
+  .v86-hero .v86-text-link {
+    width: 100%;
+    max-width: 320px;
+    justify-content: center;
+  }
+  .v86-hero__screen {
+    padding: 8px 8px 12px;
+    border-radius: 18px;
+  }
+  .v86-flow {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+    margin-top: 34px;
+  }
+  .v86-flow li a {
+    min-height: 104px;
+    padding: 16px 14px;
+  }
+  .v86-feature-nav {
+    justify-content: flex-start;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 10px 16px;
+  }
+  .v86-step-row {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+  .v86-maintop__copy {
+    padding: 22px 20px;
+    border-radius: 16px;
+  }
+  .v86-root .support-section {
+    grid-template-columns: 1fr;
+    gap: 2.5rem;
+    padding: 64px 20px;
+  }
+}

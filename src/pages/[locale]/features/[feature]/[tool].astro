@@ -7,26 +7,40 @@ import V86OwnerVideo from '@/components/V86OwnerVideo.astro';
 import V86SubfeatureIndex from '@/components/V86SubfeatureIndex.astro';
 import {features,type V86Locale} from '@/data/v86/content';
 import {subfeatures,subfeatureCopy,type Subfeature} from '@/data/v86/subfeatures';
-export function getStaticPaths(){return (['zh-CN','en'] as V86Locale[]).flatMap(locale=>subfeatures.map(detail=>({params:{locale,feature:detail.feature,tool:detail.id},props:{detail}})));}
+import {featurePageCopy} from '@/data/v86/feature-labels';
+export function getStaticPaths(){return (['zh-CN','en'] as V86Locale[]).flatMap(locale=>subfeatures.filter(detail=>detail.feature!=='voice').map(detail=>({params:{locale,feature:detail.feature,tool:detail.id},props:{detail}})));}
 const locale=Astro.params.locale as V86Locale;const zh=locale==='zh-CN';const s=Astro.props.detail as Subfeature;const t=subfeatureCopy(s,locale);
 const parent=features[locale].find(f=>f.id===s.feature)!;
+const copy=featurePageCopy[locale];
 const caption=s.id==='records'?(zh?'本机记录入口':'Local history entry'):t.title;
 ---
-<SiteLayout locale={locale} title={`${t.title} · ${parent.tag} · MAIXON`} description={t.summary} downloadLabel={zh?'下载':'Download'} menuLabel={zh?'菜单':'Menu'}>
+<SiteLayout locale={locale} title={`${t.title} · ${parent.tag} · MAIXON`} description={t.summary} downloadLabel={copy.downloadLabel} menuLabel={copy.menuLabel} immersiveHeader={true}>
  <div class="v86-root" data-v86-page>
-  <header class="v86-section v86-guide-head v86-detail-head">
-   <nav class="v86-breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><a href={`/${locale}/features/${s.feature}/`}>{parent.tag}</a><span>/</span><span>{t.title}</span></nav>
-   <p class="v86-eyebrow">{parent.tag}</p><h1>{t.title}</h1><p class="v86-detail-lead">{t.lead}</p><p class="v86-lead">{t.summary}</p>
-   <nav class="v86-detail-jumps" aria-label={zh?'本页内容':'On this page'}><a href="#walkthrough">{s.video||s.demo?(zh?'观看操作':'Watch the workflow'):(zh?'查看界面':'Explore the interface')} ↓</a><a href="#steps">{zh?'操作步骤':'Step by step'} ↓</a><a href="#more-tools">{zh?'更多功能':'More features'} ↓</a></nav>
+  <header class="mx-subpage-hero v86-detail-head">
+   <div class="mx-subpage-hero__bg" data-cinema-parallax aria-hidden="true">
+    <picture>
+     <source type="image/webp" srcset="/editorial/hero-atelier.webp" />
+     <img src="/editorial/hero-atelier.jpg" width="1344" height="756" alt="" loading="eager" decoding="async" />
+    </picture>
+    <div class="mx-subpage-hero__veil"></div>
+   </div>
+   <div class="mx-subpage-hero__inner">
+    <nav class="mx-subpage-hero__breadcrumb"><a href={`/${locale}/`}>MAIXON</a><span>/</span><a href={`/${locale}/features/${s.feature}/`}>{parent.tag}</a><span>/</span><span>{t.title}</span></nav>
+    <p class="mx-subpage-hero__eyebrow">{parent.tag}</p>
+    <h1>{t.title}</h1>
+    <p class="mx-subpage-hero__sublead">{t.lead}</p>
+    <p class="mx-subpage-hero__lead">{t.summary}</p>
+    <nav class="v86-detail-jumps" aria-label={zh?'本页内容':'On this page'}><a href="#walkthrough">{s.video||s.demo?(zh?'观看操作':'Watch the workflow'):(zh?'查看界面':'Explore the interface')} ↓</a><a href="#steps">{zh?'操作步骤':'Step by step'} ↓</a><a href="#more-tools">{zh?'更多功能':'More features'} ↓</a></nav>
+   </div>
   </header>
   <div class="v86-section v86-guide-main">
    <V86AccessNote feature={s.feature} locale={locale}/>
    <div id="walkthrough" class="v86-detail-anchor">{s.demo?<V86OwnerVideo id={s.demo} locale={locale}/>:<V86Media id={`detail-${s.feature}-${s.id}`} poster={s.poster} video={s.video} locale={locale} caption={caption} priority/>}</div>
    <article id="steps" class="v86-guide-copy v86-chapters v86-detail-anchor">{t.chapters.map((chapter,i)=><section data-v86-reveal><p class="v86-chapter-number">{String(i+1).padStart(2,'0')}</p><h2>{chapter.title}</h2>{chapter.body.map(p=><p>{p}</p>)}</section>)}</article>
    {(s.demo||s.secondPoster)&&<div class="v86-detail-interface"><V86Media id={`detail-view-${s.feature}-${s.id}`} poster={s.demo?s.poster:s.secondPoster!} locale={locale} caption={s.secondPoster==='dtg-light-fabric'?(zh?'浅色面料的白墨设置':'White ink for light fabric'):s.secondPoster==='sublimation-psd'?(zh?'PSD / PSB 裁片输出':'PSD / PSB piece output'):caption}/></div>}
-   <aside class="v86-detail-checks"><h2>{zh?'完成前，核对这几项。':'Before you continue.'}</h2><ul>{t.checks.map(c=><li><span aria-hidden="true">✓</span>{c}</li>)}</ul></aside>
-   {s.relatedDemo&&<section class="v86-related"><h2>{zh?'接着看完整流程。':'See the complete workflow.'}</h2><div class="v86-detail-full-video"><V86OwnerVideo id={s.relatedDemo} locale={locale} instance={`related-${s.id}`}/></div></section>}
-   {['dtf','dtg'].includes(s.feature)&&<a class="v86-maintop-link" href={`/${locale}/features/${s.feature}/maintop/`}><span><small>MAIXON × MainTop</small><strong>{zh?'制图完成，自动接入蒙泰。':'Artwork prepared. Continue into MainTop.'}</strong></span><span aria-hidden="true">↗</span></a>}
+   <aside class="v86-detail-checks" data-v86-reveal><h2>{zh?'完成前，核对这几项。':'Before you continue.'}</h2><ul>{t.checks.map(c=><li><span aria-hidden="true">✓</span>{c}</li>)}</ul></aside>
+   {s.relatedDemo&&<section class="v86-related" data-v86-reveal><h2>{zh?'接着看完整流程。':'See the complete workflow.'}</h2><div class="v86-detail-full-video"><V86OwnerVideo id={s.relatedDemo} locale={locale} instance={`related-${s.id}`}/></div></section>}
+   {['dtf','dtg'].includes(s.feature)&&<a class="v86-maintop-link" href={`/${locale}/features/${s.feature}/maintop/`}><span><small>{copy.maintopEyebrow}</small><strong>{copy.maintopCta}</strong></span><span aria-hidden="true">↗</span></a>}
    <V86SubfeatureIndex feature={s.feature} locale={locale} compact exclude={Astro.url.pathname} id="more-tools" title={zh?'继续了解。':'Keep exploring.'}/>
    <div class="v86-guide-links"><a class="v86-text-link" href={`/${locale}/features/${s.feature}/`}>← {parent.tag}</a><a class="v86-text-link" href={`/${locale}/tour/#feature-topics`}>{zh?'全部功能专题':'All feature topics'} →</a></div>
   </div>

@@ -9,10 +9,10 @@ const english=await htmlFiles('dist/en');
 const catalogs={};for(const locale of localizedLanguages)catalogs[locale]=JSON.parse(await fs.readFile(`src/data/i18n/${locale}.json`,'utf8'));
 const values=document=>{const result=[];walkContent(document,(node,kind,value)=>{const text=normalized(value);if(text)result.push({node,kind,text});});return result;};
 const allNodes=document=>{const result=[];function visit(node){if(node.tagName)result.push(node);for(const child of node.childNodes||[])visit(child);}visit(document);return result;};
-const technical=value=>!value.replace(/\b(?:MAIXON(?: TOOL)?|MainTop|DTF\d*|DFG\d*|DTG|AI|WORKBENCH|HALFTONE|Windows|SP1|x64|macOS|Photoshop|CNY|V\d+(?:\.\d+)*|SHA256|[A-F0-9]{64}|ICC|RGB|CMYK|PDF|PSD|PSB|PNG|TIFF|JPG|JPEG|EPS|USB|QR|WhatsApp|mm|cm|m|ml|kW|W|V|h)\b/g,'').replace(/°C/g,'').replace(/[^A-Za-z]/g,'');
+const technical=value=>!value.replace(/\b(?:MAIXON(?: TOOL)?|MainTop|FlexiPrint|RIP|DTF\d*|DFG\d*|DTG|AI|WORKBENCH|HALFTONE|Windows|SP1|x64|macOS|Photoshop|CNY|V\d+(?:\.\d+)*|SHA256|[A-F0-9]{64}|ICC|RGB|CMYK|PDF|PSD|PSB|PNG|TIFF|JPG|JPEG|EPS|USB|QR|WhatsApp|mm|cm|m|ml|kW|W|V|h)\b/g,'').replace(/°C/g,'').replace(/[^A-Za-z]/g,'');
 // These loanwords, product names and technical units are correct as written.
-const sharedTerms={ms:new Set(['Halftone','Menu','Model','Epson WF-7610','Ethernet / LAN','WeChat Pay','SUBLIMATION · MAIXON TOOL V9.2','OVEN604','kg','m³']),id:new Set(['Halftone','Menu','Model','Epson WF-7610','Ethernet / LAN','WeChat Pay','OVEN604','kg','m³']),vi:new Set(['Epson WF-7610','Ethernet / LAN','WeChat Pay','OVEN604','kg','m³'])};
-const protectedPrintTerms=/\b(?:MAIXON|MainTop|Photoshop|Windows|macOS|DTF|DTG|AI|PDF|PSD|PSB|PNG|TIFF|JPG|JPEG|EPS|SVG|RGB|CMYK|ICC|DPI|LPI|PPI|W1|W2|W3|W5)\b/g;
+const sharedTerms={ms:new Set(['Halftone','Menu','Model','Epson WF-7610','Ethernet / LAN','WeChat Pay','SUBLIMATION · MAIXON TOOL V9.2','OVEN604','RIP','FlexiPrint','Auto-RIP','kg','m³']),id:new Set(['Halftone','Menu','Model','Epson WF-7610','Ethernet / LAN','WeChat Pay','OVEN604','RIP','FlexiPrint','Auto-RIP','kg','m³']),vi:new Set(['Epson WF-7610','Ethernet / LAN','WeChat Pay','OVEN604','RIP','FlexiPrint','Auto-RIP','kg','m³'])};
+const protectedPrintTerms=/\b(?:MAIXON|MainTop|FlexiPrint|RIP|Photoshop|Windows|macOS|DTF|DTG|AI|PDF|PSD|PSB|PNG|TIFF|JPG|JPEG|EPS|SVG|RGB|CMYK|ICC|DPI|LPI|PPI|W1|W2|W3|W5)\b/g;
 for(const locale of localizedLanguages){
  const catalog=catalogs[locale];
  for(const key of Object.keys(source)){
@@ -86,7 +86,7 @@ for(const name of await fs.readdir('public/media/v86/captions')){
  }
 }
 const scenes=JSON.parse(await fs.readFile('src/data/v86/studio-scenes.json','utf8'));
-for(const scene of scenes){const data=await fs.readFile(`public/media/v86/screenshots/${scene.screen}`);if(crypto.createHash('sha256').update(data).digest('hex')!==scene.screenSha256)failures.push(`${scene.id}: real screenshot changed`);}
+for(const scene of scenes){const data=await fs.readFile(`public/v922/screenshots/${scene.screen}`);if(crypto.createHash('sha256').update(data).digest('hex')!==scene.screenSha256)failures.push(`${scene.id}: real screenshot changed`);}
 const flags=JSON.parse(await fs.readFile('src/data/i18n/flag-provenance.json','utf8'));
 for(const flag of flags.files){const data=await fs.readFile(`public/media/flags/${flag.country}.svg`);if(crypto.createHash('sha256').update(data).digest('hex')!==flag.sha256)failures.push(`${flag.country}: flag source changed`);}
 const sitemap=await fs.readFile('dist/sitemap-0.xml','utf8');

@@ -95,13 +95,13 @@ const zhTopics: GuideTopic[] = [
     slug: "dtf",
     number: "04",
     title: "DTF 白墨烫画",
-    summary: "设置图稿、白墨通道与排版参数，衔接后续输出。",
-    description: "从尺寸与 300 PPI 设置开始，完成单图、多图或一米排版，并检查 CMYK / W1 通道。",
+    summary: "设定图稿、白墨通道、剪切线与排版参数，直连 RIP 输出。",
+    description: "从尺寸与 300 PPI 设置开始，完成单图、多图省料或一米排版，支持 0.1–3.0 mm 剪切线与统一 Auto-RIP 衔接。",
     sections: [
       {
-        title: "设置参数",
-        body: "导入图稿后设置尺寸、300 PPI、W1 收缩和排版间距，再选择对应的排版方式。",
-        steps: ["导入并确认图稿尺寸。", "设置 300 PPI 与 W1 参数。", "根据生产任务选择单图、多图、按行或一米排版。"],
+        title: "设置参数与排版",
+        body: "导入图稿后设置尺寸、300 PPI、W1 收缩、扩边与排版间距；多图混排可启用 180° 三角洲穿插省料，并按需开启 0.1–3.0 mm 图案间连续剪切线。",
+        steps: ["导入并确认图稿尺寸。", "设置 300 PPI、W1 与剪切线参数。", "根据订单选择单图、按行、一米或多图省料排版。"],
         media: {
           id: "software-zh-runtime-update-dtf-parameter-tour",
           posterId: "software-zh-runtime-update-posters-dtf-parameter-tour",
@@ -110,9 +110,9 @@ const zhTopics: GuideTopic[] = [
         }
       },
       {
-        title: "检查输出",
-        body: "完成处理后，在 Photoshop 中检查 CMYK 与 W1 通道，确认白墨区域与图稿对应。",
-        steps: ["检查彩色图稿状态。", "切换到 W1 通道查看白墨覆盖范围。", "确认结果后进入后续生产环节。"],
+        title: "检查输出并接入 RIP",
+        body: "完成后在 Photoshop 中检查 CMYK 与 W1 通道，确认白墨与剪切线准确后经统一 Auto-RIP 栏接入 MainTop 或 FlexiPrint。",
+        steps: ["检查彩色图稿状态。", "切换到 W1 通道查看白墨覆盖范围。", "确认结果后自动进入 RIP 打印流程。"],
         media: {
           id: "software-zh-runtime-update-dtf-white-channel-output",
           alt: "Photoshop 中的 DTF W1 白墨通道",
@@ -349,11 +349,11 @@ const enTopics: GuideTopic[] = [
     slug: "dtf",
     number: "04",
     title: "DTF workflow",
-    summary: "Set artwork, white-ink and layout parameters before output.",
-    description: "Prepare artwork size, resolution, W1 settings and layout, then verify the color and white-ink output.",
+    summary: "Set artwork, white ink, cut guides and layout before RIP output.",
+    description: "Set print width, 300 PPI, W1 choke, 0.1–3.0 mm cutting guides and nested layouts, then verify CMYK / W1 channels and Auto-RIP handoff.",
     sections: [
-      { title: "Prepare the job", body: "Import the artwork, set its size, resolution, W1 controls and spacing, then choose the layout needed for the job.", steps: ["Confirm artwork size and orientation.", "Set the required resolution and W1 controls.", "Choose a single-artwork or multi-artwork layout."], media: { id: "software-zh-runtime-update-dtf-parameter-tour", posterId: "software-zh-runtime-update-posters-dtf-parameter-tour", alt: "DTF parameter and interface walkthrough", caption: "Set size, resolution, W1 and layout parameters." } },
-      { title: "Verify output", body: "Check the color artwork and white-ink channel before handing the file to the next production step.", steps: ["Review color content.", "Inspect the W1 white-ink coverage.", "Confirm the file is ready for the next stage."] }
+      { title: "Prepare the job", body: "Import artwork, set size, 300 PPI, W1 choke, margins and spacing, then choose single, repeated or 180° alternating nesting with optional 0.1–3.0 mm cutting guides.", steps: ["Confirm artwork size and orientation.", "Set 300 PPI, W1 choke and cut-guide options.", "Choose single, repeated or alternating nested layout."], media: { id: "software-zh-runtime-update-dtf-parameter-tour", posterId: "software-zh-runtime-update-posters-dtf-parameter-tour", alt: "DTF parameter and interface walkthrough", caption: "Set size, resolution, W1 and layout parameters." } },
+      { title: "Verify output and RIP handoff", body: "Check color artwork and the W1 white-ink channel before handing off through the unified Auto-RIP bar to MainTop or FlexiPrint.", steps: ["Review color content.", "Inspect W1 white-ink coverage.", "Confirm the file and hand off to RIP."] }
     ]
   },
   {

@@ -40,6 +40,7 @@ const structuredData = JSON.stringify({
   downloadLabel={siteCopy.header.download}
   menuLabel={siteCopy.header.menu}
   imageId={product.mediaId}
+  immersiveHeader={true}
 >
   <script is:inline type="application/ld+json" set:html={structuredData}></script>
   <HardwareProductPage locale={locale} productKey={productKey} />
