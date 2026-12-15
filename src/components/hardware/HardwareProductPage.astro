@@ -58,7 +58,7 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
                   aria-pressed={vIdx === 0 ? "true" : "false"}
                 >
                   <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
-                  <span>{variant.label[locale]}</span>
+                  <span class="hw-finish-label">{variant.label[locale]}</span>
                 </button>
               ))}
             </div>

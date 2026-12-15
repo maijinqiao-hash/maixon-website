@@ -57,26 +57,11 @@ const oven = hardwareProducts.oven604;
           <a href={product.href[locale]} aria-label={`${content.viewProduct}: ${product.name}`}>
             <div class:list={["hw-product-card__media", { "hw-finish-stage": Boolean(finishes) }]}>
               {finishes ? (
-                <>
-                  {finishes.map((variant, vIdx) => (
-                    <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
-                      <MediaFrame id={variant.mediaId} locale={locale} alt={`${product.name} · ${variant.label[locale]}`} priority={surface === "index" && index === 0 && vIdx === 0} />
-                    </div>
-                  ))}
-                  <div class="hw-finish-switcher hw-finish-switcher--card" role="group" aria-label={labels.finishOptions}>
-                    {finishes.map((variant, vIdx) => (
-                      <button
-                        type="button"
-                        class="hw-finish-btn"
-                        data-hw-finish-btn={variant.id}
-                        aria-pressed={vIdx === 0 ? "true" : "false"}
-                      >
-                        <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
-                        <span>{variant.label[locale]}</span>
-                      </button>
-                    ))}
+                finishes.map((variant, vIdx) => (
+                  <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
+                    <MediaFrame id={variant.mediaId} locale={locale} alt={`${product.name} · ${variant.label[locale]}`} priority={surface === "index" && index === 0 && vIdx === 0} />
                   </div>
-                </>
+                ))
               ) : (
                 <MediaFrame id={product.mediaId} locale={locale} alt={product.name} priority={surface === "index" && index === 0} />
               )}
@@ -88,6 +73,21 @@ const oven = hardwareProducts.oven604;
             <h2>{product.name}</h2>
             <p class="hw-product-card__type">{product.type[locale]}</p>
             <p>{product.positioning[locale]}</p>
+            {finishes && (
+              <div class="hw-finish-switcher hw-finish-switcher--card" role="group" aria-label={labels.finishOptions}>
+                {finishes.map((variant, vIdx) => (
+                  <button
+                    type="button"
+                    class="hw-finish-btn"
+                    data-hw-finish-btn={variant.id}
+                    aria-pressed={vIdx === 0 ? "true" : "false"}
+                  >
+                    <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
+                    <span class="hw-finish-label">{variant.label[locale]}</span>
+                  </button>
+                ))}
+              </div>
+            )}
             <span class="hw-text-link">{content.viewProduct}<span aria-hidden="true">↗</span></span>
           </a>
         </article>
