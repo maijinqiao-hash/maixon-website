@@ -2584,5 +2584,11 @@
   "Batch-load PDF sheets and verify page and panel counts.": "PDF シートを一括読込し、ページ数およびパーツ数を確認",
   "Set actual roll width (e.g. 1820 mm), spacing and split limits.": "実ロール幅（例：1820 mm）、間隔、分割上限を設定",
   "Enable perimeter cut lines and pick a high-contrast line color.": "外周カットラインを有効化し、高コントラストな線色を選択",
-  "Compare three nesting yields live and export production-ready rolls.": "3 種のネスティング歩留まりをリアルタイム比較し、本番用ロールを書き出し"
+  "Compare three nesting yields live and export production-ready rolls.": "3 種のネスティング歩留まりをリアルタイム比較し、本番用ロールを書き出し",
+  "Finish options": "カラーバリエーション",
+  "Classic White & Blue": "クラシックホワイト＆ブルー",
+  "Obsidian Black": "オブシディアンブラック",
+  "DTF608 · Classic White & Blue": "DTF608 · クラシックホワイト＆ブルー",
+  "DTF608 · Obsidian Black": "DTF608 · オブシディアンブラック",
+  "MAIXON DTF608 printing system — Obsidian Black": "MAIXON DTF608 プリントシステム — オブシディアンブラック"
 }

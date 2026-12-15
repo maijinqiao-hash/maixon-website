@@ -1658,5 +1658,11 @@
   "Batch-load PDF sheets and verify page and panel counts.": "Batch-load PDF sheets and verify page and panel counts.",
   "Set actual roll width (e.g. 1820 mm), spacing and split limits.": "Set actual roll width (e.g. 1820 mm), spacing and split limits.",
   "Enable perimeter cut lines and pick a high-contrast line color.": "Enable perimeter cut lines and pick a high-contrast line color.",
-  "Compare three nesting yields live and export production-ready rolls.": "Compare three nesting yields live and export production-ready rolls."
+  "Compare three nesting yields live and export production-ready rolls.": "Compare three nesting yields live and export production-ready rolls.",
+  "Finish options": "Finish options",
+  "Classic White & Blue": "Classic White & Blue",
+  "Obsidian Black": "Obsidian Black",
+  "DTF608 · Classic White & Blue": "DTF608 · Classic White & Blue",
+  "DTF608 · Obsidian Black": "DTF608 · Obsidian Black",
+  "MAIXON DTF608 printing system — Obsidian Black": "MAIXON DTF608 printing system — Obsidian Black"
 }

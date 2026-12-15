@@ -2583,5 +2583,11 @@
   "Batch-load PDF sheets and verify page and panel counts.": "โหลดหน้าไฟล์ PDF แบบยกชุด และตรวจสอบจำนวนหน้ากับจำนวนชิ้นส่วน",
   "Set actual roll width (e.g. 1820 mm), spacing and split limits.": "กำหนดหน้ากว้างม้วนจริง (เช่น 1820 mm) ระยะเว้น และขีดจำกัดการแบ่งม้วน",
   "Enable perimeter cut lines and pick a high-contrast line color.": "เปิดใช้งานเส้นตัดรอบขอบและเลือกสีเส้นแบบคอนทราสต์สูง",
-  "Compare three nesting yields live and export production-ready rolls.": "เปรียบเทียบผลความคุ้มค่าของการจัดเรียง 3 รูปแบบแบบสด แล้วส่งออกม้วนพร้อมผลิต"
+  "Compare three nesting yields live and export production-ready rolls.": "เปรียบเทียบผลความคุ้มค่าของการจัดเรียง 3 รูปแบบแบบสด แล้วส่งออกม้วนพร้อมผลิต",
+  "Finish options": "ตัวเลือกสีตัวเครื่อง",
+  "Classic White & Blue": "สีขาว-น้ำเงินคลาสสิก",
+  "Obsidian Black": "สีดำออบซิเดียน",
+  "DTF608 · Classic White & Blue": "DTF608 · สีขาว-น้ำเงินคลาสสิก",
+  "DTF608 · Obsidian Black": "DTF608 · สีดำออบซิเดียน",
+  "MAIXON DTF608 printing system — Obsidian Black": "ระบบพิมพ์ MAIXON DTF608 — สีดำออบซิเดียน"
 }

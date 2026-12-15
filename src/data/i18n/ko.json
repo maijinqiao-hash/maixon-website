@@ -2584,5 +2584,11 @@
   "Batch-load PDF sheets and verify page and panel counts.": "PDF 시트를 일괄 로드하고 페이지 및 재단판 수량을 확인하세요.",
   "Set actual roll width (e.g. 1820 mm), spacing and split limits.": "실제 롤 폭(예: 1820 mm), 간격 및 분할 제한을 설정하세요.",
   "Enable perimeter cut lines and pick a high-contrast line color.": "외곽 재단선을 켜고 시인성이 뛰어난 고대비 선 색상을 고르세요.",
-  "Compare three nesting yields live and export production-ready rolls.": "세 가지 네스팅 엔진의 수율을 실시간 비교한 뒤 양산용 롤 파일로 내보내세요."
+  "Compare three nesting yields live and export production-ready rolls.": "세 가지 네스팅 엔진의 수율을 실시간 비교한 뒤 양산용 롤 파일로 내보내세요.",
+  "Finish options": "외관 컬러 선택",
+  "Classic White & Blue": "클래식 화이트 & 블루",
+  "Obsidian Black": "옵시디언 블랙",
+  "DTF608 · Classic White & Blue": "DTF608 · 클래식 화이트 & 블루",
+  "DTF608 · Obsidian Black": "DTF608 · 옵시디언 블랙",
+  "MAIXON DTF608 printing system — Obsidian Black": "MAIXON DTF608 프린팅 시스템 — 옵시디언 블랙"
 }

@@ -137,9 +137,10 @@ const hardwareRealMedia = {
 };
 
 const sourceHashes = {
-  "hardware/dtf604.webp": "0522982dd9634f5b15aa6177de51f032d4081b4e598ea03b1a7379f23a62bb55",
-  "hardware/dtg604.webp": "599c673fc0e7d0f5dc7711feb9f30a45e79d5eb7e7f58635e20fbba467119db8",
+  "hardware/dtf604.webp": "00c7e0ebd025b936a193374c55c514a6c2ed126dd3f61e6ea2ebd6aba8449796",
+  "hardware/dtg604.webp": "2071e2f5ede3dc90b46bcd6f50f2b4d8547503b663c1e10c69a4396dc720b4c0",
   "hardware/dtf608.webp": "70e10955f7ebc37cb375524a012ee9f309fe1bba9506d95c4a763988da1a9a27",
+  "hardware/dtf608-black.webp": "e77849627bc00df81bb2c2d5ef5c0fd643db6aec35749561ba0f8cf872bab18a",
   "hardware/oven604.webp": "40a231fccc9f402abc90bd99205cbeb3a8f0b09b9c0a230c1102c6ad357da6f7"
 };
 
@@ -147,6 +148,7 @@ const altText = {
   "hardware/dtf604.webp": { "zh-CN": "MAIXON DTF604 打印系统", en: "MAIXON DTF604 printing system" },
   "hardware/dtg604.webp": { "zh-CN": "MAIXON DFG604 白墨烫画烫金系统", en: "MAIXON DFG604 transfer and foil finishing system" },
   "hardware/dtf608.webp": { "zh-CN": "MAIXON DTF608 打印系统", en: "MAIXON DTF608 printing system" },
+  "hardware/dtf608-black.webp": { "zh-CN": "MAIXON DTF608 打印系统 · 曜石黑版", en: "MAIXON DTF608 printing system — Obsidian Black" },
   "hardware/oven604.webp": { "zh-CN": "MAIXON OVEN604 撒粉烘干系统", en: "MAIXON OVEN604 powder and curing system" },
   "hardware/wf7610.webp": { "zh-CN": "Epson WF7610 喷头", en: "Epson WF7610 printhead" },
   "software/en/home.png": { "zh-CN": "MAIXON V9.2 英文生产概览", en: "MAIXON V9.2 Production Overview" },

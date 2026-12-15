@@ -41,8 +41,31 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
         <h2>{product.heroTitle[locale]}</h2>
         <p>{product.summary[locale]}</p>
       </div>
-      <div class="hw-product-hero__media">
-        <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+      <div class:list={["hw-product-hero__media", { "hw-finish-stage hw-finish-stage--hero": Boolean(product.finishVariants) }]} data-hw-finish-scope={product.finishVariants ? productKey : undefined}>
+        {product.finishVariants ? (
+          <>
+            {product.finishVariants.map((variant, vIdx) => (
+              <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
+                <MediaFrame id={variant.mediaId} locale={locale} priority={vIdx === 0} alt={`${product.name} · ${variant.label[locale]}`} />
+              </div>
+            ))}
+            <div class="hw-finish-switcher hw-finish-switcher--hero" role="group" aria-label={labels.finishOptions}>
+              {product.finishVariants.map((variant, vIdx) => (
+                <button
+                  type="button"
+                  class="hw-finish-btn"
+                  data-hw-finish-btn={variant.id}
+                  aria-pressed={vIdx === 0 ? "true" : "false"}
+                >
+                  <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
+                  <span>{variant.label[locale]}</span>
+                </button>
+              ))}
+            </div>
+          </>
+        ) : (
+          <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+        )}
       </div>
     </div>
   </section>
@@ -255,3 +278,21 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
     </dl>
   </section>
 </article>
+<script>
+  document.querySelectorAll<HTMLElement>("[data-hw-finish-scope]").forEach((scope) => {
+    const buttons = Array.from(scope.querySelectorAll<HTMLButtonElement>("[data-hw-finish-btn]"));
+    const panels = Array.from(scope.querySelectorAll<HTMLElement>("[data-hw-finish-panel]"));
+    if (!buttons.length || !panels.length) return;
+    buttons.forEach((btn) => {
+      btn.addEventListener("click", (event) => {
+        event.preventDefault();
+        event.stopPropagation();
+        const target = btn.dataset.hwFinishBtn;
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b === btn)));
+        panels.forEach((panel) => {
+          panel.hidden = panel.dataset.hwFinishPanel !== target;
+        });
+      });
+    });
+  });
+</script>

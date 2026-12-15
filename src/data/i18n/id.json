@@ -2590,5 +2590,11 @@
   "Batch-load PDF sheets and verify page and panel counts.": "Muat sekaligus lembar PDF dan verifikasi jumlah halaman serta panel.",
   "Set actual roll width (e.g. 1820 mm), spacing and split limits.": "Tetapkan lebar gulungan aktual (mis. 1820 mm), jarak antar desain, dan batas pembagian gulungan.",
   "Enable perimeter cut lines and pick a high-contrast line color.": "Aktifkan garis potong keliling dan pilih warna garis berkontras tinggi.",
-  "Compare three nesting yields live and export production-ready rolls.": "Bandingkan tiga hasil efisiensi penataan secara langsung dan ekspor gulungan siap produksi."
+  "Compare three nesting yields live and export production-ready rolls.": "Bandingkan tiga hasil efisiensi penataan secara langsung dan ekspor gulungan siap produksi.",
+  "Finish options": "Pilihan warna bodi",
+  "Classic White & Blue": "Putih & Biru Klasik",
+  "Obsidian Black": "Hitam Obsidian",
+  "DTF608 · Classic White & Blue": "DTF608 · Putih & Biru Klasik",
+  "DTF608 · Obsidian Black": "DTF608 · Hitam Obsidian",
+  "MAIXON DTF608 printing system — Obsidian Black": "Sistem cetak MAIXON DTF608 — Hitam Obsidian"
 }

@@ -19,11 +19,19 @@ export interface HardwareSpecRow {
 export const getHardwareSpecValue = (spec: HardwareSpecRow, locale: Locale) =>
   typeof spec.value === "string" ? spec.value : spec.value[locale];
 
+export interface HardwareFinishVariant {
+  id: string;
+  mediaId: string;
+  swatch: "classic" | "obsidian";
+  label: LocalizedText;
+}
+
 export interface HardwareProduct {
   key: HardwareProductKey;
   name: string;
   href: Record<Locale, string>;
   mediaId: string;
+  finishVariants?: HardwareFinishVariant[];
   type: LocalizedText;
   positioning: LocalizedText;
   heroTitle: LocalizedText;
@@ -168,6 +176,20 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
     name: "DTF608",
     href: { "zh-CN": "/zh-CN/hardware/dtf608/", en: "/en/hardware/dtf608/" },
     mediaId: "hardware-dtf608",
+    finishVariants: [
+      {
+        id: "classic",
+        mediaId: "hardware-dtf608",
+        swatch: "classic",
+        label: { "zh-CN": "蓝白经典版", en: "Classic White & Blue" }
+      },
+      {
+        id: "obsidian",
+        mediaId: "hardware-dtf608-black",
+        swatch: "obsidian",
+        label: { "zh-CN": "曜石黑版", en: "Obsidian Black" }
+      }
+    ],
     type: {
       "zh-CN": "八头高速生产机型",
       en: "Eight-head high-speed production platform"
@@ -331,7 +353,8 @@ export const hardwareLabels = {
     specifications: "规格参数",
     specificationIntro: "设备主体、装机占地与集运木箱参数清晰分列，方便车间提前规划动线。",
     applications: "适用方向",
-    details: "工程与生产重点"
+    details: "工程与生产重点",
+    finishOptions: "外观配色切换"
   },
   en: {
     model: "Model",
@@ -344,7 +367,8 @@ export const hardwareLabels = {
     specifications: "Specifications",
     specificationIntro: "Machine, installation footprint and shipping crate figures listed cleanly for floor planning.",
     applications: "Applications",
-    details: "Engineering and production focus"
+    details: "Engineering and production focus",
+    finishOptions: "Finish options"
   }
 } as const;
 

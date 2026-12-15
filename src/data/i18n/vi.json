@@ -2590,5 +2590,11 @@
   "Batch-load PDF sheets and verify page and panel counts.": "Nạp hàng loạt trang PDF rồi kiểm tra số trang và số mảnh rập.",
   "Set actual roll width (e.g. 1820 mm), spacing and split limits.": "Thiết lập khổ cuộn thực tế (ví dụ 1820 mm), khoảng hở và giới hạn chia cuộn.",
   "Enable perimeter cut lines and pick a high-contrast line color.": "Bật đường cắt chu vi và chọn màu đường cắt có độ tương phản cao.",
-  "Compare three nesting yields live and export production-ready rolls.": "So sánh trực tiếp hiệu suất ba chế độ xếp bản và xuất cuộn sẵn sàng sản xuất."
+  "Compare three nesting yields live and export production-ready rolls.": "So sánh trực tiếp hiệu suất ba chế độ xếp bản và xuất cuộn sẵn sàng sản xuất.",
+  "Finish options": "Tùy chọn màu sắc",
+  "Classic White & Blue": "Trắng & Xanh cổ điển",
+  "Obsidian Black": "Đen Obsidian",
+  "DTF608 · Classic White & Blue": "DTF608 · Trắng & Xanh cổ điển",
+  "DTF608 · Obsidian Black": "DTF608 · Đen Obsidian",
+  "MAIXON DTF608 printing system — Obsidian Black": "Hệ thống in MAIXON DTF608 — Đen Obsidian"
 }
