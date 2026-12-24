@@ -9,6 +9,9 @@ import V86AISamples from './V86AISamples.astro';
 import V86SubfeatureIndex from './V86SubfeatureIndex.astro';
 import V86StudioScene from './V86StudioScene.astro';
 import HardwareOverview from './hardware/HardwareOverview.astro';
+import ChristmasHeroOverlay from './ChristmasHeroOverlay.astro';
+import ChristmasMarketingStrip from './ChristmasMarketingStrip.astro';
+import ChristmasDownloadGarland from './ChristmasDownloadGarland.astro';
 import {features} from '../data/v86/content';
 import {homeCopy, homeFlowDestinations} from '../data/v86/home-copy';
 interface Props {locale:'zh-CN'|'en'}
@@ -35,11 +38,13 @@ const c=homeCopy[locale];
       <div class="mx-cinema-veil"></div>
       <div class="mx-cinema-glow"></div>
     </div>
+    <ChristmasHeroOverlay />
     <div class="mx-hero-inner">
       <p class="v86-eyebrow">{c.hero.eyebrowPrefix} <span>{c.hero.eyebrowVersion}</span></p>
       <h1>{c.hero.titleLines[0]}<br/><span>{c.hero.titleLines[1]}</span></h1>
       <p class="v86-hero__lead">{c.hero.leadLines[0]}<br/>{c.hero.leadLines[1]}</p>
       <div class="v86-actions"><a href="#overview" class="v86-cta">{c.hero.primaryCta} <span>↗</span></a><a href="#maintop" class="v86-text-link">{c.hero.secondaryCta} <span>→</span></a></div>
+      <ChristmasMarketingStrip locale={locale} variant="hero" />
       <div class="v86-hero__screen" id="overview"><V86Media id="overview" poster="overview" video="overview" locale={locale} priority caption={c.hero.overviewCaption} /></div>
       <p class="v86-micro">{c.hero.microNote}</p>
     </div>
@@ -98,7 +103,8 @@ const c=homeCopy[locale];
       <div class="mx-cinema-veil"></div>
       <div class="mx-cinema-glow"></div>
     </div>
-    <section class="v86-section v86-download" id="download"><div><p class="v86-eyebrow">{c.download.eyebrow}</p><h2>{c.download.titleLines[0]}<br/><span>{c.download.titleLines[1]}</span></h2><p>{c.download.body}</p><a class="v86-cta" href={`/${locale}/download/`}>{c.download.cta} ↗</a></div><div class="v86-download__stamp"><strong>{c.download.stampVersion}</strong><span>{c.download.stampProduct}</span><small>{c.download.stampNote}</small></div></section>
+    <ChristmasDownloadGarland />
+    <section class="v86-section v86-download" id="download"><div><p class="v86-eyebrow">{c.download.eyebrow}</p><h2>{c.download.titleLines[0]}<br/><span>{c.download.titleLines[1]}</span></h2><p>{c.download.body}</p><a class="v86-cta" href={`/${locale}/download/`}>{c.download.cta} ↗</a><ChristmasMarketingStrip locale={locale} variant="download" /></div><div class="v86-download__stamp"><strong>{c.download.stampVersion}</strong><span>{c.download.stampProduct}</span><small>{c.download.stampNote}</small></div></section>
   </div>
   <section class="support-section" id="support"><div><p class="section-label">{c.support.eyebrow}</p><h2>{c.support.titleLines[0]}<br/>{c.support.titleLines[1]}</h2><p>{c.support.body}</p></div><nav class="support-links" aria-label={c.support.navAriaLabel}>{c.support.links.map(link=><a href={`/${locale}${link.hrefSuffix}`}><span>{link.number}</span><strong>{link.label}</strong></a>)}</nav></section>
 </div>

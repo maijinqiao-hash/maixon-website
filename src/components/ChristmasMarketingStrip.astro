@@ -1,0 +1,39 @@
+---
+interface Props {
+  locale: 'zh-CN' | 'en';
+  variant: 'hero' | 'download';
+}
+
+const { locale, variant } = Astro.props;
+const isZh = locale === 'zh-CN';
+const contactHref = `/${locale}/contact/`;
+---
+
+{variant === 'hero' ? (
+  <div class="mx-xmas-offer-bar">
+    <span class="mx-xmas-offer-bar__head">
+      <svg class="mx-xmas-offer-bar__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <path d="M4 13 C6 8, 10 6, 12 11 C14 6, 18 8, 20 13 C16 14, 14 14, 12 12 C10 14, 8 14, 4 13 Z" fill="#1e5945" stroke="#e5c37a" stroke-width="0.9" />
+        <circle cx="10.2" cy="14.6" r="2.2" fill="#b32433" />
+        <circle cx="13.8" cy="14.6" r="2.2" fill="#9a1c29" />
+        <circle cx="12" cy="12.2" r="2.1" fill="#d13545" />
+      </svg>
+      <span class="mx-xmas-offer-bar__tag">{isZh ? '2026 圣诞季礼遇' : '2026 Christmas Edition'}</span>
+    </span>
+    <span class="mx-xmas-offer-bar__copy">
+      {isZh
+        ? '购机与 V9.2 授权享节日专属配置及优先排期'
+        : 'Seasonal priority scheduling & factory setup for MAIXON systems and V9.2'}
+    </span>
+    <a class="mx-xmas-offer-bar__link" href={contactHref}>
+      {isZh ? '预约圣诞方案 →' : 'Inquire holiday offer →'}
+    </a>
+  </div>
+) : (
+  <div class="mx-xmas-download-note">
+    <span class="mx-xmas-download-note__eyebrow">{isZh ? '圣诞快乐 · 2026' : 'Merry Christmas · 2026'}</span>
+    <a class="mx-xmas-download-note__link" href={contactHref}>
+      {isZh ? '咨询年末购机与授权专属礼遇 →' : 'Request year-end factory offer →'}
+    </a>
+  </div>
+)}

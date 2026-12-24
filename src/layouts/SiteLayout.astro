@@ -7,6 +7,7 @@ import {assetUrl, publicAssetsBase} from '@/data/asset-delivery';
 import {siteLanguages, languagePath} from '@/data/i18n/languages';
 import "@/styles/global.css";
 import "@/styles/editorial-cinema.css";
+import "@/styles/christmas-2026.css";
 
 interface Props {
   locale: Locale;
@@ -80,6 +81,7 @@ const alternatePath = Astro.url.pathname.startsWith(`/${locale}/`)
     <title>{title}</title>
   </head>
   <body class={immersiveHeader ? "is-immersive-header" : undefined}>
+    <canvas class="mx-xmas-snow" data-mx-snow-canvas aria-hidden="true"></canvas>
     <a class="skip-link" href="#main">{locale === "zh-CN" ? "跳到主要内容" : "Skip to content"}</a>
     <Header
       locale={locale}
@@ -94,6 +96,8 @@ const alternatePath = Astro.url.pathname.startsWith(`/${locale}/`)
     <DownloadSelector locale={locale} />
     <script>
       import {publicAssetsBase} from '@/data/asset-delivery';
+      import {initChristmasSnow} from '@/scripts/christmas-snow';
+      initChristmasSnow();
       const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
       const videos = Array.from(document.querySelectorAll("video[data-autoplay-media]"))
         .filter((node): node is HTMLVideoElement => node instanceof HTMLVideoElement);

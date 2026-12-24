@@ -1,0 +1,502 @@
+/* ==========================================================================
+   MAIXON 2026 Christmas Edition — Additive Luxury Holiday Overlay
+   Preserves 100% of Standard v1.0 layout, typography, colors & copy.
+   Palette harmonizes directly with Obsidian (#09090c) + Champagne Gold (#e5c37a)
+   using Deep Midnight Pine (#0e2e24) and Heritage Velvet Crimson (#9a1e2b).
+   Strict design discipline: zero rounded-full pills, zero sparkle/star icons.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Full-Site Gentle Winter Snowfall Canvas
+   -------------------------------------------------------------------------- */
+.mx-xmas-snow {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.mx-xmas-snow[data-snow-ready="true"] {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header MAIXON Wordmark Velvet-Crimson Santa Hat Accent
+   -------------------------------------------------------------------------- */
+.site-header .wordmark {
+  position: relative;
+  overflow: visible;
+}
+
+.mx-xmas-logo-hat {
+  position: absolute;
+  top: -12px;
+  left: -8px;
+  width: 26px;
+  height: 20px;
+  pointer-events: none;
+  transform: rotate(-16deg);
+  transform-origin: 70% 80%;
+  filter: drop-shadow(0 3px 6px rgba(0, 0, 0, 0.5));
+  z-index: 2;
+}
+
+@media (max-width: 900px) {
+  .mx-xmas-logo-hat {
+    top: -11px;
+    left: -7px;
+    width: 23px;
+    height: 18px;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero Dark-Cinema Christmas Scene Stage (Strictly Behind Hero Text)
+   -------------------------------------------------------------------------- */
+/* Tiny extra upper sky breath so Santa's sleigh glides cleanly above badge */
+.v86-hero {
+  padding-top: calc(var(--mx-header-height, 4.5rem) + 5.15rem);
+}
+
+.mx-xmas-hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 3a. Upper-Sky Gliding Santa's Sleigh & Leaping Reindeer */
+.mx-xmas-sleigh-lane {
+  position: absolute;
+  top: calc(var(--mx-header-height, 4.5rem) - 0.1rem);
+  left: 0;
+  right: 0;
+  height: 76px;
+  overflow: hidden;
+  mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+  -webkit-mask-image: linear-gradient(
+    90deg,
+    transparent 0%,
+    #000 10%,
+    #000 90%,
+    transparent 100%
+  );
+}
+
+.mx-xmas-sleigh {
+  position: absolute;
+  top: 2px;
+  left: 0;
+  width: clamp(195px, 19vw, 282px);
+  height: auto;
+  opacity: 0.88;
+  filter: drop-shadow(0 0 12px rgba(229, 195, 122, 0.34));
+  will-change: transform;
+  animation: mxXmasSleighFlight 34s linear -11s infinite;
+}
+
+/* 3b. Upper-Left & Upper-Right Hanging Pine Sprigs & Luxury Baubles */
+.mx-xmas-hanging {
+  position: absolute;
+  top: calc(var(--mx-header-height, 4.5rem) - 6px);
+  width: clamp(120px, 11.5vw, 172px);
+  height: auto;
+  opacity: 0.9;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.45));
+  transform-origin: top center;
+}
+
+.mx-xmas-hanging--left {
+  left: clamp(8px, 1.8vw, 30px);
+  animation: mxXmasSwayLeft 7.6s ease-in-out infinite;
+}
+
+.mx-xmas-hanging--right {
+  right: clamp(8px, 1.8vw, 30px);
+  animation: mxXmasSwayRight 8.4s ease-in-out infinite;
+}
+
+/* 3c. Left & Right Flanking Sculpted Pine Trees & Majestic Golden Reindeer */
+.mx-xmas-flank {
+  position: absolute;
+  top: clamp(325px, 37vh, 392px);
+  height: auto;
+  opacity: 0.84;
+  filter: drop-shadow(0 18px 34px rgba(0, 0, 0, 0.52));
+  mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 74%, transparent 100%);
+}
+
+.mx-xmas-flank--left {
+  left: -14px;
+  width: clamp(185px, 19.5vw, 295px);
+}
+
+.mx-xmas-flank--right {
+  right: -12px;
+  width: clamp(205px, 22vw, 330px);
+}
+
+/* Subtle warm breathing glow on tree ornament lights */
+.mx-xmas-glow-dot {
+  animation: mxXmasLampPulse 3.8s ease-in-out infinite;
+}
+
+.mx-xmas-glow-dot--b {
+  animation-delay: -1.4s;
+}
+
+.mx-xmas-glow-dot--c {
+  animation-delay: -2.6s;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Compact Holiday Marketing Strip (Architectural 4px Radius, No Pill)
+   -------------------------------------------------------------------------- */
+.mx-xmas-offer-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  max-width: min(980px, 100%);
+  margin: -1.55rem auto 2.55rem;
+  padding: 0.72rem 1.3rem;
+  border: 1px solid rgba(229, 195, 122, 0.34);
+  border-left: 3px solid #a62230;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(28, 11, 15, 0.78) 0%,
+    rgba(13, 13, 17, 0.82) 52%,
+    rgba(11, 24, 19, 0.78) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(247, 228, 182, 0.12),
+    0 12px 32px rgba(0, 0, 0, 0.34);
+  text-align: center;
+  animation: mxHeroRise 0.82s var(--mx-ease-cinema) 0.28s both;
+}
+
+.mx-xmas-offer-bar__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  flex-shrink: 0;
+}
+
+.mx-xmas-offer-bar__emblem {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.mx-xmas-offer-bar__tag {
+  color: #f0d596;
+  font-size: 0.78rem;
+  font-weight: 660;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mx-xmas-offer-bar__copy {
+  color: rgba(246, 243, 236, 0.88);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  font-weight: 430;
+}
+
+.mx-xmas-offer-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.3rem 0.78rem;
+  border: 1px solid rgba(229, 195, 122, 0.5);
+  border-radius: 3px;
+  background: rgba(229, 195, 122, 0.12);
+  color: #f4dca0 !important;
+  font-size: 0.8rem;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.mx-xmas-offer-bar__link:hover,
+.mx-xmas-offer-bar__link:focus-visible {
+  border-color: #f0d596;
+  background: rgba(229, 195, 122, 0.24);
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Closing Download Band Festive Framing & Holiday Inquiry Note
+   -------------------------------------------------------------------------- */
+.mx-xmas-download-garland {
+  position: absolute;
+  top: 0;
+  width: clamp(160px, 16vw, 240px);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.82;
+  filter: drop-shadow(0 8px 18px rgba(0, 0, 0, 0.42));
+}
+
+.mx-xmas-download-garland--left {
+  left: 0;
+}
+
+.mx-xmas-download-garland--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.mx-xmas-download-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  margin-top: 1.45rem;
+  padding: 0.75rem 1rem;
+  max-width: 560px;
+  border: 1px solid rgba(229, 195, 122, 0.28);
+  border-left: 3px solid #a62230;
+  border-radius: 4px;
+  background: rgba(16, 13, 16, 0.62);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mx-xmas-download-note__eyebrow {
+  color: #e8cb84;
+  font-size: 0.76rem;
+  font-weight: 650;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mx-xmas-download-note__link {
+  color: #f7f3ea !important;
+  font-size: 0.88rem;
+  font-weight: 560;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(229, 195, 122, 0.45);
+  padding-bottom: 1px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.mx-xmas-download-note__link:hover,
+.mx-xmas-download-note__link:focus-visible {
+  color: #f3da9d !important;
+  border-bottom-color: #f3da9d;
+}
+
+/* --------------------------------------------------------------------------
+   6. Motion Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes mxXmasSleighFlight {
+  0% {
+    transform: translate3d(-320px, 10px, 0) rotate(-2.5deg);
+  }
+  25% {
+    transform: translate3d(24vw, 3px, 0) rotate(-1.4deg);
+  }
+  50% {
+    transform: translate3d(52vw, 7px, 0) rotate(-1.8deg);
+  }
+  75% {
+    transform: translate3d(80vw, 2px, 0) rotate(-2.4deg);
+  }
+  100% {
+    transform: translate3d(calc(100vw + 80px), -2px, 0) rotate(-3deg);
+  }
+}
+
+@keyframes mxXmasSwayLeft {
+  0%, 100% {
+    transform: rotate(-1.5deg);
+  }
+  50% {
+    transform: rotate(1.6deg);
+  }
+}
+
+@keyframes mxXmasSwayRight {
+  0%, 100% {
+    transform: rotate(1.4deg);
+  }
+  50% {
+    transform: rotate(-1.7deg);
+  }
+}
+
+@keyframes mxXmasLampPulse {
+  0%, 100% {
+    opacity: 0.48;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Precision (Tablet & Mobile Zero-Clutter Guarantee)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .mx-xmas-flank--left {
+    width: clamp(145px, 17vw, 210px);
+    opacity: 0.66;
+  }
+
+  .mx-xmas-flank--right {
+    width: clamp(160px, 19vw, 232px);
+    opacity: 0.66;
+  }
+
+  .mx-xmas-hanging {
+    width: clamp(94px, 10.5vw, 134px);
+    opacity: 0.76;
+  }
+}
+
+@media (max-width: 900px) {
+  .mx-xmas-flank {
+    top: clamp(320px, 40vh, 390px);
+    opacity: 0.38;
+  }
+
+  .mx-xmas-flank--left {
+    left: -34px;
+    width: 155px;
+  }
+
+  .mx-xmas-flank--right {
+    right: -34px;
+    width: 170px;
+  }
+
+  .mx-xmas-hanging {
+    width: 84px;
+    opacity: 0.62;
+  }
+
+  .mx-xmas-download-garland {
+    width: 130px;
+    opacity: 0.62;
+  }
+}
+
+@media (max-width: 700px) {
+  .v86-hero {
+    padding-top: calc(var(--mx-header-height, 4.5rem) + 3.55rem);
+  }
+
+  .mx-xmas-sleigh-lane {
+    top: calc(var(--mx-header-height, 4.5rem) - 4px);
+    height: 48px;
+  }
+
+  .mx-xmas-sleigh {
+    width: 158px;
+    opacity: 0.78;
+  }
+
+  .mx-xmas-hanging {
+    width: 66px;
+    opacity: 0.52;
+  }
+
+  .mx-xmas-hanging--left {
+    left: -4px;
+  }
+
+  .mx-xmas-hanging--right {
+    right: -4px;
+  }
+
+  .mx-xmas-flank {
+    top: 370px;
+    opacity: 0.32;
+  }
+
+  .mx-xmas-flank--left {
+    left: -44px;
+    width: 132px;
+  }
+
+  .mx-xmas-flank--right {
+    right: -44px;
+    width: 146px;
+  }
+
+  .mx-xmas-offer-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: -0.95rem auto 1.8rem;
+    padding: 0.78rem 0.9rem;
+  }
+
+  .mx-xmas-offer-bar__tag {
+    white-space: normal;
+  }
+
+  .mx-xmas-offer-bar__copy {
+    font-size: 0.82rem;
+  }
+
+  .mx-xmas-offer-bar__link {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .mx-xmas-download-note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+
+  .mx-xmas-download-garland {
+    width: 104px;
+    opacity: 0.48;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-xmas-sleigh {
+    animation: none;
+    transform: translate3d(14vw, 6px, 0) rotate(-2deg);
+  }
+
+  .mx-xmas-hanging--left,
+  .mx-xmas-hanging--right,
+  .mx-xmas-glow-dot {
+    animation: none;
+  }
+}
