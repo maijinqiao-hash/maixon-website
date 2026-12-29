@@ -28,14 +28,24 @@ for (const model of models) {
     throw new Error(`3D bundle for ${model} does not match expected Dec 28 release.`);
   }
 
-  // Only adjust the 5 static icon/manifest <link> hrefs in <head> to subpath-relative paths
-  // so /3d/<model>/ loads with zero 404 console errors while preserving 100% of 3D geometry & UI.
-  const subpathHtml = rawHtml
+  // Adjust static icon/manifest <link> hrefs in <head> to subpath-relative paths so /3d/<model>/
+  // loads with zero 404 console errors, and keep in-viewer #modelList links same-origin (../<other>/)
+  // so switching machines inside an embedded iframe stays same-origin and syncs with the host toolbar
+  // while preserving 100% of Dec 28 3D geometry, proportions, animations, and UI.
+  let subpathHtml = rawHtml
     .replace('href="/apple-touch-icon.png"', 'href="./apple-touch-icon.png"')
     .replace('href="/favicon.ico"', 'href="./favicon.ico"')
     .replace('href="/favicon-32.png"', 'href="./favicon-32.png"')
     .replace('href="/maixon-3d-192.png"', 'href="./maixon-3d-192.png"')
     .replace('href="/site.webmanifest"', 'href="./site.webmanifest"');
+
+  for (const other of models) {
+    if (other === model) continue;
+    subpathHtml = subpathHtml.replace(
+      `href="https://${other}.guojindigital.com/"`,
+      `href="../${other}/"`
+    );
+  }
 
   await fs.writeFile(path.join(outDir, 'index.html'), subpathHtml, 'utf8');
 

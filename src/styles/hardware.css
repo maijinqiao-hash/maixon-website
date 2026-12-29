@@ -643,6 +643,7 @@ html:lang(zh-CN) .hw-3d-showcase__header h2 {
 
 .hw-3d-stage {
   margin-top: clamp(2rem, 3.5vw, 3rem);
+  scroll-margin-top: calc(var(--mx-header-height, 4.5rem) + 1rem);
   border: 1px solid rgba(229, 195, 122, 0.24);
   border-radius: 6px;
   overflow: hidden;
@@ -978,8 +979,8 @@ html:lang(zh-CN) .hw-3d-showcase__header h2 {
   width: 100%;
   min-height: auto;
   margin: 0;
-  padding-top: calc(var(--mx-header-height, 4.5rem) + clamp(3rem, 5.5vw, 5rem));
-  padding-bottom: clamp(3.5rem, 6vw, 5.5rem);
+  padding-top: calc(var(--mx-header-height, 4.5rem) + clamp(2rem, 3.6vw, 3.4rem));
+  padding-bottom: clamp(2.5rem, 4.5vw, 4rem);
 }
 
 .hw-product-hero__grid {
@@ -1037,6 +1038,10 @@ html:lang(zh-CN) .hw-3d-showcase__header h2 {
 
 .hw-product-hero .media-frame__viewport {
   aspect-ratio: 6 / 5;
+}
+
+.hw-product-hero__media--3d .media-frame__viewport {
+  aspect-ratio: 4 / 3;
 }
 
 .hw-product-hero .media-frame img {

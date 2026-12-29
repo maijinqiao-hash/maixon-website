@@ -27,7 +27,7 @@
 /* --------------------------------------------------------------------------
    2. Header MAIXON Wordmark Architectural "2027" Brass-Gold Stamp (Zero Pill)
    -------------------------------------------------------------------------- */
-.site-header .wordmark {
+html .site-header .wordmark {
   width: auto;
   gap: 0.52rem;
   overflow: visible;
@@ -53,6 +53,50 @@
   font-variant-numeric: tabular-nums;
   white-space: nowrap;
   flex-shrink: 0;
+}
+
+.site-header .header-actions .button--small {
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+.site-header .desktop-nav a {
+  white-space: nowrap;
+}
+
+@media (min-width: 58.0625rem) and (max-width: 74rem) {
+  html[lang] .site-header {
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    column-gap: clamp(0.65rem, 1.5vw, 1.4rem);
+  }
+
+  html[lang] .site-header .wordmark {
+    width: auto;
+    gap: 0.36rem;
+  }
+
+  html[lang] .site-header .wordmark .brand-logo {
+    width: clamp(5.6rem, 7.2vw, 7.2rem);
+  }
+
+  .mx-ny27-year-tag {
+    padding: 0.12rem 0.32rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+  }
+
+  html[lang] .site-header .desktop-nav {
+    justify-content: center;
+    gap: clamp(0.65rem, 1.35vw, 1.35rem);
+  }
+
+  html[lang] .site-header .header-actions {
+    gap: clamp(0.5rem, 0.95vw, 0.9rem);
+  }
+
+  html[lang] .site-header .header-actions .button--small {
+    padding-inline: 0.85rem;
+  }
 }
 
 @media (max-width: 900px) {
@@ -409,8 +453,25 @@
     padding: 0.78rem 0.9rem;
   }
 
+  .mx-ny27-offer-bar__head {
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.32rem 0.42rem;
+    max-width: 100%;
+  }
+
+  .mx-ny27-offer-bar__emblem {
+    width: 15px;
+    height: 15px;
+  }
+
   .mx-ny27-offer-bar__tag {
     white-space: normal;
+    font-size: 0.7rem;
+    letter-spacing: 0.05em;
+    line-height: 1.35;
+    text-wrap: balance;
+    word-break: keep-all;
   }
 
   .mx-ny27-offer-bar__copy {

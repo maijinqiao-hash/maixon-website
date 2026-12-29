@@ -428,10 +428,51 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
     const closeBtn = stage.querySelector<HTMLButtonElement>("[data-hw-3d-close]");
     const poster = stage.querySelector<HTMLElement>("[data-hw-3d-poster]");
     const toolbar = stage.querySelector<HTMLElement>("[data-hw-3d-toolbar]");
+    const toolbarBrand = toolbar?.querySelector<HTMLElement>(".hw-3d-stage__brand") ?? null;
+    const toolbarLink = toolbar?.querySelector<HTMLAnchorElement>(".hw-3d-toolbar-link") ?? null;
     const mount = stage.querySelector<HTMLElement>("[data-hw-3d-mount]");
     const src = stage.getAttribute("data-hw-3d-src");
     const title = stage.getAttribute("data-title") || "MAIXON 3D";
     if (!launchBtn || !closeBtn || !poster || !toolbar || !mount || !src) return;
+
+    const initialBrandText = toolbarBrand?.textContent ?? "";
+    const initialSubdomainHref = toolbarLink?.getAttribute("href") ?? "";
+    const brandSepIndex = initialBrandText.indexOf("·");
+    const brandSuffix = brandSepIndex >= 0 ? initialBrandText.slice(brandSepIndex) : "";
+    let activeIframe: HTMLIFrameElement | null = null;
+
+    const syncToolbarFromIframe = () => {
+      if (!activeIframe) return;
+      try {
+        const win = activeIframe.contentWindow;
+        const doc = activeIframe.contentDocument;
+        if (!win) return;
+        const match = win.location.pathname.match(/\/3d\/(dfg604|dtf604|dtf608)(?:\/|$)/i);
+        if (!match) return;
+        const activeModel = match[1].toLowerCase();
+        const params = new URLSearchParams(win.location.search);
+        const paramLang = params.get("lang");
+        const activeLang =
+          paramLang === "zh" || paramLang === "en"
+            ? paramLang
+            : doc?.documentElement?.lang === "zh-CN"
+              ? "zh"
+              : "en";
+        if (toolbarBrand && brandSuffix) {
+          toolbarBrand.textContent = `${activeModel.toUpperCase()} ${brandSuffix}`;
+        }
+        if (toolbarLink) {
+          toolbarLink.href = `https://${activeModel}.guojindigital.com/?lang=${activeLang}`;
+        }
+      } catch {
+        // Cross-origin fallback: leave current toolbar labels intact.
+      }
+    };
+
+    if (toolbarLink) {
+      toolbarLink.addEventListener("pointerdown", syncToolbarFromIframe);
+      toolbarLink.addEventListener("click", syncToolbarFromIframe);
+    }
 
     const activate = () => {
       if (stage.getAttribute("data-hw-3d-active") === "true") return;
@@ -442,6 +483,8 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
       iframe.title = title;
       iframe.setAttribute("allow", "fullscreen");
       iframe.setAttribute("allowfullscreen", "");
+      iframe.addEventListener("load", syncToolbarFromIframe);
+      activeIframe = iframe;
       mount.innerHTML = "";
       mount.appendChild(iframe);
       poster.hidden = true;
@@ -451,10 +494,13 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
 
     const deactivate = () => {
       stage.setAttribute("data-hw-3d-active", "false");
+      activeIframe = null;
       mount.innerHTML = "";
       mount.hidden = true;
       toolbar.hidden = true;
       poster.hidden = false;
+      if (toolbarBrand) toolbarBrand.textContent = initialBrandText;
+      if (toolbarLink && initialSubdomainHref) toolbarLink.href = initialSubdomainHref;
     };
 
     launchBtn.addEventListener("click", activate);
@@ -464,9 +510,15 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
     });
     closeBtn.addEventListener("click", deactivate);
 
+    const reduceMotionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
     document.querySelectorAll<HTMLAnchorElement>("[data-hw-3d-jump]").forEach((jumpLink) => {
-      jumpLink.addEventListener("click", () => {
+      jumpLink.addEventListener("click", (event) => {
+        event.preventDefault();
         activate();
+        stage.scrollIntoView({
+          behavior: reduceMotionQuery.matches ? "auto" : "smooth",
+          block: "start"
+        });
       });
     });
   });
