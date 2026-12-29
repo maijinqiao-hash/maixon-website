@@ -52,44 +52,92 @@ const oven = hardwareProducts.oven604;
     {printerOrder.map((key, index) => {
       const product = hardwareProducts[key];
       const finishes = product.finishVariants;
+      const model3d = product.model3d;
       return (
         <article class:list={["hw-product-card", `hw-product-card--${key}`]} data-hw-finish-scope={finishes ? key : undefined}>
-          <a href={product.href[locale]} aria-label={`${content.viewProduct}: ${product.name}`}>
-            <div class:list={["hw-product-card__media", { "hw-finish-stage": Boolean(finishes) }]}>
-              {finishes ? (
-                finishes.map((variant, vIdx) => (
-                  <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
-                    <MediaFrame id={variant.mediaId} locale={locale} alt={`${product.name} · ${variant.label[locale]}`} priority={surface === "index" && index === 0 && vIdx === 0} />
-                  </div>
-                ))
-              ) : (
+          <div class="hw-product-card__inner">
+            {model3d ? (
+              <a
+                class:list={["hw-product-card__media hw-product-card__media--3d", { "hw-finish-stage": Boolean(finishes) }]}
+                href={model3d.subdomainUrl[locale]}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${labels.model3dImageAriaPrefix}${product.name}`}
+              >
+                {finishes ? (
+                  finishes.map((variant, vIdx) => (
+                    <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
+                      <MediaFrame id={variant.mediaId} locale={locale} alt={`${product.name} · ${variant.label[locale]}`} priority={surface === "index" && index === 0 && vIdx === 0} />
+                    </div>
+                  ))
+                ) : (
+                  <MediaFrame id={product.mediaId} locale={locale} alt={product.name} priority={surface === "index" && index === 0} />
+                )}
+                <span class="hw-3d-corner-tag" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                    <path d="M12 12 4.5 7.3M12 12l7.5-4.7M12 12v9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  </svg>
+                  <span>{labels.model3dCornerLabel}</span>
+                  <span class="hw-3d-corner-tag__arrow">↗</span>
+                </span>
+              </a>
+            ) : (
+              <a
+                class:list={["hw-product-card__media", { "hw-finish-stage": Boolean(finishes) }]}
+                href={product.href[locale]}
+                aria-label={`${content.viewProduct}: ${product.name}`}
+              >
                 <MediaFrame id={product.mediaId} locale={locale} alt={product.name} priority={surface === "index" && index === 0} />
-              )}
-            </div>
-            <div class="hw-product-card__topline">
-              <span>{String(index + 1).padStart(2, "0")}</span>
-              <span>{product.metrics[0].value}</span>
-            </div>
-            <h2>{product.name}</h2>
-            <p class="hw-product-card__type">{product.type[locale]}</p>
-            <p>{product.positioning[locale]}</p>
-            {finishes && (
-              <div class="hw-finish-switcher hw-finish-switcher--card" role="group" aria-label={labels.finishOptions}>
-                {finishes.map((variant, vIdx) => (
-                  <button
-                    type="button"
-                    class="hw-finish-btn"
-                    data-hw-finish-btn={variant.id}
-                    aria-pressed={vIdx === 0 ? "true" : "false"}
-                  >
-                    <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
-                    <span class="hw-finish-label">{variant.label[locale]}</span>
-                  </button>
-                ))}
-              </div>
+              </a>
             )}
-            <span class="hw-text-link">{content.viewProduct}<span aria-hidden="true">↗</span></span>
-          </a>
+            <div class="hw-product-card__body">
+              <a class="hw-product-card__detail-link" href={product.href[locale]} aria-label={`${content.viewProduct}: ${product.name}`}>
+                <div class="hw-product-card__topline">
+                  <span>{String(index + 1).padStart(2, "0")}</span>
+                  <span>{product.metrics[0].value}</span>
+                </div>
+                <h2>{product.name}</h2>
+                <p class="hw-product-card__type">{product.type[locale]}</p>
+                <p class="hw-product-card__desc">{product.positioning[locale]}</p>
+              </a>
+              {finishes && (
+                <div class="hw-finish-switcher hw-finish-switcher--card" role="group" aria-label={labels.finishOptions}>
+                  {finishes.map((variant, vIdx) => (
+                    <button
+                      type="button"
+                      class="hw-finish-btn"
+                      data-hw-finish-btn={variant.id}
+                      aria-pressed={vIdx === 0 ? "true" : "false"}
+                    >
+                      <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
+                      <span class="hw-finish-label">{variant.label[locale]}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+              <div class="hw-product-card__actions">
+                {model3d && (
+                  <a
+                    class="hw-3d-btn hw-3d-btn--card"
+                    href={model3d.subdomainUrl[locale]}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    <svg class="hw-3d-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                      <path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                      <path d="M12 12 4.5 7.3M12 12l7.5-4.7M12 12v9" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                    </svg>
+                    <span>{labels.view3dModel}</span>
+                    <span class="hw-3d-btn__arrow" aria-hidden="true">↗</span>
+                  </a>
+                )}
+                <a class="hw-text-link" href={product.href[locale]}>
+                  {content.viewProduct}<span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </div>
+          </div>
         </article>
       );
     })}

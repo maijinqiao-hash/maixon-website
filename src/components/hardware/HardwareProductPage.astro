@@ -41,30 +41,75 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
         <h2>{product.heroTitle[locale]}</h2>
         <p>{product.summary[locale]}</p>
       </div>
-      <div class:list={["hw-product-hero__media", { "hw-finish-stage hw-finish-stage--hero": Boolean(product.finishVariants) }]} data-hw-finish-scope={product.finishVariants ? productKey : undefined}>
-        {product.finishVariants ? (
-          <>
-            {product.finishVariants.map((variant, vIdx) => (
-              <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
-                <MediaFrame id={variant.mediaId} locale={locale} priority={vIdx === 0} alt={`${product.name} · ${variant.label[locale]}`} />
-              </div>
-            ))}
-            <div class="hw-finish-switcher hw-finish-switcher--hero" role="group" aria-label={labels.finishOptions}>
-              {product.finishVariants.map((variant, vIdx) => (
-                <button
-                  type="button"
-                  class="hw-finish-btn"
-                  data-hw-finish-btn={variant.id}
-                  aria-pressed={vIdx === 0 ? "true" : "false"}
-                >
-                  <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
-                  <span class="hw-finish-label">{variant.label[locale]}</span>
-                </button>
-              ))}
-            </div>
-          </>
-        ) : (
-          <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+      <div class="hw-product-hero__stage">
+        <div class:list={["hw-product-hero__media", { "hw-finish-stage hw-finish-stage--hero": Boolean(product.finishVariants), "hw-product-hero__media--3d": Boolean(product.model3d) }]} data-hw-finish-scope={product.finishVariants ? productKey : undefined}>
+          {product.model3d ? (
+            <>
+              <a
+                class="hw-hero-media-link"
+                href={product.model3d.subdomainUrl[locale]}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${labels.model3dImageAriaPrefix}${product.name}`}
+              >
+                {product.finishVariants ? (
+                  product.finishVariants.map((variant, vIdx) => (
+                    <div class="hw-finish-layer" data-hw-finish-panel={variant.id} hidden={vIdx !== 0}>
+                      <MediaFrame id={variant.mediaId} locale={locale} priority={vIdx === 0} alt={`${product.name} · ${variant.label[locale]}`} />
+                    </div>
+                  ))
+                ) : (
+                  <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+                )}
+                <span class="hw-3d-corner-tag hw-3d-corner-tag--hero" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" fill="none">
+                    <path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                    <path d="M12 12 4.5 7.3M12 12l7.5-4.7M12 12v9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  </svg>
+                  <span>{labels.model3dCornerLabel}</span>
+                  <span class="hw-3d-corner-tag__arrow">↗</span>
+                </span>
+              </a>
+              {product.finishVariants && (
+                <div class="hw-finish-switcher hw-finish-switcher--hero" role="group" aria-label={labels.finishOptions}>
+                  {product.finishVariants.map((variant, vIdx) => (
+                    <button
+                      type="button"
+                      class="hw-finish-btn"
+                      data-hw-finish-btn={variant.id}
+                      aria-pressed={vIdx === 0 ? "true" : "false"}
+                    >
+                      <span class:list={["hw-finish-swatch", `hw-finish-swatch--${variant.swatch}`]} aria-hidden="true"></span>
+                      <span class="hw-finish-label">{variant.label[locale]}</span>
+                    </button>
+                  ))}
+                </div>
+              )}
+            </>
+          ) : (
+            <MediaFrame id={product.mediaId} locale={locale} priority alt={product.name} />
+          )}
+        </div>
+        {product.model3d && (
+          <div class="hw-hero-3d-bar">
+            <a
+              class="hw-3d-btn hw-3d-btn--hero"
+              href={product.model3d.subdomainUrl[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="hw-3d-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M12 12 4.5 7.3M12 12l7.5-4.7M12 12v9" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+              </svg>
+              <span>{labels.view3dModel}</span>
+              <span class="hw-3d-btn__arrow" aria-hidden="true">↗</span>
+            </a>
+            <a class="hw-3d-btn hw-3d-btn--ghost" href="#model-3d" data-hw-3d-jump>
+              <span>{labels.preview3dOnPage}</span>
+              <span aria-hidden="true">↓</span>
+            </a>
+          </div>
         )}
       </div>
     </div>
@@ -79,6 +124,88 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
       </div>
     ))}
   </section>
+
+  {product.model3d && (
+    <section class="hw-3d-showcase" id="model-3d" aria-labelledby={`${productKey}-3d-title`}>
+      <div class="hw-3d-showcase__inner">
+        <header class="hw-3d-showcase__header">
+          <div>
+            <p class="hw-kicker hw-3d-showcase__kicker">{`${product.name} · ${labels.model3dSectionKicker}`}</p>
+            <h2 id={`${productKey}-3d-title`}>{labels.model3dSectionTitle}</h2>
+            <p class="hw-3d-showcase__lead">{labels.model3dSectionBody}</p>
+          </div>
+          <div class="hw-3d-showcase__cta">
+            <a
+              class="hw-3d-btn hw-3d-btn--hero"
+              href={product.model3d.subdomainUrl[locale]}
+              target="_blank"
+              rel="noopener noreferrer"
+            >
+              <svg class="hw-3d-btn__icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+                <path d="M12 12 4.5 7.3M12 12l7.5-4.7M12 12v9" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" />
+              </svg>
+              <span>{labels.open3dSubdomain}</span>
+              <span class="hw-3d-btn__arrow" aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </header>
+
+        <div class="hw-3d-highlights">
+          {product.model3d.highlights.map((item, idx) => (
+            <div class="hw-3d-highlight">
+              <span>{String(idx + 1).padStart(2, "0")}</span>
+              <strong>{item.value}</strong>
+              <p>{item.label[locale]}</p>
+            </div>
+          ))}
+        </div>
+
+        <div
+          class="hw-3d-stage"
+          data-hw-3d-stage
+          data-hw-3d-src={product.model3d.embeddedUrl[locale]}
+          data-title={`${labels.model3dIframeTitlePrefix}${product.name}`}
+        >
+          <div class="hw-3d-stage__toolbar" data-hw-3d-toolbar hidden>
+            <span class="hw-3d-stage__brand">{`${product.name} · ${labels.model3dCornerLabel}`}</span>
+            <div class="hw-3d-stage__toolbar-actions">
+              <a
+                class="hw-3d-toolbar-link"
+                href={product.model3d.subdomainUrl[locale]}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
+                <span>{labels.open3dSubdomain}</span>
+                <span aria-hidden="true">↗</span>
+              </a>
+              <button type="button" class="hw-3d-toolbar-close" data-hw-3d-close>
+                {labels.close3dViewer}
+              </button>
+            </div>
+          </div>
+
+          <div class="hw-3d-poster" data-hw-3d-poster>
+            <div class="hw-3d-poster__visual" aria-hidden="true">
+              <MediaFrame id={product.mediaId} locale={locale} alt="" />
+            </div>
+            <div class="hw-3d-poster__overlay">
+              <button type="button" class="hw-3d-launch-btn" data-hw-3d-launch>
+                <svg viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                  <path d="M12 3 4.5 7.3v9.4L12 21l7.5-4.3V7.3L12 3Z" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                  <path d="M12 12 4.5 7.3M12 12l7.5-4.7M12 12v9" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" />
+                </svg>
+                <span>{labels.launch3dViewer}</span>
+              </button>
+              <p class="hw-3d-poster__hint">{labels.model3dInteractionHint}</p>
+            </div>
+          </div>
+
+          <div class="hw-3d-mount" data-hw-3d-mount hidden></div>
+        </div>
+      </div>
+    </section>
+  )}
 
   {productKey === "dtf604" && (
     <>
@@ -292,6 +419,54 @@ const hardwareNavLabel = locale === "zh-CN" ? "硬件" : "Hardware";
         panels.forEach((panel) => {
           panel.hidden = panel.dataset.hwFinishPanel !== target;
         });
+      });
+    });
+  });
+
+  document.querySelectorAll<HTMLElement>("[data-hw-3d-stage]").forEach((stage) => {
+    const launchBtn = stage.querySelector<HTMLButtonElement>("[data-hw-3d-launch]");
+    const closeBtn = stage.querySelector<HTMLButtonElement>("[data-hw-3d-close]");
+    const poster = stage.querySelector<HTMLElement>("[data-hw-3d-poster]");
+    const toolbar = stage.querySelector<HTMLElement>("[data-hw-3d-toolbar]");
+    const mount = stage.querySelector<HTMLElement>("[data-hw-3d-mount]");
+    const src = stage.getAttribute("data-hw-3d-src");
+    const title = stage.getAttribute("data-title") || "MAIXON 3D";
+    if (!launchBtn || !closeBtn || !poster || !toolbar || !mount || !src) return;
+
+    const activate = () => {
+      if (stage.getAttribute("data-hw-3d-active") === "true") return;
+      stage.setAttribute("data-hw-3d-active", "true");
+      const iframe = document.createElement("iframe");
+      iframe.className = "hw-3d-iframe";
+      iframe.src = src;
+      iframe.title = title;
+      iframe.setAttribute("allow", "fullscreen");
+      iframe.setAttribute("allowfullscreen", "");
+      mount.innerHTML = "";
+      mount.appendChild(iframe);
+      poster.hidden = true;
+      toolbar.hidden = false;
+      mount.hidden = false;
+    };
+
+    const deactivate = () => {
+      stage.setAttribute("data-hw-3d-active", "false");
+      mount.innerHTML = "";
+      mount.hidden = true;
+      toolbar.hidden = true;
+      poster.hidden = false;
+    };
+
+    launchBtn.addEventListener("click", activate);
+    poster.addEventListener("click", (event) => {
+      if ((event.target as HTMLElement)?.closest("a")) return;
+      activate();
+    });
+    closeBtn.addEventListener("click", deactivate);
+
+    document.querySelectorAll<HTMLAnchorElement>("[data-hw-3d-jump]").forEach((jumpLink) => {
+      jumpLink.addEventListener("click", () => {
+        activate();
       });
     });
   });

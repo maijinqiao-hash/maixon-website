@@ -6,3 +6,6 @@
 
 /media/v86/*
   Cache-Control: public, max-age=86400
+
+/3d/*
+  Cache-Control: public, max-age=86400

@@ -26,12 +26,19 @@ export interface HardwareFinishVariant {
   label: LocalizedText;
 }
 
+export interface Hardware3DModelConfig {
+  subdomainUrl: Record<Locale, string>;
+  embeddedUrl: Record<Locale, string>;
+  highlights: Array<{ value: string; label: LocalizedText }>;
+}
+
 export interface HardwareProduct {
   key: HardwareProductKey;
   name: string;
   href: Record<Locale, string>;
   mediaId: string;
   finishVariants?: HardwareFinishVariant[];
+  model3d?: Hardware3DModelConfig;
   type: LocalizedText;
   positioning: LocalizedText;
   heroTitle: LocalizedText;
@@ -78,6 +85,21 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
     name: "DFG604",
     href: { "zh-CN": "/zh-CN/hardware/dfg604/", en: "/en/hardware/dfg604/" },
     mediaId: "hardware-dtg604",
+    model3d: {
+      subdomainUrl: {
+        "zh-CN": "https://dfg604.guojindigital.com/?lang=zh",
+        en: "https://dfg604.guojindigital.com/?lang=en"
+      },
+      embeddedUrl: {
+        "zh-CN": "/3d/dfg604/?lang=zh",
+        en: "/3d/dfg604/?lang=en"
+      },
+      highlights: [
+        { value: "4", label: { "zh-CN": "WF-7610 喷头与竖向墨垫", en: "WF-7610 printheads & caps" } },
+        { value: "16", label: { "zh-CN": "墨囊（含乳白色胶水路）", en: "Dampers with adhesive line" } },
+        { value: "61", label: { "zh-CN": "可选电气线路与舱内特写", en: "Selectable wiring paths" } }
+      ]
+    },
     type: {
       "zh-CN": "特殊工艺扩展机型",
       en: "Specialty process platform"
@@ -123,6 +145,21 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
     name: "DTF604",
     href: { "zh-CN": "/zh-CN/hardware/dtf604/", en: "/en/hardware/dtf604/" },
     mediaId: "hardware-dtf604",
+    model3d: {
+      subdomainUrl: {
+        "zh-CN": "https://dtf604.guojindigital.com/?lang=zh",
+        en: "https://dtf604.guojindigital.com/?lang=en"
+      },
+      embeddedUrl: {
+        "zh-CN": "/3d/dtf604/?lang=zh",
+        en: "/3d/dtf604/?lang=en"
+      },
+      highlights: [
+        { value: "4", label: { "zh-CN": "WF-7610 喷头与竖向墨垫", en: "WF-7610 printheads & caps" } },
+        { value: "16", label: { "zh-CN": "CMYK + 全白双排墨囊", en: "CMYK + White dual-row dampers" } },
+        { value: "61", label: { "zh-CN": "可选电气线路与舱内特写", en: "Selectable wiring paths" } }
+      ]
+    },
     type: {
       "zh-CN": "标准 DTF 生产主力机型",
       en: "Standard DTF production platform"
@@ -190,6 +227,21 @@ export const hardwareProducts: Record<HardwareProductKey, HardwareProduct> = {
         label: { "zh-CN": "曜石黑版", en: "Obsidian Black" }
       }
     ],
+    model3d: {
+      subdomainUrl: {
+        "zh-CN": "https://dtf608.guojindigital.com/?lang=zh",
+        en: "https://dtf608.guojindigital.com/?lang=en"
+      },
+      embeddedUrl: {
+        "zh-CN": "/3d/dtf608/?lang=zh",
+        en: "/3d/dtf608/?lang=en"
+      },
+      highlights: [
+        { value: "8", label: { "zh-CN": "WF-7610 喷头与加宽头板", en: "WF-7610 heads on wide carriage" } },
+        { value: "32", label: { "zh-CN": "墨囊 · 双八槽分色板", en: "Dampers & dual 8-slot manifolds" } },
+        { value: "61", label: { "zh-CN": "可选电气线路与舱内特写", en: "Selectable wiring paths" } }
+      ]
+    },
     type: {
       "zh-CN": "八头高速生产机型",
       en: "Eight-head high-speed production platform"
@@ -354,7 +406,19 @@ export const hardwareLabels = {
     specificationIntro: "设备主体、装机占地与集运木箱参数清晰分列，方便车间提前规划动线。",
     applications: "适用方向",
     details: "工程与生产重点",
-    finishOptions: "外观配色切换"
+    finishOptions: "外观配色切换",
+    view3dModel: "观看 3D 细节模型",
+    open3dSubdomain: "打开 3D 独立全屏页",
+    preview3dOnPage: "页内 3D 交互",
+    launch3dViewer: "启动 3D 细节模型",
+    close3dViewer: "收起 3D 视图",
+    model3dCornerLabel: "3D 模型",
+    model3dSectionKicker: "3D 实机结构检视",
+    model3dSectionTitle: zhHeading("内部结构与走线，", "360° 与真机一致。"),
+    model3dSectionBody: "自由旋转整机、开合机舱与后部盖板，检视喷头小车、WF-7610 喷嘴面、墨囊排线、连续走膜演示与 61 项电气线路。",
+    model3dInteractionHint: "支持拖动旋转、滚轮缩放、点击盖板开合与内部特写切换。",
+    model3dImageAriaPrefix: "打开 3D 细节模型：",
+    model3dIframeTitlePrefix: "交互式 3D 细节模型："
   },
   en: {
     model: "Model",
@@ -368,7 +432,19 @@ export const hardwareLabels = {
     specificationIntro: "Machine, installation footprint and shipping crate figures listed cleanly for floor planning.",
     applications: "Applications",
     details: "Engineering and production focus",
-    finishOptions: "Finish options"
+    finishOptions: "Finish options",
+    view3dModel: "View 3D detail model",
+    open3dSubdomain: "Open full-screen 3D page",
+    preview3dOnPage: "Interactive 3D below",
+    launch3dViewer: "Launch 3D detail model",
+    close3dViewer: "Close 3D view",
+    model3dCornerLabel: "3D View",
+    model3dSectionKicker: "3D Machine Architecture",
+    model3dSectionTitle: "Every internal detail, built true to the real machine.",
+    model3dSectionBody: "Orbit the complete system, open service covers, and inspect the printhead carriage, WF-7610 nozzles, dampers, ribbon cables, film travel and 61 wiring paths.",
+    model3dInteractionHint: "Drag to orbit, scroll to zoom, tap covers to open and jump to internal close-ups.",
+    model3dImageAriaPrefix: "Open 3D detail model: ",
+    model3dIframeTitlePrefix: "Interactive 3D detail model: "
   }
 } as const;
 
