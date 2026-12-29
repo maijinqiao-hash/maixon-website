@@ -1,0 +1,446 @@
+/* ==========================================================================
+   MAIXON Happy New Year 2027 — Additive Luxury Obsidian-Gold Seasonal Overlay
+   Preserves 100% of Standard v1.1 layout, typography, colors & copy.
+   Palette harmonizes directly with Obsidian (#09090c) + Champagne Gold (#e5c37a)
+   with restrained Imperial Vermilion (#b82c38) celebratory accents.
+   Strict visual discipline: zero rounded-full pills, zero sparkle/star icons.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Full-Site Subtle Rising Champagne-Gold Effervescence Canvas
+   -------------------------------------------------------------------------- */
+.mx-ny27-canvas {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 500ms ease;
+}
+
+.mx-ny27-canvas[data-ny27-ready="true"] {
+  opacity: 1;
+}
+
+/* --------------------------------------------------------------------------
+   2. Header MAIXON Wordmark Architectural "2027" Brass-Gold Stamp (Zero Pill)
+   -------------------------------------------------------------------------- */
+.site-header .wordmark {
+  width: auto;
+  gap: 0.52rem;
+  overflow: visible;
+}
+
+.site-header .wordmark .brand-logo {
+  width: 7.75rem;
+  flex-shrink: 0;
+}
+
+.mx-ny27-year-tag {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.42rem;
+  border: 1px solid rgba(229, 195, 122, 0.46);
+  border-radius: 2px;
+  background: rgba(229, 195, 122, 0.1);
+  color: #f0d596;
+  font-size: 0.66rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+
+@media (max-width: 900px) {
+  .site-header .wordmark {
+    gap: 0.42rem;
+  }
+
+  .site-header .wordmark .brand-logo {
+    width: 6.9rem;
+  }
+
+  .mx-ny27-year-tag {
+    padding: 0.14rem 0.34rem;
+    font-size: 0.62rem;
+    letter-spacing: 0.1em;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   3. Hero Dark-Cinema New Year 2027 Atmospheric Stage (Strictly Behind Text)
+   -------------------------------------------------------------------------- */
+.v86-hero {
+  padding-top: calc(var(--mx-header-height, 4.5rem) + 4.95rem);
+}
+
+.mx-ny27-hero-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* 3a. Upper-Sky Champagne-Gold Horizon Arch */
+.mx-ny27-sky-arch {
+  position: absolute;
+  top: calc(var(--mx-header-height, 4.5rem) - 0.35rem);
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(1200px, 100%);
+  height: 112px;
+  overflow: hidden;
+}
+
+.mx-ny27-arch-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  opacity: 0.88;
+}
+
+/* 3b. Upper-Left & Upper-Right Art-Deco Firework Rings */
+.mx-ny27-corner {
+  position: absolute;
+  top: calc(var(--mx-header-height, 4.5rem) + 4px);
+  width: clamp(136px, 14vw, 212px);
+  height: auto;
+  opacity: 0.88;
+  filter: drop-shadow(0 6px 18px rgba(0, 0, 0, 0.36));
+}
+
+.mx-ny27-corner--left {
+  left: clamp(6px, 1.8vw, 28px);
+}
+
+.mx-ny27-corner--right {
+  right: clamp(6px, 1.8vw, 28px);
+}
+
+/* 3c. Left & Right Flanking Sculptural "20" / "27" Hairline Geometry */
+.mx-ny27-flank {
+  position: absolute;
+  top: clamp(300px, 34vh, 376px);
+  height: auto;
+  opacity: 0.84;
+  mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 72%, transparent 100%);
+}
+
+.mx-ny27-flank--left {
+  left: -8px;
+  width: clamp(180px, 20vw, 310px);
+}
+
+.mx-ny27-flank--right {
+  right: -8px;
+  width: clamp(180px, 20vw, 310px);
+}
+
+.mx-ny27-pulse {
+  animation: mxNy27Pulse 4.2s ease-in-out infinite;
+}
+
+.mx-ny27-pulse--b {
+  animation-delay: -1.5s;
+}
+
+.mx-ny27-pulse--c {
+  animation-delay: -2.8s;
+}
+
+/* --------------------------------------------------------------------------
+   4. Hero Compact New Year 2027 Strip (Architectural 4px Radius, Zero Pill)
+   -------------------------------------------------------------------------- */
+.mx-ny27-offer-bar {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem 1rem;
+  max-width: min(980px, 100%);
+  margin: -1.55rem auto 2.55rem;
+  padding: 0.72rem 1.3rem;
+  border: 1px solid rgba(229, 195, 122, 0.38);
+  border-left: 3px solid #c99c4d;
+  border-radius: 4px;
+  background: linear-gradient(
+    90deg,
+    rgba(27, 19, 11, 0.8) 0%,
+    rgba(13, 13, 17, 0.84) 52%,
+    rgba(28, 12, 16, 0.78) 100%
+  );
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow:
+    inset 0 1px 0 rgba(247, 228, 182, 0.14),
+    0 12px 32px rgba(0, 0, 0, 0.34);
+  text-align: center;
+  animation: mxHeroRise 0.82s var(--mx-ease-cinema) 0.28s both;
+}
+
+.mx-ny27-offer-bar__head {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.48rem;
+  flex-shrink: 0;
+}
+
+.mx-ny27-offer-bar__emblem {
+  width: 18px;
+  height: 18px;
+  flex-shrink: 0;
+  display: inline-block;
+}
+
+.mx-ny27-offer-bar__tag {
+  color: #f2d89a;
+  font-size: 0.78rem;
+  font-weight: 680;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mx-ny27-offer-bar__copy {
+  color: rgba(246, 243, 236, 0.88);
+  font-size: 0.86rem;
+  line-height: 1.48;
+  font-weight: 430;
+}
+
+.mx-ny27-offer-bar__link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  padding: 0.3rem 0.78rem;
+  border: 1px solid rgba(229, 195, 122, 0.54);
+  border-radius: 3px;
+  background: rgba(229, 195, 122, 0.14);
+  color: #f4dca0 !important;
+  font-size: 0.8rem;
+  font-weight: 620;
+  letter-spacing: 0.02em;
+  text-decoration: none;
+  white-space: nowrap;
+  transition:
+    background-color 200ms ease,
+    border-color 200ms ease,
+    color 200ms ease;
+}
+
+.mx-ny27-offer-bar__link:hover,
+.mx-ny27-offer-bar__link:focus-visible {
+  border-color: #f2d694;
+  background: rgba(229, 195, 122, 0.26);
+  color: #ffffff !important;
+}
+
+/* --------------------------------------------------------------------------
+   5. Closing Download Band New Year 2027 Architectural Framing & Inquiry Note
+   -------------------------------------------------------------------------- */
+.mx-ny27-download-accent {
+  position: absolute;
+  top: 0;
+  width: clamp(160px, 16vw, 240px);
+  height: auto;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0.84;
+}
+
+.mx-ny27-download-accent--left {
+  left: 0;
+}
+
+.mx-ny27-download-accent--right {
+  right: 0;
+  transform: scaleX(-1);
+}
+
+.mx-ny27-download-note {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.55rem 0.9rem;
+  margin-top: 1.45rem;
+  padding: 0.75rem 1rem;
+  max-width: 580px;
+  border: 1px solid rgba(229, 195, 122, 0.32);
+  border-left: 3px solid #c99c4d;
+  border-radius: 4px;
+  background: rgba(16, 14, 15, 0.64);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+}
+
+.mx-ny27-download-note__eyebrow {
+  color: #eccf89;
+  font-size: 0.76rem;
+  font-weight: 660;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.mx-ny27-download-note__link {
+  color: #f7f3ea !important;
+  font-size: 0.88rem;
+  font-weight: 560;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(229, 195, 122, 0.48);
+  padding-bottom: 1px;
+  transition: color 180ms ease, border-color 180ms ease;
+}
+
+.mx-ny27-download-note__link:hover,
+.mx-ny27-download-note__link:focus-visible {
+  color: #f4dca0 !important;
+  border-bottom-color: #f4dca0;
+}
+
+/* --------------------------------------------------------------------------
+   6. Motion Keyframes
+   -------------------------------------------------------------------------- */
+@keyframes mxNy27Pulse {
+  0%, 100% {
+    opacity: 0.44;
+  }
+  50% {
+    opacity: 0.96;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   7. Responsive Precision (Tablet & Mobile Zero-Clutter Guarantee)
+   -------------------------------------------------------------------------- */
+@media (max-width: 1200px) {
+  .mx-ny27-flank--left,
+  .mx-ny27-flank--right {
+    width: clamp(148px, 17.5vw, 224px);
+    opacity: 0.64;
+  }
+
+  .mx-ny27-corner {
+    width: clamp(104px, 12vw, 156px);
+    opacity: 0.76;
+  }
+}
+
+@media (max-width: 900px) {
+  .mx-ny27-flank {
+    top: clamp(320px, 38vh, 388px);
+    opacity: 0.38;
+  }
+
+  .mx-ny27-flank--left {
+    left: -26px;
+    width: 158px;
+  }
+
+  .mx-ny27-flank--right {
+    right: -26px;
+    width: 158px;
+  }
+
+  .mx-ny27-corner {
+    width: 94px;
+    opacity: 0.62;
+  }
+
+  .mx-ny27-download-accent {
+    width: 132px;
+    opacity: 0.64;
+  }
+}
+
+@media (max-width: 700px) {
+  .v86-hero {
+    padding-top: calc(var(--mx-header-height, 4.5rem) + 3.45rem);
+  }
+
+  .mx-ny27-sky-arch {
+    height: 62px;
+    opacity: 0.72;
+  }
+
+  .mx-ny27-corner {
+    width: 74px;
+    opacity: 0.52;
+  }
+
+  .mx-ny27-corner--left {
+    left: -6px;
+  }
+
+  .mx-ny27-corner--right {
+    right: -6px;
+  }
+
+  .mx-ny27-flank {
+    top: 372px;
+    opacity: 0.3;
+  }
+
+  .mx-ny27-flank--left {
+    left: -34px;
+    width: 130px;
+  }
+
+  .mx-ny27-flank--right {
+    right: -34px;
+    width: 130px;
+  }
+
+  .mx-ny27-offer-bar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.45rem;
+    width: 100%;
+    max-width: 100%;
+    box-sizing: border-box;
+    margin: -0.95rem auto 1.8rem;
+    padding: 0.78rem 0.9rem;
+  }
+
+  .mx-ny27-offer-bar__tag {
+    white-space: normal;
+  }
+
+  .mx-ny27-offer-bar__copy {
+    font-size: 0.82rem;
+  }
+
+  .mx-ny27-offer-bar__link {
+    white-space: normal;
+    text-align: center;
+  }
+
+  .mx-ny27-download-note {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.4rem;
+    max-width: 100%;
+  }
+
+  .mx-ny27-download-note__eyebrow {
+    white-space: normal;
+  }
+
+  .mx-ny27-download-accent {
+    width: 104px;
+    opacity: 0.5;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mx-ny27-pulse {
+    animation: none;
+  }
+}

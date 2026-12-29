@@ -1,0 +1,40 @@
+---
+interface Props {
+  locale: 'zh-CN' | 'en';
+  variant: 'hero' | 'download';
+}
+
+const { locale, variant } = Astro.props;
+const isZh = locale === 'zh-CN';
+const contactHref = `/${locale}/contact/`;
+---
+
+{variant === 'hero' ? (
+  <div class="mx-ny27-offer-bar">
+    <span class="mx-ny27-offer-bar__head">
+      <svg class="mx-ny27-offer-bar__emblem" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <circle cx="12" cy="12" r="8.5" stroke="#e5c37a" stroke-width="1.2" />
+        <circle cx="12" cy="12" r="4.5" stroke="#f6e3b4" stroke-width="1.1" />
+        <circle cx="12" cy="12" r="1.7" fill="#c93644" />
+        <line x1="2.5" y1="12" x2="6" y2="12" stroke="#e5c37a" stroke-width="1.1" stroke-linecap="round" />
+        <line x1="18" y1="12" x2="21.5" y2="12" stroke="#e5c37a" stroke-width="1.1" stroke-linecap="round" />
+      </svg>
+      <span class="mx-ny27-offer-bar__tag">{isZh ? 'HAPPY NEW YEAR 2027 · 新年快乐' : 'Happy New Year 2027'}</span>
+    </span>
+    <span class="mx-ny27-offer-bar__copy">
+      {isZh
+        ? '2027 开年购机与 V9.2 授权享优先排期及产线配置支持'
+        : 'Priority 2027 scheduling & factory setup for MAIXON systems and V9.2'}
+    </span>
+    <a class="mx-ny27-offer-bar__link" href={contactHref}>
+      {isZh ? '预约 2027 新年方案 →' : 'Plan your 2027 setup →'}
+    </a>
+  </div>
+) : (
+  <div class="mx-ny27-download-note">
+    <span class="mx-ny27-download-note__eyebrow">{isZh ? 'HAPPY NEW YEAR 2027 · 智印新程' : 'Happy New Year 2027 · Built for a stronger year'}</span>
+    <a class="mx-ny27-download-note__link" href={contactHref}>
+      {isZh ? '咨询 2027 开年购机与授权方案 →' : 'Request 2027 factory & license plan →'}
+    </a>
+  </div>
+)}

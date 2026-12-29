@@ -1,0 +1,243 @@
+---
+/**
+ * Purely visual luxury obsidian-gold "Happy New Year 2027" atmosphere overlaid
+ * strictly behind the existing dark Hero copy (aria-hidden="true", zero text nodes).
+ * Design discipline: zero sparkle/star icons, zero rounded-full pills.
+ * Elements:
+ * 1. Upper-sky champagne-gold geometric horizon arch & sweeping celebration ribbons
+ * 2. Left & right flanking Art-Deco radial firework rings, architectural light beams & bokeh orbs
+ * 3. Subtle architectural hairline "20" / "27" flanking numeral geometry (pure SVG paths)
+ */
+---
+
+<div class="mx-ny27-hero-stage" aria-hidden="true">
+  <!-- Upper-sky champagne-gold horizon arch & architectural celebration crest -->
+  <div class="mx-ny27-sky-arch">
+    <svg class="mx-ny27-arch-svg" viewBox="0 0 1200 132" fill="none" xmlns="http://www.w3.org/2000/svg">
+      <defs>
+        <linearGradient id="mxNy27ArchGold" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#c99c4d" stop-opacity="0" />
+          <stop offset="22%" stop-color="#e5c37a" stop-opacity="0.52" />
+          <stop offset="50%" stop-color="#f8e8be" stop-opacity="0.82" />
+          <stop offset="78%" stop-color="#e5c37a" stop-opacity="0.52" />
+          <stop offset="100%" stop-color="#c99c4d" stop-opacity="0" />
+        </linearGradient>
+        <linearGradient id="mxNy27ArchSub" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#a82430" stop-opacity="0" />
+          <stop offset="30%" stop-color="#b8303c" stop-opacity="0.34" />
+          <stop offset="50%" stop-color="#e5c37a" stop-opacity="0.52" />
+          <stop offset="70%" stop-color="#b8303c" stop-opacity="0.34" />
+          <stop offset="100%" stop-color="#a82430" stop-opacity="0" />
+        </linearGradient>
+      </defs>
+
+      <!-- Sweeping dual golden horizon arcs -->
+      <path d="M60 108 Q600 6 1140 108" stroke="url(#mxNy27ArchGold)" stroke-width="1.25" />
+      <path d="M140 116 Q600 24 1060 116" stroke="url(#mxNy27ArchSub)" stroke-width="0.95" />
+      <path d="M240 124 Q600 46 960 124" stroke="url(#mxNy27ArchGold)" stroke-width="0.65" opacity="0.5" />
+
+      <!-- Center architectural sun-crest seal (concentric rings + fine meridian lines, zero stars) -->
+      <g transform="translate(600 46)">
+        <circle cx="0" cy="0" r="19" stroke="#e5c37a" stroke-width="0.85" opacity="0.45" />
+        <circle cx="0" cy="0" r="11.5" stroke="#f6e3b4" stroke-width="0.9" opacity="0.68" />
+        <circle cx="0" cy="0" r="3.2" fill="#f4dca0" opacity="0.9" />
+        <line x1="-54" y1="0" x2="-24" y2="0" stroke="#e5c37a" stroke-width="0.8" opacity="0.58" />
+        <line x1="24" y1="0" x2="54" y2="0" stroke="#e5c37a" stroke-width="0.8" opacity="0.58" />
+        <circle cx="-60" cy="0" r="1.8" fill="#e5c37a" opacity="0.68" />
+        <circle cx="60" cy="0" r="1.8" fill="#e5c37a" opacity="0.68" />
+      </g>
+
+      <!-- Soft floating bokeh orbs along the upper arc -->
+      <circle class="mx-ny27-pulse" cx="318" cy="68" r="2.6" fill="#f4dca0" opacity="0.62" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--b" cx="446" cy="48" r="2" fill="#e5c37a" opacity="0.55" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--c" cx="754" cy="48" r="2" fill="#e5c37a" opacity="0.55" />
+      <circle class="mx-ny27-pulse" cx="882" cy="68" r="2.6" fill="#f4dca0" opacity="0.62" />
+    </svg>
+  </div>
+
+  <!-- Top-left architectural champagne-gold Art-Deco firework fan -->
+  <svg class="mx-ny27-corner mx-ny27-corner--left" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mxNy27BurstGlowL" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff1cc" stop-opacity="0.9" />
+        <stop offset="45%" stop-color="#e5c37a" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#e5c37a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <!-- Delicate radial celebration burst (concentric dashed rings + smooth rays, zero stars) -->
+    <g transform="translate(56 58)">
+      <circle cx="0" cy="0" r="42" fill="url(#mxNy27BurstGlowL)" opacity="0.32" />
+      <circle cx="0" cy="0" r="18" stroke="#f2d694" stroke-width="0.85" stroke-dasharray="2 4.5" opacity="0.66" />
+      <circle cx="0" cy="0" r="34" stroke="#e5c37a" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.54" />
+      <circle cx="0" cy="0" r="52" stroke="#c99c4d" stroke-width="0.75" stroke-dasharray="2 9" opacity="0.38" />
+      <g stroke="#f0d596" stroke-width="0.95" stroke-linecap="round" opacity="0.62">
+        <line x1="0" y1="-10" x2="0" y2="-30" />
+        <line x1="0" y1="10" x2="0" y2="30" />
+        <line x1="-10" y1="0" x2="-30" y2="0" />
+        <line x1="10" y1="0" x2="30" y2="0" />
+        <line x1="7" y1="-7" x2="21" y2="-21" />
+        <line x1="-7" y1="-7" x2="-21" y2="-21" />
+        <line x1="7" y1="7" x2="21" y2="21" />
+        <line x1="-7" y1="7" x2="-21" y2="21" />
+      </g>
+      <g stroke="#d5aa58" stroke-width="0.7" stroke-linecap="round" opacity="0.45">
+        <line x1="14" y1="-34" x2="20" y2="-48" />
+        <line x1="34" y1="-14" x2="48" y2="-20" />
+        <line x1="34" y1="14" x2="48" y2="20" />
+        <line x1="14" y1="34" x2="20" y2="48" />
+        <line x1="-14" y1="34" x2="-20" y2="48" />
+      </g>
+      <circle cx="0" cy="0" r="3" fill="#fff4d6" />
+      <circle class="mx-ny27-pulse" cx="24" cy="-24" r="2.2" fill="#f7e4b6" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--b" cx="46" cy="18" r="2" fill="#e5c37a" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--c" cx="18" cy="48" r="1.9" fill="#c93644" />
+    </g>
+    <!-- Secondary smaller companion ring -->
+    <g transform="translate(142 126)" opacity="0.75">
+      <circle cx="0" cy="0" r="13" stroke="#e5c37a" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.65" />
+      <circle cx="0" cy="0" r="24" stroke="#c99c4d" stroke-width="0.65" stroke-dasharray="1.8 6.5" opacity="0.45" />
+      <circle cx="0" cy="0" r="2.2" fill="#f4dca0" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--b" cx="16" cy="-12" r="1.6" fill="#f7e4b6" />
+      <circle class="mx-ny27-pulse" cx="-14" cy="15" r="1.6" fill="#b82c38" />
+    </g>
+  </svg>
+
+  <!-- Top-right architectural champagne-gold Art-Deco firework fan -->
+  <svg class="mx-ny27-corner mx-ny27-corner--right" viewBox="0 0 220 220" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <radialGradient id="mxNy27BurstGlowR" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff1cc" stop-opacity="0.9" />
+        <stop offset="45%" stop-color="#e5c37a" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#e5c37a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+    <g transform="translate(164 58)">
+      <circle cx="0" cy="0" r="42" fill="url(#mxNy27BurstGlowR)" opacity="0.32" />
+      <circle cx="0" cy="0" r="18" stroke="#f2d694" stroke-width="0.85" stroke-dasharray="2 4.5" opacity="0.66" />
+      <circle cx="0" cy="0" r="34" stroke="#e5c37a" stroke-width="0.9" stroke-dasharray="3 7" opacity="0.54" />
+      <circle cx="0" cy="0" r="52" stroke="#c99c4d" stroke-width="0.75" stroke-dasharray="2 9" opacity="0.38" />
+      <g stroke="#f0d596" stroke-width="0.95" stroke-linecap="round" opacity="0.62">
+        <line x1="0" y1="-10" x2="0" y2="-30" />
+        <line x1="0" y1="10" x2="0" y2="30" />
+        <line x1="-10" y1="0" x2="-30" y2="0" />
+        <line x1="10" y1="0" x2="30" y2="0" />
+        <line x1="7" y1="-7" x2="21" y2="-21" />
+        <line x1="-7" y1="-7" x2="-21" y2="-21" />
+        <line x1="7" y1="7" x2="21" y2="21" />
+        <line x1="-7" y1="7" x2="-21" y2="21" />
+      </g>
+      <g stroke="#d5aa58" stroke-width="0.7" stroke-linecap="round" opacity="0.45">
+        <line x1="-14" y1="-34" x2="-20" y2="-48" />
+        <line x1="-34" y1="-14" x2="-48" y2="-20" />
+        <line x1="-34" y1="14" x2="-48" y2="20" />
+        <line x1="-14" y1="34" x2="-20" y2="48" />
+        <line x1="14" y1="34" x2="20" y2="48" />
+      </g>
+      <circle cx="0" cy="0" r="3" fill="#fff4d6" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--b" cx="-24" cy="-24" r="2.2" fill="#f7e4b6" />
+      <circle class="mx-ny27-pulse" cx="-46" cy="18" r="2" fill="#e5c37a" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--c" cx="-18" cy="48" r="1.9" fill="#c93644" />
+    </g>
+    <g transform="translate(78 126)" opacity="0.75">
+      <circle cx="0" cy="0" r="13" stroke="#e5c37a" stroke-width="0.75" stroke-dasharray="2 4" opacity="0.65" />
+      <circle cx="0" cy="0" r="24" stroke="#c99c4d" stroke-width="0.65" stroke-dasharray="1.8 6.5" opacity="0.45" />
+      <circle cx="0" cy="0" r="2.2" fill="#f4dca0" />
+      <circle class="mx-ny27-pulse" cx="-16" cy="-12" r="1.6" fill="#f7e4b6" />
+      <circle class="mx-ny27-pulse mx-ny27-pulse--c" cx="14" cy="15" r="1.6" fill="#b82c38" />
+    </g>
+  </svg>
+
+  <!-- Left Flank: Architectural "20" hairline numeral silhouette + champagne light-beams -->
+  <svg class="mx-ny27-flank mx-ny27-flank--left" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mxNy27BeamL" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#e5c37a" stop-opacity="0" />
+        <stop offset="45%" stop-color="#e5c37a" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#f7e4b6" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="mxNy27NumL" x1="0%" y1="0%" x2="100%" y2="100%">
+        <stop offset="0%" stop-color="#f7e4b6" stop-opacity="0.38" />
+        <stop offset="65%" stop-color="#c99c4d" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#96702d" stop-opacity="0.04" />
+      </linearGradient>
+      <radialGradient id="mxNy27OrbL" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.92" />
+        <stop offset="45%" stop-color="#e5c37a" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#e5c37a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Vertical architectural light beams -->
+    <line x1="42" y1="390" x2="42" y2="24" stroke="url(#mxNy27BeamL)" stroke-width="1.2" />
+    <line x1="78" y1="410" x2="78" y2="62" stroke="url(#mxNy27BeamL)" stroke-width="0.75" opacity="0.75" />
+    <line x1="186" y1="380" x2="186" y2="96" stroke="url(#mxNy27BeamL)" stroke-width="0.7" opacity="0.55" />
+
+    <!-- Sculptural hairline geometric "20" paths (zero text nodes) -->
+    <g stroke="url(#mxNy27NumL)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Numeral 2 -->
+      <path d="M26 176 C26 144, 52 126, 82 126 C112 126, 134 143, 134 169 C134 196, 110 214, 72 246 L26 286 H138" />
+      <!-- Numeral 0 -->
+      <rect x="164" y="126" width="96" height="160" rx="48" />
+      <rect x="176" y="138" width="72" height="136" rx="36" stroke-width="0.85" opacity="0.52" />
+    </g>
+
+    <!-- Fine ascending champagne ribbon curves -->
+    <path d="M12 362 C52 316, 98 308, 152 266 C198 230, 234 178, 272 118" stroke="#e5c37a" stroke-width="0.9" opacity="0.34" />
+    <path d="M28 386 C76 340, 126 326, 184 282" stroke="#b82c38" stroke-width="0.85" opacity="0.32" />
+
+    <!-- Soft warm bokeh & minimal gold-leaf confetti strips -->
+    <circle class="mx-ny27-pulse" cx="78" cy="126" r="6.5" fill="url(#mxNy27OrbL)" />
+    <circle class="mx-ny27-pulse mx-ny27-pulse--b" cx="212" cy="126" r="7.2" fill="url(#mxNy27OrbL)" />
+    <circle class="mx-ny27-pulse mx-ny27-pulse--c" cx="138" cy="286" r="6" fill="url(#mxNy27OrbL)" />
+    <rect x="54" y="218" width="9" height="2.4" rx="1" transform="rotate(-28 54 218)" fill="#f0d596" opacity="0.62" />
+    <rect x="150" y="196" width="8" height="2.2" rx="1" transform="rotate(24 150 196)" fill="#c93644" opacity="0.55" />
+    <rect x="242" y="246" width="10" height="2.4" rx="1" transform="rotate(-18 242 246)" fill="#e5c37a" opacity="0.48" />
+  </svg>
+
+  <!-- Right Flank: Architectural "27" hairline numeral silhouette + champagne light-beams -->
+  <svg class="mx-ny27-flank mx-ny27-flank--right" viewBox="0 0 320 420" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <linearGradient id="mxNy27BeamR" x1="0%" y1="100%" x2="0%" y2="0%">
+        <stop offset="0%" stop-color="#e5c37a" stop-opacity="0" />
+        <stop offset="45%" stop-color="#e5c37a" stop-opacity="0.34" />
+        <stop offset="100%" stop-color="#f7e4b6" stop-opacity="0" />
+      </linearGradient>
+      <linearGradient id="mxNy27NumR" x1="100%" y1="0%" x2="0%" y2="100%">
+        <stop offset="0%" stop-color="#f7e4b6" stop-opacity="0.38" />
+        <stop offset="65%" stop-color="#c99c4d" stop-opacity="0.18" />
+        <stop offset="100%" stop-color="#96702d" stop-opacity="0.04" />
+      </linearGradient>
+      <radialGradient id="mxNy27OrbR" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#fff4d6" stop-opacity="0.92" />
+        <stop offset="45%" stop-color="#e5c37a" stop-opacity="0.4" />
+        <stop offset="100%" stop-color="#e5c37a" stop-opacity="0" />
+      </radialGradient>
+    </defs>
+
+    <!-- Vertical architectural light beams -->
+    <line x1="278" y1="390" x2="278" y2="24" stroke="url(#mxNy27BeamR)" stroke-width="1.2" />
+    <line x1="242" y1="410" x2="242" y2="62" stroke="url(#mxNy27BeamR)" stroke-width="0.75" opacity="0.75" />
+    <line x1="134" y1="380" x2="134" y2="96" stroke="url(#mxNy27BeamR)" stroke-width="0.7" opacity="0.55" />
+
+    <!-- Sculptural hairline geometric "27" paths (zero text nodes) -->
+    <g stroke="url(#mxNy27NumR)" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <!-- Numeral 2 -->
+      <path d="M58 176 C58 144, 84 126, 114 126 C144 126, 166 143, 166 169 C166 196, 142 214, 104 246 L58 286 H170" />
+      <!-- Numeral 7 -->
+      <path d="M192 128 H292 L222 286" />
+      <path d="M202 140 H276 L216 274" stroke-width="0.85" opacity="0.52" />
+    </g>
+
+    <!-- Fine ascending champagne ribbon curves -->
+    <path d="M308 362 C268 316, 222 308, 168 266 C122 230, 86 178, 48 118" stroke="#e5c37a" stroke-width="0.9" opacity="0.34" />
+    <path d="M292 386 C244 340, 194 326, 136 282" stroke="#b82c38" stroke-width="0.85" opacity="0.32" />
+
+    <!-- Soft warm bokeh & minimal gold-leaf confetti strips -->
+    <circle class="mx-ny27-pulse mx-ny27-pulse--b" cx="114" cy="126" r="6.5" fill="url(#mxNy27OrbR)" />
+    <circle class="mx-ny27-pulse" cx="292" cy="128" r="7.2" fill="url(#mxNy27OrbR)" />
+    <circle class="mx-ny27-pulse mx-ny27-pulse--c" cx="222" cy="286" r="6" fill="url(#mxNy27OrbR)" />
+    <rect x="252" y="218" width="9" height="2.4" rx="1" transform="rotate(28 252 218)" fill="#f0d596" opacity="0.62" />
+    <rect x="160" y="196" width="8" height="2.2" rx="1" transform="rotate(-24 160 196)" fill="#c93644" opacity="0.55" />
+    <rect x="74" y="246" width="10" height="2.4" rx="1" transform="rotate(18 74 246)" fill="#e5c37a" opacity="0.48" />
+  </svg>
+</div>
